@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1626">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<title>North Pole Lodge</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:#0a1626;background-image:radial-gradient(ellipse at 50% -10%,#1a3352 0%,#0a1626 65%);color:#f8f5ee;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:400px;background:#11243c;border:1px solid #1a3352;border-top:5px solid #c41e3a;border-radius:18px;padding:26px 22px 22px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+svg{display:block;margin:0 auto 10px}
+h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:30px;line-height:1.15;color:#f2c14e;margin-bottom:6px}
+.sub{color:#b9c7d8;font-size:16px;margin-bottom:18px}
+.blurb{color:#f8f5ee;font-size:15px;text-align:left;background:#0a1626;border:1px solid #1a3352;border-radius:10px;padding:12px 14px;margin-bottom:20px}
+a.btn{display:block;background:#c41e3a;color:#f8f5ee;text-decoration:none;padding:15px 18px;border-radius:999px;font-weight:700;font-size:18px}
+a.btn:active{background:#8f1329}
+.or{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:#b9c7d8;font-size:13px}
+.or:before,.or:after{content:"";flex:1;border-top:1px solid #1a3352}
+.tip{background:#0a1626;border:1px solid #1a3352;border-radius:10px;padding:12px 14px;text-align:left}
+.tip p{color:#b9c7d8;font-size:14px;margin-bottom:8px}
+a.url{display:block;background:#11243c;border:1px solid #1a3352;border-radius:10px;padding:9px 10px;color:#f2c14e;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;text-decoration:none;text-align:center}
+.foot{margin-top:16px;color:#b9c7d8;font-size:13px}
+</style>
+</head>
+<body>
+<main class="card">
+<svg width="76" height="76" viewBox="0 0 64 64" aria-hidden="true">
+<circle cx="32" cy="32" r="30" fill="#0a1626" stroke="#1a3352" stroke-width="2"/>
+<path d="M32 9l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6-5-2.9-5 2.9 1.200-5.600-4.200-3.800 5.600-.600z" fill="#f2c14e"/>
+<path d="M32 20l-9 12h5l-8 11h8l-6 8h20l-6-8h8l-8-11h5z" fill="#2a9d6f"/>
+<rect x="29.500" y="51" width="5" height="5" rx="1" fill="#4a2c1a"/>
+<circle cx="28" cy="34" r="1.800" fill="#c41e3a"/><circle cx="36" cy="41" r="1.800" fill="#f2c14e"/><circle cx="27" cy="46" r="1.800" fill="#f8f5ee"/><circle cx="37" cy="48" r="1.800" fill="#c41e3a"/>
+</svg>
+<h1>North Pole Lodge</h1>
+<p class="sub">Movies by the fire. Games by the tree.</p>
+<p class="blurb">You are connected. This Wi-Fi has no internet, and it does not need any: it is a little computer on the shelf serving holiday films, a handful of games and a crackling fireplace. Nothing to sign up for, nothing to pay.</p>
+<a class="btn" href="http://10.0.0.1/">Come on in &rarr;</a>
+<div class="or">or open it yourself</div>
+<div class="tip">
+<p>This pop-up window is a bit cramped. For full-screen movies, open Safari or Chrome and go to:</p>
+<a class="url" href="http://10.0.0.1/">10.0.0.1</a>
+</div>
+<p class="foot">Cinema &middot; Workshop games &middot; Fireside<br>All offline. Nothing is collected.</p>
+<p class="foot" id="bye">You can close this window. It will not pop up again on this device for a week.</p>
+</main>
+<script>(function(){var i=new Image();i.src="/portal/welcome?t="+(new Date().getTime());})();</script>
+<noscript><img src="/portal/welcome" alt="" width="1" height="1" style="position:absolute;left:-9999px"></noscript>
+</body>
+</html>

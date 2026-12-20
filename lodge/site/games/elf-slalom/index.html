@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="es-html">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Elf Slalom - North Pole Lodge</title>
+  <link rel="icon" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../assets/lodge.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-root="../../" data-section="games" data-snow="off" data-header="compact" class="es-body">
+  <header data-lodge-header></header>
+  <main class="es-main">
+    <div class="es-stage" id="es-stage" data-state="title">
+      <canvas class="es-canvas" id="es-canvas" role="img" aria-label="Elf Slalom: a moonlit ski slope with candy-cane gates"></canvas>
+      <div class="es-vignette" aria-hidden="true"></div>
+
+      <!-- Heads-up display -->
+      <div class="es-hud" id="es-hud">
+        <div class="es-hud-left">
+          <div class="es-pill es-pill--score">
+            <span class="es-pill-label">Score</span>
+            <span class="es-num" id="es-score">0</span>
+          </div>
+          <div class="es-pill es-pill--streak" id="es-streak">
+            <span class="es-pill-label">Streak</span>
+            <span class="es-num" id="es-mult">&times;1</span>
+            <span class="es-pips" id="es-pips" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <p class="es-rule" id="es-rule">Miss a gate: streak resets</p>
+        </div>
+        <div class="es-pill es-pill--lives" id="es-lives" role="img" aria-label="3 lives left">
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 16.8C6 13.4 1.2 10.5 1.2 5.9 1.2 1.7 6.6.3 10 4.3 13.4.3 18.8 1.7 18.8 5.9c0 4.6-4.8 7.5-8.8 10.9z"/></svg>
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 16.8C6 13.4 1.2 10.5 1.2 5.9 1.2 1.7 6.6.3 10 4.3 13.4.3 18.8 1.7 18.8 5.9c0 4.6-4.8 7.5-8.8 10.9z"/></svg>
+          <svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 16.8C6 13.4 1.2 10.5 1.2 5.9 1.2 1.7 6.6.3 10 4.3 13.4.3 18.8 1.7 18.8 5.9c0 4.6-4.8 7.5-8.8 10.9z"/></svg>
+        </div>
+      </div>
+
+      <div class="es-btns">
+        <button type="button" class="es-icon-btn" id="es-sound" aria-label="Sound effects" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.3h3.3L12 5.2v13.6l-4.7-4.1H4z" fill="currentColor"/>
+            <g class="es-snd-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.3 9.2a4 4 0 0 1 0 5.6"/><path d="M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/></g>
+            <g class="es-snd-off" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15.6 9.6l5 4.8"/><path d="M20.6 9.6l-5 4.8"/></g>
+          </svg>
+        </button>
+        <button type="button" class="es-icon-btn" id="es-pause" aria-label="Pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.5" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.5" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="es-toast" id="es-toast" role="status" aria-live="polite"><span id="es-toast-text"></span></div>
+
+      <!-- Title screen -->
+      <section class="es-overlay es-overlay--title" id="es-title" aria-labelledby="es-title-h">
+        <div class="es-card es-card--title">
+          <svg class="es-elf" viewBox="0 0 84 84" aria-hidden="true">
+            <path d="M54 66c9-5 19-1 24 8l-7 3c-4-6-10-8-17-4z" fill="#f08a3c"/>
+            <path d="M22 45 7 35l12 20zM62 45l15-10-12 20z" fill="#eec09a"/>
+            <circle cx="42" cy="47" r="21" fill="#f7d9b9"/>
+            <circle cx="29.5" cy="54" r="4.6" fill="#f29c9c" opacity=".75"/>
+            <circle cx="54.5" cy="54" r="4.6" fill="#f29c9c" opacity=".75"/>
+            <circle cx="34" cy="46.5" r="3" fill="#0a1626"/>
+            <circle cx="50" cy="46.5" r="3" fill="#0a1626"/>
+            <circle cx="35" cy="45.4" r="1" fill="#fff"/>
+            <circle cx="51" cy="45.4" r="1" fill="#fff"/>
+            <path d="M34.5 56.5q7.5 7 15 0" fill="none" stroke="#8f1329" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="42" cy="52" r="2.8" fill="#eda98a"/>
+            <path d="M20 37C26 14 44 4 66 9c-8 6-7 17-3 28z" fill="#c41e3a"/>
+            <path d="M52 12c5-3 10-4 14-3-8 6-7 17-3 28h-6c-5-9-7-18-5-25z" fill="#8f1329" opacity=".55"/>
+            <rect x="16" y="33" width="52" height="10" rx="5" fill="#f8f5ee"/>
+            <circle cx="68" cy="9.5" r="5.5" fill="#f2c14e"/>
+            <path d="M65.2 10.3h5.6" stroke="#c9962a" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M22 66c13 6 27 6 40 0l2 9c-14 7-30 7-44 0z" fill="#f2c14e"/>
+            <path d="M30 69.5l-1.5 9M42 71v9M54 69.5l1.5 9" stroke="#f08a3c" stroke-width="3"/>
+          </svg>
+          <h1 class="display es-h1" id="es-title-h">Elf Slalom</h1>
+          <p class="es-how">Drag, or hold a side of the screen, to steer through the candy-cane gates.</p>
+          <ul class="es-hints" aria-label="How to play">
+            <li>
+              <svg viewBox="0 0 48 36" aria-hidden="true"><path d="M13 18H4m0 0 5-5m-5 5 5 5M35 18h9m0 0-5-5m5 5-5 5" stroke="#f2c14e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="18" r="8.5" fill="#f8f5ee"/><circle cx="24" cy="18" r="4.2" fill="#c41e3a"/></svg>
+              <span>Steer</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 36" aria-hidden="true"><g fill="none"><path d="M8 33V12a4 4 0 0 1 8 0v2" stroke="#f8f5ee" stroke-width="4.2" stroke-linecap="round"/><path d="M8 33V12a4 4 0 0 1 8 0v2" stroke="#c41e3a" stroke-width="4.2" stroke-dasharray="3.5 4"/><path d="M40 33V12a4 4 0 0 0-8 0v2" stroke="#f8f5ee" stroke-width="4.2" stroke-linecap="round"/><path d="M40 33V12a4 4 0 0 0-8 0v2" stroke="#c41e3a" stroke-width="4.2" stroke-dasharray="3.5 4"/><path d="m18.5 25 4 4 7-9" stroke="#6fdcab" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+              <span>Gates build a streak</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 48 36" aria-hidden="true"><path d="M15 3 6 16h4.5L3 28h24l-7.5-12H24z" fill="#2a9d6f"/><path d="M15 3 9.5 11h4L8 19h5l-4 6h-6l7.5-9H6z" fill="#e9f0fa" opacity=".9"/><rect x="13" y="28" width="4" height="5" fill="#9a6238"/><path d="M37 13.5c-2-4.2-8.5-3-8.5 2 0 4.3 5.2 7.3 8.5 10.5 3.3-3.2 8.5-6.2 8.5-10.5 0-5-6.5-6.2-8.5-2z" fill="#c41e3a"/><path d="M33.5 17.5h7" stroke="#f8f5ee" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <span>Trees cost a life</span>
+            </li>
+          </ul>
+          <p class="es-how es-how--rule">Miss a gate and your streak resets. Trees and snowballs cost one of your 3 lives.</p>
+          <p class="es-keys" id="es-keys" hidden><kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>A</kbd> <kbd>D</kbd> steer &middot; <kbd>P</kbd> pause &middot; <kbd>M</kbd> sound</p>
+          <button type="button" class="btn btn--lg es-btn es-btn--lg es-play" id="es-play">Play</button>
+          <p class="es-best" id="es-best-title">No best score yet. Go carve one!</p>
+        </div>
+      </section>
+
+      <!-- Paused -->
+      <section class="es-overlay es-overlay--scrim" id="es-paused" aria-labelledby="es-paused-h" hidden>
+        <div class="es-card">
+          <h2 class="display es-h2" id="es-paused-h">Paused</h2>
+          <p class="es-sub">The slope will wait. Your cocoa might not.</p>
+          <p class="es-sub es-sub--small">Miss a gate: streak resets. Trees and snowballs: lose a life.</p>
+          <div class="es-actions">
+            <button type="button" class="btn btn--lg es-btn es-btn--lg" id="es-resume">Resume</button>
+            <button type="button" class="btn btn--ghost es-btn es-btn--ghost" id="es-restart">Start over</button>
+          </div>
+          <a class="es-link" href="../index.html">Back to the Workshop</a>
+        </div>
+      </section>
+
+      <!-- Game over -->
+      <section class="es-overlay es-overlay--scrim" id="es-over" aria-labelledby="es-over-h" hidden>
+        <div class="es-card">
+          <h2 class="display es-h2" id="es-over-h">Run complete!</h2>
+          <p class="es-final"><span class="es-final-label">Score</span> <span class="es-final-num" id="es-final">0</span></p>
+          <p class="es-best" id="es-best-over">Best: 0</p>
+          <p class="es-stats" id="es-stats"></p>
+          <p class="es-sub" id="es-quip"></p>
+          <div class="es-actions">
+            <button type="button" class="btn btn--lg es-btn es-btn--lg" id="es-again">Play again</button>
+            <a class="btn btn--ghost es-btn es-btn--ghost" href="../index.html">Back to the Workshop</a>
+          </div>
+        </div>
+      </section>
+
+      <noscript><p class="es-noscript">Elf Slalom needs JavaScript to run. <a href="../index.html">Back to the Workshop</a></p></noscript>
+    </div>
+  </main>
+</body>
+</html>

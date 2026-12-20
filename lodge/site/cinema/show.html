@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Cinema - North Pole Lodge</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="cinema.css">
+  <script src="../assets/lodge.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="show.js" defer></script>
+  <noscript><style>.needs-js { display: none !important; }</style></noscript>
+</head>
+<body class="cine cine--show" data-root="../" data-section="cinema" data-snow="off" data-header="full">
+  <header data-lodge-header></header>
+  <main class="cinema show">
+
+    <p class="wrap show__top needs-js" id="show-top">
+      <a class="watch__back" href="index.html">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to the Cinema
+      </a>
+    </p>
+
+    <!-- Loading skeleton first; replaced by the not-found or error message when needed. -->
+    <div class="wrap needs-js" id="show-status" aria-live="polite">
+      <div class="skeleton" aria-busy="true">
+        <p class="sr-only">Finding your show...</p>
+        <div class="skeleton__hero skel"></div>
+        <div class="skeleton__line skel"></div>
+        <div class="skeleton__row skel"></div>
+        <div class="skeleton__row skel"></div>
+        <div class="skeleton__row skel"></div>
+      </div>
+    </div>
+
+    <section class="wrap hero show-head" id="show-head" aria-labelledby="show-title" hidden></section>
+
+    <section class="wrap shelf episodes" id="episodes" aria-labelledby="episodes-title" hidden>
+      <div class="shelf__head">
+        <h2 class="display shelf__title" id="episodes-title">Episodes</h2>
+        <span class="shelf__count muted" id="episodes-count"></span>
+      </div>
+      <div class="seasons" id="seasons" role="group" aria-label="Seasons" hidden></div>
+      <ol class="episodes__list" id="episode-list" role="list"></ol>
+    </section>
+
+    <p class="sr-only" id="show-live" role="status"></p>
+
+    <p class="wrap watch__foot" id="show-foot" hidden>
+      <a class="watch__back" href="index.html">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to the Cinema
+      </a>
+    </p>
+
+    <noscript>
+      <div class="wrap">
+        <div class="state">
+          <h1 class="display state__title">The projector needs JavaScript</h1>
+          <p class="state__text">Please switch JavaScript on in your browser to browse and watch the Lodge&rsquo;s shows.</p>
+          <div class="state__actions"><a class="btn" href="index.html">Back to the Cinema</a></div>
+        </div>
+      </div>
+    </noscript>
+
+  </main>
+</body>
+</html>

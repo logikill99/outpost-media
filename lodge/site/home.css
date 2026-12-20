@@ -1,0 +1,775 @@
+/* North Pole Lodge - Home page
+   Sits on top of assets/theme.css. Everything inside :where() below is a
+   zero-specificity fallback, so the shared theme always wins when it loads
+   and the page still looks right if it does not. */
+
+:where(:root) {
+  --night: #0a1626;
+  --night-2: #11243c;
+  --night-3: #1a3352;
+  --pine: #0f4d3a;
+  --pine-bright: #2a9d6f;
+  --berry: #c41e3a;
+  --berry-deep: #8f1329;
+  --gold: #f2c14e;
+  --gold-deep: #c9962a;
+  --snow: #f8f5ee;
+  --frost: #b9c7d8;
+  --cocoa: #4a2c1a;
+  --ember: #f08a3c;
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --font-display: "Lodge Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:where(*) { box-sizing: border-box; }
+:where(body) {
+  margin: 0;
+  background: var(--night);
+  color: var(--snow);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+:where(.wrap) {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+:where(.display) { font-family: var(--font-display); line-height: 1.1; }
+:where(.sr-only) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.home [hidden] { display: none !important; }
+
+.home {
+  display: block;
+  padding-bottom: 8px;
+}
+
+/* ------------------------------------------------------------------ Hero */
+
+.hero {
+  /* Room left under the site header on the first screen. */
+  --hero-avail: calc(100vh - var(--header-h, 104px));
+  /* Phones: tall enough to be a picture, short enough that the three doors
+     start (and mostly fit) on the first screen. */
+  --hero-h: clamp(264px, calc(var(--hero-avail) - 330px), 312px);
+  position: relative;
+  height: var(--hero-h);
+  overflow: hidden;
+}
+@supports (height: 100svh) {
+  .hero { --hero-avail: calc(100svh - var(--header-h, 104px)); }
+}
+@media (min-width: 700px) {
+  .hero { --hero-h: clamp(350px, calc(var(--hero-avail) - 304px), clamp(360px, 21.7vw + 215px, 620px)); }
+}
+/* Phones on their side: nearly the whole first screen, doors peeking below. */
+@media (min-width: 560px) and (max-height: 520px) {
+  .hero { --hero-h: clamp(210px, calc(var(--hero-avail) - 52px), 300px); }
+}
+
+.scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* A box with the proportions of the middle of the drawing (1600 x 520 units,
+   the lodge in its centre), as tall as the hero and centred in it. Everything
+   inside is placed in percentages of this box, so the overlays stay glued to
+   the artwork at every size. On narrow screens the sides are simply cropped. */
+.scene__stage {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(var(--hero-h) * 3.0769); /* 1600 : 520 */
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+/* The drawing itself carries on for another 600 units of hills, pines and sky
+   on each side (viewBox -600 0 2800 520), so short, wide windows are filled
+   from edge to edge. It only fades out beyond that. */
+.scene__art {
+  position: absolute;
+  left: -37.5%;
+  top: 0;
+  width: 175%;
+  height: 100%;
+  display: block;
+}
+
+/* Twinkling stars */
+.tw {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, .65);
+  animation: home-twinkle 4s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+.tw--big {
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border-radius: 0;
+  background: #fff6d8;
+  box-shadow: none;
+  -webkit-clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+/* Twinkles out in the wings are only ever seen on wide screens. */
+.tw--far { display: none; }
+@media (min-width: 1100px) {
+  .tw--far { display: block; }
+}
+@keyframes home-twinkle {
+  0%, 100% { opacity: .2; transform: scale(.6); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+/* Firelight behind the windows and in the lantern */
+.glow {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 218, 140, .6), rgba(255, 184, 84, .22) 55%, rgba(255, 184, 84, 0));
+  opacity: .6;
+  animation: home-glow 6s ease-in-out infinite;
+  will-change: opacity;
+}
+.glow--b { animation-duration: 7.3s; animation-delay: -2.4s; }
+.glow--attic { animation-duration: 8.6s; animation-delay: -4s; }
+.glow--lantern { animation-duration: 4.6s; animation-delay: -1.2s; }
+@keyframes home-glow {
+  0%, 100% { opacity: .25; }
+  14% { opacity: .9; }
+  30% { opacity: .5; }
+  48% { opacity: 1; }
+  66% { opacity: .55; }
+  82% { opacity: .85; }
+}
+
+/* Fairy lights on the eaves: two small layers that take turns to glow */
+.lights {
+  position: absolute;
+  left: 39.375%;
+  top: 49.231%;
+  width: 21.25%;
+  height: 22.308%;
+  opacity: 0;
+  animation: home-lights 3.6s ease-in-out infinite;
+  will-change: opacity;
+}
+.lights--b { animation-delay: -1.8s; }
+.lights i {
+  position: absolute;
+  width: 6%;
+  aspect-ratio: 1;
+  margin: -3% 0 0 -3%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #fff 0, var(--c, #ffd76b) 36%, transparent 100%);
+}
+@keyframes home-lights {
+  0%, 100% { opacity: 0; }
+  40%, 60% { opacity: 1; }
+}
+
+/* Chimney smoke */
+.smoke {
+  position: absolute;
+  left: 54.69%;
+  top: 35.58%;
+  width: 1.625%;
+  aspect-ratio: 1;
+}
+.puff {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(228, 236, 247, .8), rgba(228, 236, 247, .38) 60%, rgba(228, 236, 247, 0));
+  opacity: 0;
+  animation: home-puff 10s linear infinite;
+  animation-delay: calc(var(--i) * -2s);
+  will-change: transform, opacity;
+}
+@keyframes home-puff {
+  0% { transform: translate(0, 20%) scale(.55); opacity: 0; }
+  8% { opacity: .8; }
+  30% { transform: translate(-25%, -110%) scale(1.15); opacity: .62; }
+  62% { transform: translate(110%, -235%) scale(1.9); opacity: .34; }
+  100% { transform: translate(370%, -350%) scale(2.9); opacity: 0; }
+}
+
+/* home.js rests the animations while the scene is scrolled out of view. */
+.hero--resting .tw,
+.hero--resting .glow,
+.hero--resting .lights,
+.hero--resting .puff { animation-play-state: paused; }
+
+.hero__text {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--hero-h) * .02) 12px 0;
+  text-align: center;
+}
+/* Sized from the hero's height so the wordmark always sits in the sky above
+   the roof, never on top of it. The first size is a safe one that any
+   fallback serif fits on one line; home.js switches to the larger size once
+   the narrow display face has really loaded. The line height is the same in
+   both states, so the tagline does not move when that happens. */
+.hero__title {
+  --title-size: min(12vw, calc(var(--hero-h) * .165));
+  margin: 0;
+  font-size: min(9.6vw, calc(var(--hero-h) * .14));
+  line-height: calc(var(--title-size) * 1.2);
+  white-space: nowrap;
+  color: var(--snow);
+  text-shadow: 0 2px 0 rgba(10, 22, 38, .6), 0 6px 26px rgba(10, 22, 38, .85);
+}
+.home--display .hero__title { font-size: var(--title-size); }
+.hero__tag {
+  margin: 4px 0 0;
+  font-size: clamp(1rem, calc(var(--hero-h) * .05), 1.4rem);
+  line-height: 1.3;
+  color: var(--gold);
+  text-shadow: 0 1px 10px rgba(10, 22, 38, .95), 0 0 2px rgba(10, 22, 38, .9);
+}
+
+/* ----------------------------------------------------------------- Doors */
+
+.doors {
+  position: relative;
+  z-index: 1;
+  margin-top: -12px;
+}
+.doors__grid {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doors__grid > li { display: flex; min-width: 0; }
+
+.door {
+  --tint: rgba(196, 30, 58, .2);
+  --accent: #ff8a9b;
+  --name-size: 1.6rem;
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 108px;
+  padding: 10px 10px 10px 10px;
+  border: 1px solid var(--night-3);
+  border-radius: var(--radius);
+  background-color: var(--night-2);
+  background-image: linear-gradient(115deg, var(--tint), rgba(0, 0, 0, 0) 62%);
+  box-shadow: var(--shadow);
+  color: var(--snow);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.door--workshop { --tint: rgba(42, 157, 111, .2); --accent: #5fe6a8; }
+.door--fireside { --tint: rgba(240, 138, 60, .2); --accent: #ffb26b; }
+
+.door__art {
+  display: block;
+  flex: none;
+  width: 104px;
+  height: 88px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--night-3);
+}
+.door__art svg { display: block; width: 100%; height: 100%; }
+.door__body { display: block; flex: 1; min-width: 0; }
+/* Like the wordmark: a smaller size for fallback serifs (which run wide) in
+   the line height of the real thing, then the full size once it has loaded. */
+.door__name {
+  display: block;
+  font-size: calc(var(--name-size) * .72);
+  line-height: calc(var(--name-size) * 1.1);
+  color: var(--snow);
+}
+.home--display .door__name { font-size: var(--name-size); }
+.door__line {
+  display: block;
+  margin-top: 4px;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--frost);
+  text-wrap: balance;
+}
+.door__go {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+  transition: transform .18s ease;
+}
+.door__go svg { display: block; width: 100%; height: 100%; }
+
+.door:active { transform: scale(.985); }
+.door:focus-visible,
+.poster__link:focus-visible,
+.more-link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .door:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .45);
+  }
+  .door:hover .door__go { transform: translateX(4px); }
+}
+
+@media (max-width: 359px) {
+  .door { --name-size: 1.5rem; gap: 10px; }
+  .door__art { width: 88px; height: 80px; }
+  .door__go { width: 20px; height: 20px; }
+}
+
+@media (min-width: 700px) {
+  .doors { margin-top: -20px; }
+  .doors__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .door {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, var(--tint));
+  }
+  .door__art {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 0;
+  }
+  .door { --name-size: clamp(1.6rem, 1rem + 1.4vw, 1.9rem); }
+  .door__body { padding: 14px 18px 18px; }
+  .door__line { margin-top: 6px; padding-right: 34px; }
+  .door__go {
+    position: absolute;
+    right: 14px;
+    bottom: 18px;
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ----------------------------------------------------------- Now showing */
+
+.showing,
+.guest { margin-top: clamp(26px, 5vw, 44px); }
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.45rem + 1.4vw, 2.25rem);
+  line-height: 1.1;
+  color: var(--snow);
+}
+
+.showing__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.more-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 0 2px 0 10px;
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.more-link svg { width: 18px; height: 18px; }
+@media (hover: hover) {
+  .more-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.strip {
+  --pw: clamp(108px, 31vw, 132px);
+  display: flex;
+  margin: 4px calc(var(--gutter, 16px) * -1) 0;
+  padding: 6px 0 12px;
+  overflow-x: auto;
+  scroll-padding-left: var(--gutter, 16px);
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--night-3) transparent;
+}
+/* The room at each end is a real box rather than padding, so it scrolls with
+   the row in every browser and the sticky labels measure from the true edge. */
+.strip::before,
+.strip::after {
+  content: "";
+  flex: none;
+  width: var(--gutter, 16px);
+}
+.strip__group {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.strip__group + .strip__group {
+  margin-left: 20px;
+  padding-left: 20px;
+  border-left: 1px dashed var(--night-3);
+}
+.strip__label {
+  display: block;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--frost);
+  white-space: nowrap;
+}
+/* The label rides along while its own row is being scrolled sideways. */
+h3.strip__label {
+  position: -webkit-sticky;
+  position: sticky;
+  left: var(--gutter, 16px);
+  align-self: flex-start;
+}
+.strip__label--keep { color: var(--gold); }
+.strip__row {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.poster {
+  flex: none;
+  width: var(--pw);
+  scroll-snap-align: start;
+}
+.poster__link {
+  display: block;
+  border-radius: 12px;
+  color: var(--snow);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.poster__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid var(--night-3);
+  border-radius: 12px;
+  background: linear-gradient(165deg, var(--night-3), var(--night-2) 70%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .4);
+  transition: transform .18s ease, border-color .18s ease;
+}
+.poster__ph {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 10px 8px;
+  text-align: center;
+}
+.poster__ph svg { display: block; width: 46%; height: auto; }
+.poster__ph-title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--snow);
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.poster__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.poster__bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(10, 22, 38, .78);
+  box-shadow: 0 0 0 1px rgba(248, 245, 238, .18);
+}
+.poster__bar > span {
+  display: block;
+  height: 100%;
+  min-width: 6px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+/* The caption always keeps room for two title lines and the small line under
+   them, so the strip is the same height whatever the titles are, and the
+   empty frames shown while the library loads take up exactly as much. */
+.poster__cap {
+  display: block;
+  min-height: calc(3.72rem + 10px);
+  padding-top: 8px;
+}
+.poster__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
+.poster__meta {
+  display: block;
+  margin-top: 2px;
+  font-size: .9375rem;
+  line-height: 1.3;
+  color: var(--frost);
+}
+/* Empty frames that hold the strip's place while the library is on its way.
+   The blank label only takes up room when a "Keep watching" row is expected. */
+.poster--ghost .poster__frame {
+  box-shadow: none;
+  opacity: .6;
+}
+.strip__label--ghost { display: none; }
+.showing--labelled .strip__label--ghost { display: block; }
+.poster__link:active .poster__frame { transform: scale(.98); }
+@media (hover: hover) {
+  .poster__link:hover .poster__frame { transform: translateY(-3px); border-color: var(--gold); }
+}
+@media (min-width: 700px) {
+  .strip { --pw: clamp(118px, calc((min(100vw, 1100px) - 176px) / 6), 156px); }
+}
+
+/* ------------------------------------------------- Sleeps + How it works */
+
+.guest { display: grid; gap: 16px; }
+.sleeps,
+.how {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid var(--night-3);
+  border-radius: var(--radius);
+  background: var(--night-2);
+  box-shadow: var(--shadow);
+}
+
+.sleeps {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-image: linear-gradient(140deg, rgba(196, 30, 58, .16), rgba(0, 0, 0, 0) 60%);
+}
+.sleeps__main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.bauble {
+  position: relative;
+  flex: none;
+  width: 84px;
+  padding-top: 12px;
+}
+.bauble__cap {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 22px;
+  height: 14px;
+  margin-left: -11px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(var(--gold), var(--gold-deep));
+}
+.bauble__cap::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  box-sizing: border-box;
+  border: 2.5px solid var(--gold-deep);
+  border-radius: 50%;
+}
+.bauble__ball {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #ff7386 0, var(--berry) 40%, var(--berry-deep) 100%);
+  box-shadow: inset 0 -8px 14px rgba(0, 0, 0, .25), 0 6px 16px rgba(0, 0, 0, .35);
+}
+.bauble__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--snow);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .22);
+}
+.bauble__num--long { font-size: 2rem; }
+.bauble__num svg { display: block; width: 40px; height: 40px; color: var(--gold); }
+.sleeps__body { min-width: 0; }
+.sleeps__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.4rem + 1vw, 2rem);
+  line-height: 1.1;
+  color: var(--snow);
+}
+.sleeps__line { margin: 6px 0 0; font-size: 1rem; line-height: 1.4; color: var(--snow); text-wrap: balance; }
+.sleeps__note {
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--night-3);
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--frost);
+}
+
+.how__steps {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: how-step;
+}
+.how__steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  counter-increment: how-step;
+}
+.how__steps li::before {
+  content: counter(how-step);
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #2b1a04;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.how__steps li > span { min-width: 0; }
+.how__steps strong { color: var(--gold); font-weight: 700; overflow-wrap: anywhere; }
+.how__note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--night-3);
+  font-size: 1rem;
+  color: var(--frost);
+}
+.how__note svg { flex: none; width: 20px; height: 20px; color: var(--pine-bright); }
+
+@media (min-width: 820px) {
+  .guest { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; }
+  .sleeps,
+  .how { padding: 24px; }
+  .sleeps__main { gap: 20px; }
+}
+
+/* -------------------------------------------------------- Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .tw,
+  .glow,
+  .lights,
+  .puff { animation: none; }
+  .tw { opacity: .85; }
+  .glow { opacity: .6; }
+  .lights { opacity: .45; }
+  .puff {
+    opacity: calc(.62 - var(--i) * .12);
+    transform: translate(calc(var(--i) * var(--i) * 22%), calc(var(--i) * -80% - 10%)) scale(calc(.7 + var(--i) * .45));
+  }
+  .door,
+  .door__go,
+  .poster__frame { transition: none; }
+  .door:hover,
+  .door:active,
+  .poster__link:hover .poster__frame,
+  .poster__link:active .poster__frame { transform: none; }
+}

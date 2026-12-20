@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Cocoa Catch - North Pole Lodge</title>
+  <link rel="icon" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../assets/lodge.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-root="../../" data-section="games" data-header="compact" data-snow="off" class="cc-body">
+  <header data-lodge-header></header>
+  <main class="cc-main" id="main">
+    <div class="cc-stage" id="stage" data-state="title">
+      <canvas id="game" role="img" aria-label="Cocoa Catch play area: a mug of cocoa on a kitchen counter under a snowy window"></canvas>
+
+      <div class="cc-hud" id="hud">
+        <div class="cc-hud-left">
+          <div class="cc-lives" id="lives" role="img" aria-label="Lives: 3">
+            <svg class="cc-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.3C4.6 14.5 1.6 11 1.6 7.3 1.6 4.1 4 1.7 7 1.7c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3 0 5.4 2.4 5.4 5.6 0 3.7-3 7.2-10.4 13z"/></svg>
+            <svg class="cc-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.3C4.6 14.5 1.6 11 1.6 7.3 1.6 4.1 4 1.7 7 1.7c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3 0 5.4 2.4 5.4 5.6 0 3.7-3 7.2-10.4 13z"/></svg>
+            <svg class="cc-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20.3C4.6 14.5 1.6 11 1.6 7.3 1.6 4.1 4 1.7 7 1.7c2 0 3.8 1 5 2.7 1.2-1.7 3-2.7 5-2.7 3 0 5.4 2.4 5.4 5.6 0 3.7-3 7.2-10.4 13z"/></svg>
+          </div>
+          <div class="cc-wave" id="waveLabel">Wave 1</div>
+        </div>
+        <div class="cc-hud-mid">
+          <div class="cc-score" id="score" aria-label="Score">0</div>
+          <div class="cc-mult" id="mult" aria-label="Score multiplier">x2</div>
+        </div>
+        <div class="cc-hud-right">
+          <button type="button" class="cc-icon-btn" id="btnSound" aria-label="Mute sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9.4h3.4L12 5.4v13.2l-4.6-4H4z" fill="currentColor"/>
+              <g class="cc-snd-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M17.9 6.6a7.6 7.6 0 0 1 0 10.8"/></g>
+              <g class="cc-snd-off" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15.6 9.6l5 4.8"/><path d="M20.6 9.6l-5 4.8"/></g>
+            </svg>
+          </button>
+          <button type="button" class="cc-icon-btn" id="btnPause" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.4" height="14" rx="1.5" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.5" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <section class="cc-screen cc-screen--title" id="screenTitle" aria-labelledby="ccTitle">
+        <div class="card cc-card">
+          <div class="cc-col">
+            <h1 class="display cc-title" id="ccTitle">Cocoa Catch</h1>
+            <p class="cc-how" id="howText">Catch marshmallows and treats in your mug. Dodge the coal and icicles: three bumps and it is bedtime!</p>
+            <div class="cc-legend">
+              <div class="cc-legend-group cc-good" role="img" aria-label="Catch these: marshmallows, candy canes, peppermints and gold stars">
+                <span class="cc-legend-label">Catch</span>
+                <canvas class="cc-ico" data-ico="mm" width="36" height="36"></canvas>
+                <canvas class="cc-ico" data-ico="cane" width="36" height="36"></canvas>
+                <canvas class="cc-ico" data-ico="mint" width="36" height="36"></canvas>
+                <canvas class="cc-ico" data-ico="star" width="36" height="36"></canvas>
+              </div>
+              <div class="cc-legend-group cc-bad" role="img" aria-label="Dodge these: lumps of coal and icicles">
+                <span class="cc-legend-label">Dodge</span>
+                <canvas class="cc-ico" data-ico="coal" width="36" height="36"></canvas>
+                <canvas class="cc-ico" data-ico="ice" width="36" height="36"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="cc-col cc-col--go">
+            <p class="cc-ctl" id="hintTouch">Drag anywhere to slide the mug.</p>
+            <p class="cc-ctl" id="hintKeys" hidden>Move the mouse, or press <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>A</kbd> <kbd>D</kbd>.<br><kbd>P</kbd> pauses the game.</p>
+            <button type="button" class="btn btn--lg cc-play" id="btnPlay">Play</button>
+            <p class="cc-best">Best score: <strong id="bestTitle">0</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="cc-screen" id="screenPause" aria-labelledby="ccPaused" hidden>
+        <div class="card cc-card">
+          <div class="cc-col">
+            <h2 class="display cc-title cc-title--sm" id="ccPaused">Paused</h2>
+            <p class="cc-how">The cocoa is keeping warm. Take your time.</p>
+          </div>
+          <div class="cc-col cc-col--go">
+            <button type="button" class="btn btn--lg cc-play" id="btnResume">Resume</button>
+            <div class="cc-actions">
+              <button type="button" class="btn btn--ghost" id="btnRestart">Start over</button>
+              <a class="btn btn--ghost" href="../index.html">Workshop</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cc-screen" id="screenOver" aria-labelledby="overTitle" hidden>
+        <div class="card cc-card">
+          <div class="cc-col">
+            <h2 class="display cc-title cc-title--sm" id="overTitle">Cocoa break!</h2>
+            <p class="cc-how" id="overLine">You caught 0 marshmallows and reached wave 1.</p>
+            <div class="cc-scores">
+              <div class="cc-scorebox"><span class="cc-label">Score</span><strong id="overScore">0</strong></div>
+              <div class="cc-scorebox"><span class="cc-label">Best</span><strong id="overBest">0</strong></div>
+            </div>
+            <p class="cc-newbest" id="overNew" hidden>New best score!</p>
+          </div>
+          <div class="cc-col cc-col--go">
+            <button type="button" class="btn btn--lg cc-play" id="btnAgain">Play again</button>
+            <div class="cc-actions">
+              <a class="btn btn--ghost" href="../index.html">Back to the Workshop</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="sr-only" id="live" aria-live="polite"></div>
+      <div class="cc-probe" id="probe" aria-hidden="true"></div>
+    </div>
+    <noscript><p class="cc-noscript">Cocoa Catch needs JavaScript switched on to play.</p></noscript>
+  </main>
+</body>
+</html>

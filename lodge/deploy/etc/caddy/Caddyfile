@@ -1,0 +1,37 @@
+# North Pole Lodge: static site + movie files on :80.
+# The previous Outpost config is saved next to this file as Caddyfile.outpost-backup.
+:80 {
+	# Captive-portal probes (iOS/macOS, Android, Windows, Firefox) and the welcome-card
+	# memory go to lodge-portal (127.0.0.1:8053). A device that has not seen the card is
+	# sent to /portal/ so it pops up; once the card has been shown, the device gets the
+	# normal "internet OK" answers for a week, so the pop-up does not keep coming back.
+	@captive path /hotspot-detect.html /library/test/success.html /generate_204 /gen_204 /ncsi.txt /connecttest.txt /redirect /success.txt /canonical.html /portal/welcome /portal/forget /portal/status
+	handle @captive {
+		reverse_proxy 127.0.0.1:8053
+	}
+
+	# Movie files, posters and the library manifest, straight from disk.
+	# file_server answers Range requests, which is what makes seeking work.
+	handle /media/* {
+		root * /home/outpost/outpost-media
+		@manifest path /media/library.json
+		header @manifest Cache-Control "no-cache"
+		encode gzip
+		file_server
+	}
+
+	# Everything else is the Lodge site.
+	handle {
+		root * /home/outpost/lodge
+		encode gzip
+		header Cache-Control "no-cache"
+		file_server
+	}
+
+	# If lodge-portal is not running, probes still pop the welcome card (old behaviour).
+	handle_errors 502 503 504 {
+		@probe path /hotspot-detect.html /library/test/success.html /generate_204 /gen_204 /ncsi.txt /connecttest.txt /redirect /success.txt /canonical.html
+		redir @probe http://10.0.0.1/portal/ 302
+		respond 204
+	}
+}

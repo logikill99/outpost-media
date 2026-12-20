@@ -1,0 +1,664 @@
+/* =============================================================================
+   NORTH POLE LODGE - Fireside (fireside/fireside.css)
+   A full-window fireplace. The scene itself is drawn by fireside.js; this file
+   stacks the layers, lays out the controls and fades the chrome when idle.
+
+   Control layouts
+     A  default            three rows (phones in portrait)
+     B  600px and wider    two rows with captions (tablets)
+     C  1040px and wider   one row with captions (laptops, TVs)
+     D  short windows      one compact row (phones in landscape)
+   ========================================================================== */
+
+html {
+  height: 100%;
+}
+
+body[data-section="fireside"] {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #05070b none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fs-main {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+/* The shared theme normally provides these two; they are repeated here so the
+   page still holds together if theme.css fails to load. */
+.fs-main,
+.fs-main *,
+.fs-main *::before,
+.fs-main *::after {
+  box-sizing: border-box;
+}
+
+.fs-main .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* ---------- The scene ------------------------------------------------------ */
+
+/* The stage is a little larger than the window so the whole picture can drift
+   by a few pixels over time (kind to OLED screens) without showing an edge.
+   Until the script has painted, a plain warm glow stands in for the fire. */
+.fs-stage {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  bottom: -6px;
+  left: -6px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 46% 30% at 50% 74%, rgba(240, 138, 60, .5) 0%, rgba(143, 19, 41, .2) 55%, rgba(5, 7, 11, 0) 100%),
+    #0b0806;
+}
+
+.fs-stage.fs-ready {
+  background: #020203;
+}
+
+.fs-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fs-bloom {
+  position: absolute;
+  opacity: 0;
+  background: radial-gradient(closest-side, rgba(255, 156, 74, .36) 0%, rgba(255, 126, 52, .17) 32%, rgba(255, 104, 40, .06) 64%, rgba(255, 96, 36, 0) 100%);
+  pointer-events: none;
+}
+
+/* The firebox is clipped to the arch of the opening; fireside.js sets its
+   place, size and corner radii. */
+.fs-firebox {
+  position: absolute;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.fs-fire,
+.fs-logs {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+}
+
+.fs-noscript {
+  position: absolute;
+  top: 40%;
+  right: 24px;
+  left: 24px;
+  margin: 0;
+  color: var(--snow, #f8f5ee);
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+
+/* ---------- Chrome that fades when nobody is touching anything ------------- */
+
+body[data-section="fireside"] [data-lodge-header] {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 30;
+  background: linear-gradient(180deg, rgba(4, 7, 12, .84) 0%, rgba(4, 7, 12, .5) 60%, rgba(4, 7, 12, 0) 100%);
+  transition: opacity .7s ease;
+}
+
+body[data-section="fireside"] [data-lodge-header]::after {
+  display: none;
+}
+
+.fs-controls {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  padding: 0 max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+  pointer-events: none;
+  transition: opacity .7s ease;
+}
+
+body.fs-idle [data-lodge-header],
+body.fs-idle .fs-controls {
+  opacity: 0;
+}
+
+body.fs-idle [data-lodge-header],
+body.fs-idle .fs-panel {
+  pointer-events: none;
+}
+
+body.fs-idle,
+body.fs-idle * {
+  cursor: none !important;
+}
+
+
+/* ---------- Control panel -------------------------------------------------- */
+
+.fs-panel {
+  width: 100%;
+  max-width: 520px;
+  padding: 10px 12px;
+  border: 1px solid rgba(248, 245, 238, .14);
+  border-radius: 22px;
+  background: rgba(8, 14, 25, .94);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .55);
+  color: var(--snow, #f8f5ee);
+  font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  pointer-events: auto;
+}
+
+.fs-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  padding: 2px 4px 10px;
+  text-align: center;
+}
+
+.fs-status[hidden],
+.fs-stoke[hidden],
+.fs-full[hidden] {
+  display: none;
+}
+
+.fs-status__text {
+  margin: 0;
+  color: var(--frost, #b9c7d8);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+/* Wears the theme's gold .btn; the essentials are repeated as a fallback. */
+.fs-stoke {
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--gold, #f2c14e);
+  color: #2a1a05;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fs-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "sound vol full"
+    "fire fire fire"
+    "sleep sleep sleep";
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.fs-sound { grid-area: sound; }
+.fs-volume { grid-area: vol; }
+.fs-full { grid-area: full; }
+.fs-group--fire { grid-area: fire; }
+.fs-group--sleep { grid-area: sleep; }
+
+/* Round outline buttons: sound and full screen. */
+.fs-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px 0 11px;
+  border: 1px solid rgba(248, 245, 238, .34);
+  border-radius: 999px;
+  background: rgba(248, 245, 238, .05);
+  color: var(--snow, #f8f5ee);
+  font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.fs-btn svg {
+  display: block;
+  flex: none;
+}
+
+.fs-btn:active {
+  background: rgba(248, 245, 238, .16);
+}
+
+.fs-btn[aria-pressed="true"],
+.fs-sound.is-armed {
+  border-color: var(--gold, #f2c14e);
+  color: var(--gold, #f2c14e);
+}
+
+.fs-sound[aria-pressed="true"] {
+  background: rgba(242, 193, 78, .14);
+}
+
+.fs-btn[aria-pressed="true"] .fs-ico-off,
+.fs-btn[aria-pressed="false"] .fs-ico-on {
+  display: none;
+}
+
+/* The full screen button is icon-only where space is tight. */
+.fs-full {
+  padding: 0;
+}
+
+.fs-full .fs-btn__label {
+  display: none;
+}
+
+.fs-volume {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.fs-volume input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--gold, #f2c14e);
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+/* A caption (icon, and its word where there is room) beside a row of choices. */
+.fs-group {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.fs-cap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--gold, #f2c14e);
+}
+
+.fs-cap svg {
+  display: block;
+  flex: none;
+}
+
+.fs-cap__text {
+  display: none;
+}
+
+.fs-seg {
+  display: grid;
+  grid-auto-columns: minmax(min-content, 1fr);
+  grid-auto-flow: column;
+  border-radius: 999px;
+  background: rgba(26, 51, 82, .62);
+  box-shadow: inset 0 0 0 1px rgba(248, 245, 238, .1);
+}
+
+/* The 3px clear border insets the highlight while the whole 44px stays
+   tappable. */
+.fs-seg__btn {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 4px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  background-clip: padding-box;
+  color: var(--snow, #f8f5ee);
+  font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.fs-seg__btn:active {
+  background-color: rgba(248, 245, 238, .14);
+}
+
+.fs-seg__btn[aria-pressed="true"] {
+  background-color: var(--gold, #f2c14e);
+  color: #2a1a05;
+}
+
+/* Plain :focus first, for browsers that do not know :focus-visible. */
+.fs-btn:focus,
+.fs-seg__btn:focus,
+.fs-stoke:focus,
+.fs-volume input:focus {
+  outline: 3px solid var(--gold, #f2c14e);
+  outline-offset: 2px;
+}
+
+.fs-seg__btn[aria-pressed="true"]:focus {
+  outline-color: var(--snow, #f8f5ee);
+}
+
+.fs-btn:focus:not(:focus-visible),
+.fs-seg__btn:focus:not(:focus-visible),
+.fs-stoke:focus:not(:focus-visible),
+.fs-volume input:focus:not(:focus-visible) {
+  outline: none;
+}
+
+@media (hover: hover) {
+  .fs-btn:hover {
+    border-color: var(--snow, #f8f5ee);
+    background: rgba(248, 245, 238, .12);
+  }
+
+  .fs-btn[aria-pressed="true"]:hover {
+    border-color: var(--gold, #f2c14e);
+  }
+
+  .fs-seg__btn:hover {
+    background-color: rgba(248, 245, 238, .1);
+  }
+
+  .fs-seg__btn[aria-pressed="true"]:hover {
+    background-color: #f8d06e;
+  }
+}
+
+/* Narrow phones: a touch less padding so "120 min" still fits. */
+@media (max-width: 379px) {
+  .fs-panel {
+    padding: 10px;
+  }
+
+  .fs-grid {
+    gap: 8px;
+  }
+
+  .fs-group {
+    gap: 6px;
+  }
+
+  .fs-seg__btn {
+    padding: 0 2px;
+    font-size: .9375rem;
+  }
+
+  .fs-btn {
+    padding: 0 11px 0 9px;
+  }
+
+  .fs-full {
+    padding: 0;
+  }
+}
+
+
+/* ---------- B: two rows with captions (600px and wider) -------------------- */
+
+@media (min-width: 600px) {
+  .fs-panel {
+    max-width: 700px;
+    padding: 12px 16px 14px;
+  }
+
+  .fs-grid {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    grid-template-areas:
+      "sound vol vol full"
+      "fire fire sleep sleep";
+    gap: 10px 16px;
+  }
+
+  .fs-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .fs-cap {
+    justify-content: flex-start;
+    padding-left: 6px;
+    color: var(--frost, #b9c7d8);
+    font-size: .8125rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .fs-cap svg {
+    width: 16px;
+    height: 16px;
+    color: var(--gold, #f2c14e);
+  }
+
+  .fs-cap__text {
+    display: inline;
+  }
+
+  .fs-full {
+    padding: 0 14px 0 11px;
+  }
+
+  .fs-full .fs-btn__label {
+    display: inline;
+  }
+}
+
+
+/* ---------- C: one row with captions (1040px and wider) -------------------- */
+
+@media (min-width: 1040px) {
+  .fs-panel {
+    width: auto;
+    max-width: none;
+    padding: 10px 18px 14px;
+  }
+
+  .fs-grid {
+    grid-template-columns: auto 130px auto auto auto;
+    grid-template-areas: "sound vol fire sleep full";
+    align-items: end;
+    gap: 0 18px;
+  }
+
+  .fs-group--fire .fs-seg__btn {
+    min-width: 84px;
+  }
+
+  .fs-group--sleep .fs-seg__btn {
+    min-width: 70px;
+  }
+}
+
+
+/* ---------- D: one compact row (short windows, phones in landscape) -------- */
+
+@media (max-height: 480px) and (min-width: 660px) {
+  .fs-panel {
+    width: auto;
+    max-width: 100%;
+    padding: 7px 10px;
+    border-radius: 999px;
+  }
+
+  .fs-status {
+    padding: 0 4px 6px;
+  }
+
+  .fs-grid {
+    grid-template-columns: auto minmax(52px, 110px) auto auto auto;
+    grid-template-areas: "sound vol fire sleep full";
+    align-items: center;
+    gap: 0 10px;
+  }
+
+  .fs-btn,
+  .fs-full {
+    padding: 0;
+  }
+
+  .fs-btn .fs-btn__label,
+  .fs-full .fs-btn__label {
+    display: none;
+  }
+
+  .fs-group {
+    grid-template-columns: auto auto;
+    gap: 6px;
+  }
+
+  .fs-group--fire {
+    grid-template-columns: auto;
+  }
+
+  .fs-group--fire .fs-cap {
+    display: none;
+  }
+
+  .fs-cap {
+    padding-left: 0;
+    color: var(--gold, #f2c14e);
+  }
+
+  .fs-cap svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .fs-cap__text {
+    display: none;
+  }
+
+  .fs-seg__btn,
+  .fs-group--fire .fs-seg__btn,
+  .fs-group--sleep .fs-seg__btn {
+    min-width: 44px;
+    padding: 0 8px;
+    font-size: .9375rem;
+  }
+
+  .fs-unit {
+    display: none;
+  }
+}
+
+@media (max-height: 480px) and (min-width: 800px) {
+  .fs-unit {
+    display: inline;
+  }
+
+  .fs-grid {
+    gap: 0 12px;
+  }
+}
+
+/* Short and narrow (a small phone on its side): two tight rows. */
+@media (max-height: 480px) and (max-width: 659px) {
+  .fs-panel {
+    max-width: 560px;
+    padding: 7px 10px;
+  }
+
+  .fs-grid {
+    grid-template-columns: auto minmax(40px, 1fr) auto auto;
+    grid-template-areas:
+      "sound vol fire full"
+      "sleep sleep sleep sleep";
+    gap: 6px 8px;
+  }
+
+  .fs-btn,
+  .fs-full {
+    padding: 0;
+  }
+
+  .fs-btn .fs-btn__label {
+    display: none;
+  }
+
+  .fs-group--fire {
+    grid-template-columns: auto;
+  }
+
+  .fs-group--fire .fs-cap {
+    display: none;
+  }
+
+  .fs-group--fire .fs-seg__btn {
+    padding: 0 8px;
+    font-size: .9375rem;
+  }
+}
+
+
+/* ---------- Reduced motion ------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-section="fireside"] [data-lodge-header],
+  .fs-controls,
+  .fs-btn,
+  .fs-seg__btn {
+    transition-duration: .01s;
+  }
+}

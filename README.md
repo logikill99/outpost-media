@@ -4,6 +4,8 @@ A portable offline event server for places where cell service is nonexistent or 
 
 Runs on a Raspberry Pi Zero 2W, broadcasts its own WiFi AP, and serves a self-contained site with movies, a live chat room, browser games, an offline library, and a CTF challenge. No internet required — everything is local.
 
+> **Holiday edition:** [`lodge/`](lodge/) turns the same Pi into the *North Pole Lodge*, a Christmas cinema with original games, a fireside, and a welcome card that pops up once instead of every time. It also includes the media pipeline and end-to-end tests. You can switch back to Outpost with one script.
+
 ---
 
 ## Hardware

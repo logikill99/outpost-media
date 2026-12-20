@@ -1,0 +1,1243 @@
+/* Light the Tree - page styles.
+   Works with the shared theme, and still looks right if the theme fails to load
+   (every shared token is read with a local fallback). */
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  --l-night: var(--night, #0a1626);
+  --l-night-2: var(--night-2, #11243c);
+  --l-night-3: var(--night-3, #1a3352);
+  --l-pine: var(--pine, #0f4d3a);
+  --l-pine-bright: var(--pine-bright, #2a9d6f);
+  --l-berry: var(--berry, #c41e3a);
+  --l-berry-deep: var(--berry-deep, #8f1329);
+  --l-gold: var(--gold, #f2c14e);
+  --l-gold-deep: var(--gold-deep, #c9962a);
+  --l-snow: var(--snow, #f8f5ee);
+  --l-frost: var(--frost, #b9c7d8);
+  --l-display: var(--font-display, "Lodge Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
+  --l-body: var(--font-body, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--l-night);
+  color: var(--l-snow);
+  font-family: var(--l-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body > header {
+  flex: none;
+}
+
+.ltt,
+.ltt *,
+.ltt *::before,
+.ltt *::after {
+  box-sizing: border-box;
+}
+
+.ltt [hidden] {
+  display: none !important;
+}
+
+/* ---------- Frame: HUD / stage / bar ---------------------------------------- */
+
+.ltt {
+  position: relative;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "hud" "stage" "bar";
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: #050c19;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.ltt-hud {
+  grid-area: hud;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: linear-gradient(180deg, rgba(17, 36, 60, .55), rgba(10, 22, 38, .2));
+}
+
+.ltt-stats {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ltt-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 3px 9px;
+  border-radius: 12px;
+  background: rgba(17, 36, 60, .82);
+  box-shadow: inset 0 0 0 1px rgba(185, 199, 216, .13);
+  line-height: 1.12;
+}
+
+.ltt-stat--grow {
+  flex: 1 1 auto;
+}
+
+.ltt-stat--par {
+  display: none;
+}
+
+.ltt-k {
+  color: var(--l-frost);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ltt-v {
+  color: var(--l-snow);
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ltt-parin {
+  color: var(--l-frost);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ltt-hudbtns {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.ltt-stage {
+  grid-area: stage;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--l-night);
+  touch-action: none;
+}
+
+#lttCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#lttCanvas:focus-visible {
+  outline: 2px solid rgba(242, 193, 78, .6);
+  outline-offset: -2px;
+}
+
+.ltt-coach {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  left: 10px;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+  animation: ltt-drop .35s ease-out both;
+}
+
+/* Where the star would be covered, the bubble moves: onto the snow under the
+   tree, or beside the board (game.js picks, see placeCoach). */
+.ltt-coach.is-low {
+  top: auto;
+  bottom: 8px;
+}
+
+.ltt-coach.is-side {
+  top: 8px;
+  right: auto;
+  left: 8px;
+  text-align: left;
+}
+
+.ltt-coach span {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(248, 245, 238, .95);
+  color: #14233a;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.ltt-bar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px 8px;
+  background: linear-gradient(0deg, rgba(17, 36, 60, .6), rgba(10, 22, 38, .15));
+}
+
+.ltt-meter {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 4px 12px 4px 8px;
+  border-radius: 999px;
+  background: rgba(17, 36, 60, .82);
+  box-shadow: inset 0 0 0 1px rgba(185, 199, 216, .13);
+  color: var(--l-snow);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ltt-meter__ico {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: #56688a;
+  transition: color .2s ease;
+}
+
+.ltt-meter.is-some .ltt-meter__ico {
+  color: var(--l-gold);
+}
+
+.ltt-meter.is-all {
+  box-shadow: inset 0 0 0 1.5px var(--l-gold);
+  color: var(--l-gold);
+}
+
+.ltt-meter.is-bump {
+  animation: ltt-bump .28s ease-out;
+}
+
+/* The title screen gets the whole stage to itself. The results sheet covers
+   the bar but keeps its space; game.js then slides the tree clear of the sheet. */
+.ltt[data-state="title"] .ltt-hud,
+.ltt[data-state="title"] .ltt-bar {
+  display: none;
+}
+
+.ltt[data-state="over"] .ltt-bar {
+  visibility: hidden;
+}
+
+/* ---------- Buttons ---------------------------------------------------------- */
+
+.ltt-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 20px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: var(--l-berry);
+  color: var(--l-snow);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 0 var(--l-berry-deep), 0 8px 18px rgba(0, 0, 0, .28);
+  font-family: var(--l-body);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+}
+
+.ltt-btn:active {
+  transform: translateY(2px);
+}
+
+.ltt-btn:disabled {
+  opacity: .45;
+  cursor: default;
+  transform: none;
+}
+
+.ltt-btn--gold {
+  background: var(--l-gold);
+  color: #2a1a05;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 2px 0 var(--l-gold-deep), 0 8px 18px rgba(0, 0, 0, .28);
+}
+
+.ltt-btn--ghost {
+  border-color: rgba(248, 245, 238, .36);
+  background: rgba(17, 36, 60, .82);
+  color: var(--l-snow);
+  box-shadow: none;
+}
+
+.ltt-btn--lg {
+  min-height: 56px;
+  padding: 12px 32px;
+  font-size: 20px;
+}
+
+.ltt-btn--bar {
+  padding: 6px 14px 6px 11px;
+  font-size: 16px;
+}
+
+.ltt-btn.is-armed {
+  border-color: var(--l-gold);
+  background: rgba(242, 193, 78, .18);
+  color: var(--l-gold);
+}
+
+.ltt-ico {
+  display: block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.ltt-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--l-gold);
+  color: #2a1a05;
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ltt-btn:disabled .ltt-count {
+  background: #56688a;
+  color: var(--l-night);
+}
+
+.ltt-icon {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid rgba(248, 245, 238, .3);
+  border-radius: 50%;
+  background: rgba(17, 36, 60, .82);
+  color: var(--l-snow);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
+}
+
+.ltt-icon:active {
+  transform: scale(.94);
+}
+
+.ltt-icon:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.ltt-ico--off,
+.js-sound[aria-pressed="true"] .ltt-ico--on {
+  display: none;
+}
+
+.js-sound[aria-pressed="true"] .ltt-ico--off {
+  display: block;
+}
+
+.js-sound[aria-pressed="true"] {
+  color: var(--l-frost);
+}
+
+.ltt :focus-visible {
+  outline: 3px solid var(--l-gold);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .ltt-btn:hover {
+    background: #d92c4a;
+  }
+
+  .ltt-btn--gold:hover {
+    background: #f8d06e;
+  }
+
+  .ltt-btn--ghost:hover,
+  .ltt-icon:hover {
+    border-color: var(--l-snow);
+    background: var(--l-night-3);
+  }
+
+  .ltt-btn:disabled:hover {
+    background: var(--l-berry);
+  }
+
+  .ltt-btn--ghost:disabled:hover,
+  .ltt-icon:disabled:hover {
+    border-color: rgba(248, 245, 238, .36);
+    background: rgba(17, 36, 60, .82);
+  }
+}
+
+/* ---------- Overlays --------------------------------------------------------- */
+
+.ltt-ovl {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  background: rgba(5, 12, 22, .58);
+  animation: ltt-fade .22s ease-out both;
+}
+
+.ltt-ovl--title {
+  background: linear-gradient(180deg, rgba(5, 12, 22, .2) 0%, rgba(5, 12, 22, .62) 30%, rgba(5, 12, 22, .7) 100%);
+}
+
+.ltt-card {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  max-height: 100%;
+  padding: 18px 18px 14px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(22, 44, 72, .96), rgba(13, 28, 48, .97));
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(242, 193, 78, .22);
+  color: var(--l-snow);
+  text-align: center;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: ltt-rise .3s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+
+.ltt-card__sound {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.ltt-h1 {
+  margin: 4px 44px 2px;
+  color: var(--l-gold);
+  font-family: var(--l-display);
+  font-size: clamp(32px, 10.6vw, 58px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: .012em;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .35), 0 0 22px rgba(242, 193, 78, .28);
+}
+
+.ltt-h2 {
+  margin: 2px 0 4px;
+  color: var(--l-gold);
+  font-family: var(--l-display);
+  font-size: clamp(32px, 9vw, 42px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: .012em;
+}
+
+.ltt-tag {
+  margin: 0 0 8px;
+  color: var(--l-frost);
+  font-size: 16px;
+}
+
+.ltt-how {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  margin: 0 auto 6px;
+}
+
+.ltt-howtxt {
+  max-width: 34ch;
+  margin: 0 auto 12px;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.ltt-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
+.ltt-step__v {
+  min-width: 96px;
+  font-family: var(--l-display);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ltt-btn--play {
+  width: min(100%, 300px);
+}
+
+.ltt-best {
+  margin: 10px 0 4px;
+  color: var(--l-gold);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ltt-tip {
+  max-width: 40ch;
+  margin: 0 auto 4px;
+  color: var(--l-frost);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.ltt-tip--keys {
+  display: none;
+}
+
+.ltt-tip kbd {
+  display: inline-block;
+  min-width: 1.5em;
+  padding: 0 .35em;
+  border: 1px solid rgba(185, 199, 216, .45);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: rgba(6, 14, 26, .6);
+  color: var(--l-snow);
+  font-family: inherit;
+  font-size: .9em;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ltt-tip--keys {
+    display: block;
+  }
+
+  .ltt-tip--touch {
+    display: none;
+  }
+}
+
+.ltt-links {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+
+.ltt-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--l-gold);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: .08em;
+  text-underline-offset: .18em;
+  touch-action: manipulation;
+}
+
+.ltt-muted {
+  margin: 0 0 14px;
+  color: var(--l-frost);
+  font-size: 17px;
+}
+
+.ltt-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.ltt-stack--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: none;
+}
+
+.ltt-stack--row .ltt-btn {
+  flex: 1 1 auto;
+}
+
+/* ---------- Results sheet ---------------------------------------------------- */
+
+.ltt-ovl--win {
+  align-items: flex-end;
+  padding: 0;
+  background: none;
+  pointer-events: none;
+}
+
+.ltt-card--win {
+  max-width: 520px;
+  padding: 12px 16px max(10px, env(safe-area-inset-bottom, 0px));
+  border-radius: 24px 24px 0 0;
+  /* Solid, so the side rail it covers in landscape cannot ghost through. */
+  background: linear-gradient(180deg, #162c48, #0d1c30);
+  pointer-events: auto;
+  animation-name: ltt-sheet;
+}
+
+.ltt-stars {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 2px;
+}
+
+.ltt-stars svg {
+  width: 40px;
+  height: 40px;
+  fill: #2b3f5e;
+  stroke: #4a6285;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.ltt-stars svg.is-on {
+  fill: var(--l-gold);
+  stroke: #fff1c4;
+  filter: drop-shadow(0 0 8px rgba(242, 193, 78, .6));
+  animation: ltt-starpop .45s cubic-bezier(.2, .9, .3, 1.5) both;
+}
+
+.ltt-stars svg.is-on:nth-child(2) {
+  animation-delay: .16s;
+}
+
+.ltt-stars svg.is-on:nth-child(3) {
+  animation-delay: .32s;
+}
+
+.ltt-scoreline {
+  margin: 0 0 8px;
+  color: var(--l-snow);
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.ltt-scoreline b {
+  color: var(--l-gold);
+}
+
+.ltt-newbest {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--l-berry);
+  color: var(--l-snow);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.ltt-results {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+
+.ltt-results > div {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 4px 13px;
+  border-radius: 999px;
+  background: rgba(6, 14, 26, .5);
+  box-shadow: inset 0 0 0 1px rgba(185, 199, 216, .14);
+}
+
+.ltt-results dt {
+  color: var(--l-frost);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.ltt-results dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ltt-winline {
+  max-width: 40ch;
+  margin: 0 auto 12px;
+  color: var(--l-frost);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.ltt-card--win .ltt-links {
+  margin-top: 2px;
+}
+
+.ltt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ltt-noscript {
+  position: absolute;
+  top: 40%;
+  right: 16px;
+  left: 16px;
+  z-index: 9;
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--l-night-2);
+  text-align: center;
+}
+
+/* ---------- Narrow phones ---------------------------------------------------- */
+
+@media (max-width: 359px) {
+  .ltt-parword {
+    display: none;
+  }
+
+  .ltt-stat {
+    padding: 3px 7px;
+  }
+
+  .ltt-btn--bar {
+    padding: 6px 10px 6px 8px;
+  }
+
+  .ltt-results > div {
+    padding: 4px 10px;
+  }
+
+  .ltt-stack--row .ltt-btn {
+    min-height: 50px;
+    padding-left: 12px;
+    padding-right: 12px;
+    font-size: 17px;
+  }
+}
+
+/* ---------- Short portrait screens (a small phone with the browser bars showing):
+   the title card tightens up so nothing on it needs scrolling. ------------------ */
+
+@media (orientation: portrait) and (max-height: 620px) {
+  .ltt-card--title {
+    padding: 12px 16px 8px;
+  }
+
+  .ltt-h1 {
+    font-size: 36px;
+  }
+
+  .ltt-tag {
+    display: none;
+  }
+
+  .ltt-how {
+    width: min(100%, 220px);
+    margin-top: 6px;
+    margin-bottom: 2px;
+  }
+
+  .ltt-howtxt {
+    margin-bottom: 8px;
+    font-size: 16px;
+  }
+
+  .ltt-step {
+    margin-bottom: 6px;
+  }
+
+  .ltt-card--title .ltt-btn--lg {
+    min-height: 50px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .ltt-best {
+    margin-top: 6px;
+    margin-bottom: 2px;
+  }
+
+  .ltt-card--title .ltt-links {
+    margin-top: 0;
+  }
+
+  /* ...and the results sheet keeps to the essentials, leaving room for the tree */
+  .ltt-card--win {
+    padding-top: 8px;
+  }
+
+  .ltt-stars svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ltt-card--win .ltt-h2 {
+    font-size: 30px;
+  }
+
+  .ltt-scoreline {
+    margin-bottom: 6px;
+  }
+
+  .ltt-winline {
+    display: none;
+  }
+
+  .ltt-card--win .ltt-btn--lg {
+    min-height: 50px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .ltt-card--win .ltt-links {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Phone landscape: chrome moves to a side rail -------------------- */
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .ltt {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "hud stage" "bar stage";
+  }
+
+  .ltt-hud {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+    width: 122px;
+    padding: 5px 6px 0 8px;
+    background: none;
+  }
+
+  .ltt-stats {
+    flex: none;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .ltt-stat {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 0;
+    padding: 2px 9px;
+    border-radius: 10px;
+  }
+
+  .ltt-stat--par {
+    display: flex;
+  }
+
+  .ltt-parin {
+    display: none;
+  }
+
+  .ltt-v {
+    font-size: 17px;
+  }
+
+  .ltt-hudbtns {
+    justify-content: space-between;
+  }
+
+  .ltt-bar {
+    flex-flow: row wrap;
+    align-content: flex-end;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    width: 122px;
+    padding: 5px 6px 6px 8px;
+    background: none;
+  }
+
+  .ltt-btn--bar {
+    padding: 0;
+    width: 51px;
+  }
+
+  .ltt-btn--bar .ltt-btn__txt {
+    display: none;
+  }
+
+  #btnHint .ltt-ico {
+    width: 20px;
+    height: 20px;
+  }
+
+  #btnHint {
+    gap: 1px;
+  }
+
+  #btnHint .ltt-count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    font-size: 14px;
+  }
+
+  .ltt-meter {
+    order: -1;
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 2px 10px 2px 6px;
+    font-size: 17px;
+  }
+
+  .ltt-coach {
+    top: 4px;
+  }
+
+  /* Title: two columns */
+  .ltt-ovl {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .ltt-card--title {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4px 18px;
+    max-width: 700px;
+    padding: 10px 16px;
+  }
+
+  .ltt-h1 {
+    margin: 0 0 2px;
+    font-size: clamp(34px, 6.4vw, 50px);
+  }
+
+  .ltt-tag {
+    margin-bottom: 4px;
+  }
+
+  .ltt-how {
+    width: min(100%, 210px);
+    margin-bottom: 2px;
+  }
+
+  .ltt-howtxt {
+    margin-bottom: 0;
+    font-size: 16px;
+  }
+
+  .ltt-card__sound {
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .ltt-step {
+    margin-bottom: 6px;
+  }
+
+  .ltt-btn--lg {
+    min-height: 50px;
+    padding: 8px 26px;
+  }
+
+  .ltt-best {
+    margin-top: 6px;
+  }
+
+  .ltt-links {
+    margin-top: 0;
+  }
+
+  .ltt-card--pause {
+    max-width: 560px;
+    padding: 10px 16px 6px;
+  }
+
+  .ltt-card--pause .ltt-muted {
+    margin-bottom: 8px;
+  }
+
+  .ltt-card--pause .ltt-stack {
+    flex-flow: row wrap;
+    justify-content: center;
+    max-width: none;
+  }
+
+  .ltt-card--pause .ltt-stack .ltt-btn {
+    flex: 1 1 40%;
+    min-height: 46px;
+  }
+
+  /* Results: a panel on the left, over the side rail, so the tree stays in view */
+  .ltt-ovl--win {
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+
+  .ltt-card--win {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: calc(300px + env(safe-area-inset-left, 0px));
+    max-width: 62%;
+    padding: 6px 12px 4px calc(12px + env(safe-area-inset-left, 0px));
+    border-radius: 0 22px 22px 0;
+    animation-name: ltt-side;
+  }
+
+  .ltt-card--win .ltt-h2 {
+    font-size: 30px;
+  }
+
+  .ltt-stars svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ltt-scoreline {
+    margin-bottom: 5px;
+  }
+
+  .ltt-results {
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+
+  .ltt-results > div {
+    gap: 5px;
+    padding: 2px 9px;
+  }
+
+  .ltt-winline {
+    margin-bottom: 7px;
+    line-height: 1.25;
+  }
+
+  .ltt-card--win .ltt-btn--lg {
+    min-height: 46px;
+    padding: 6px 18px;
+    font-size: 18px;
+  }
+
+  .ltt-card--win .ltt-btn {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .ltt-card--win .ltt-link {
+    min-height: 40px;
+  }
+}
+
+/* Very short landscape windows: keep the results to the essentials. */
+@media (orientation: landscape) and (max-height: 370px) {
+  .ltt-winline {
+    display: none;
+  }
+}
+
+/* ---------- Roomy screens ---------------------------------------------------- */
+
+@media (min-width: 700px) and (min-height: 541px) {
+  .ltt-hud,
+  .ltt-bar {
+    justify-content: center;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .ltt-stats {
+    flex: 0 1 auto;
+  }
+
+  .ltt-stat {
+    min-width: 92px;
+    padding: 3px 14px;
+  }
+
+  .ltt-bar {
+    gap: 18px;
+  }
+
+  .ltt-card--title {
+    max-width: 470px;
+    padding: 24px 26px 16px;
+  }
+}
+
+/* Wide screens: results float beside the tree instead of covering its feet. */
+@media (min-width: 1180px) and (min-height: 541px) {
+  .ltt-ovl--win {
+    align-items: center;
+    justify-content: flex-end;
+    padding: 16px 20px;
+  }
+
+  .ltt-card--win {
+    max-width: 316px;
+    padding: 18px 20px 10px;
+    border-radius: 24px;
+    animation-name: ltt-rise;
+  }
+
+  .ltt-stack--row {
+    flex-direction: column;
+  }
+}
+
+/* ---------- Motion ----------------------------------------------------------- */
+
+@keyframes ltt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ltt-rise {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ltt-sheet {
+  from { opacity: 0; transform: translateY(60%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ltt-side {
+  from { opacity: 0; transform: translateX(-40%); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ltt-drop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ltt-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.16); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ltt-starpop {
+  from { opacity: 0; transform: scale(.2) rotate(-40deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ltt-ovl,
+  .ltt-card,
+  .ltt-coach,
+  .ltt-meter.is-bump,
+  .ltt-stars svg.is-on {
+    animation: none;
+  }
+
+  .ltt-btn,
+  .ltt-icon {
+    transition: none;
+  }
+
+  .ltt-btn:active,
+  .ltt-icon:active {
+    transform: none;
+  }
+}

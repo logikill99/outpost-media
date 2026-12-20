@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Wrap Rush - North Pole Lodge</title>
+  <link rel="icon" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../assets/lodge.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-root="../../" data-section="games" data-snow="off" data-header="compact">
+  <header data-lodge-header></header>
+  <main>
+    <div class="wr-stage" id="stage" data-state="title">
+
+      <canvas class="wr-canvas" id="game" role="img" aria-label="The wrapping room: gifts ride a conveyor belt toward a row of labelled sacks."></canvas>
+
+      <!-- Heads-up display -->
+      <div class="wr-hud" id="hud">
+        <div class="wr-hud__side wr-hud__left">
+          <div class="wr-score">
+            <span class="wr-score__row"><span class="wr-score__num" id="score">0</span><span class="wr-streak" id="streak"></span></span>
+            <span class="wr-score__sub" id="wave">Wave 1</span>
+          </div>
+        </div>
+
+        <div class="wr-strikes" id="strikes" role="img" aria-label="Slips: 0 of 3">
+          <svg class="wr-life" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><rect x="10" y="1.5" width="6" height="5.5" rx="1.6" fill="#c9962a"/><circle class="wr-life__ball" cx="13" cy="17.5" r="10.5"/><path class="wr-life__shine" d="M6.8 15a7 7 0 0 1 4.4-5"/><path class="wr-life__x" d="M8.6 13.1l8.8 8.8M17.4 13.1l-8.8 8.8"/></svg>
+          <svg class="wr-life" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><rect x="10" y="1.5" width="6" height="5.5" rx="1.6" fill="#c9962a"/><circle class="wr-life__ball" cx="13" cy="17.5" r="10.5"/><path class="wr-life__shine" d="M6.8 15a7 7 0 0 1 4.4-5"/><path class="wr-life__x" d="M8.6 13.1l8.8 8.8M17.4 13.1l-8.8 8.8"/></svg>
+          <svg class="wr-life" viewBox="0 0 26 30" aria-hidden="true" focusable="false"><rect x="10" y="1.5" width="6" height="5.5" rx="1.6" fill="#c9962a"/><circle class="wr-life__ball" cx="13" cy="17.5" r="10.5"/><path class="wr-life__shine" d="M6.8 15a7 7 0 0 1 4.4-5"/><path class="wr-life__x" d="M8.6 13.1l8.8 8.8M17.4 13.1l-8.8 8.8"/></svg>
+        </div>
+
+        <div class="wr-hud__side wr-hud__right">
+          <button type="button" class="wr-icon" id="pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="wr-icon" id="mute" aria-label="Mute sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <path d="M4 9.5v5h3.6l4.9 4.5V5L7.6 9.5H4z" fill="currentColor"/>
+              <g class="wr-snd-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.6 9.2a4 4 0 0 1 0 5.6"/><path d="M18 6.6a7.6 7.6 0 0 1 0 10.8"/></g>
+              <path class="wr-snd-off" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Wave and twist announcements -->
+      <div class="wr-banner" id="banner" aria-hidden="true">
+        <p class="wr-banner__t display" id="banner-t"></p>
+        <p class="wr-banner__s" id="banner-s"></p>
+      </div>
+
+      <!-- Title -->
+      <div class="wr-overlay" id="ov-title">
+        <section class="wr-panel wr-panel--title" aria-labelledby="title-h">
+          <h1 class="wr-title display" id="title-h">Wrap Rush</h1>
+
+          <div class="wr-how">
+            <svg class="wr-hint" viewBox="0 0 220 72" aria-hidden="true" focusable="false">
+              <ellipse cx="45" cy="63" rx="27" ry="5" fill="#000" opacity=".3"/>
+              <rect x="21" y="27" width="48" height="36" rx="4" fill="#c41e3a"/>
+              <rect x="59" y="29" width="10" height="34" rx="3" fill="#8f1329" opacity=".5"/>
+              <rect x="18" y="21" width="54" height="11" rx="3.5" fill="#e9596f"/>
+              <rect x="40.5" y="21" width="9" height="42" fill="#f2c14e"/>
+              <path d="M45 21c-4-12-18-11-15-2 2 5 10 4 15 2zM45 21c4-12 18-11 15-2-2 5-10 4-15 2z" fill="#f2c14e" stroke="#c9962a" stroke-width="1.2" stroke-linejoin="round"/>
+              <circle cx="45" cy="46" r="12.5" fill="#fbf8f1" stroke="#8f1329" stroke-width="1.5"/>
+              <polygon transform="translate(45 46.6) scale(.82)" fill="#c41e3a" points="0,-10 2.65,-3.64 9.51,-3.09 4.28,1.39 5.88,8.09 0,4.5 -5.88,8.09 -4.28,1.39 -9.51,-3.09 -2.65,-3.64"/>
+              <path d="M86 32c16-15 34-15 50-1" fill="none" stroke="#f2c14e" stroke-width="3.2" stroke-linecap="round" stroke-dasharray=".1 8.2"/>
+              <path d="M128 21l10 11-14 2" fill="none" stroke="#f2c14e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="178" cy="65" rx="26" ry="4.5" fill="#000" opacity=".3"/>
+              <ellipse cx="178" cy="17" rx="16" ry="5.5" fill="#0c1422"/>
+              <path d="M162 17c0 9-13 16-11 30 2 14 14 18 27 18s25-4 27-18c2-14-11-21-11-30-6 5-26 5-32 0z" fill="#c41e3a" stroke="#6d0d1e" stroke-width="1.5" stroke-linejoin="round"/>
+              <ellipse cx="178" cy="17" rx="16" ry="5.5" fill="none" stroke="#e9596f" stroke-width="2.6"/>
+              <circle cx="178" cy="44" r="13" fill="#fbf8f1" stroke="#8f1329" stroke-width="1.4" stroke-dasharray="3 2.4"/>
+              <polygon transform="translate(178 44.6) scale(.86)" fill="#c41e3a" points="0,-10 2.65,-3.64 9.51,-3.09 4.28,1.39 5.88,8.09 0,4.5 -5.88,8.09 -4.28,1.39 -9.51,-3.09 -2.65,-3.64"/>
+            </svg>
+            <p class="wr-how__text">Swipe each gift into the sack with the same tag. Or tap the gift, then the sack.</p>
+            <p class="wr-how__note muted">Three slips and the shift is over.</p>
+            <p class="wr-how__keys muted" id="keys-hint" hidden><kbd>1</kbd>-<kbd>4</kbd> or the arrow keys send the front gift. <kbd>Space</kbd> bubble-wraps. <kbd>P</kbd> pauses.</p>
+          </div>
+
+          <button type="button" class="btn btn--lg wr-play" id="play">Play</button>
+          <p class="wr-best" id="best-line">Best score: <strong id="best">0</strong></p>
+        </section>
+      </div>
+
+      <!-- Paused -->
+      <div class="wr-overlay" id="ov-pause" hidden>
+        <section class="wr-panel" role="dialog" aria-modal="true" aria-labelledby="pause-h">
+          <h2 class="wr-h display" id="pause-h">Cocoa break</h2>
+          <p class="wr-quip">The belt is holding still. Take your time.</p>
+          <div class="wr-actions">
+            <button type="button" class="btn btn--lg" id="resume">Resume</button>
+            <button type="button" class="btn btn--ghost" id="restart">Start over</button>
+            <a class="btn btn--ghost" href="../index.html">Back to the Workshop</a>
+          </div>
+        </section>
+      </div>
+
+      <!-- Game over -->
+      <div class="wr-overlay" id="ov-over" hidden>
+        <section class="wr-panel" role="dialog" aria-modal="true" aria-labelledby="over-h">
+          <h2 class="wr-h display" id="over-h">Shift's over!</h2>
+          <p class="wr-quip" id="over-quip"></p>
+          <div class="wr-scores">
+            <div class="wr-scores__cell"><span class="wr-label">Score</span><strong class="wr-big" id="over-score">0</strong></div>
+            <div class="wr-scores__cell"><span class="wr-label">Best</span><strong class="wr-big" id="over-best">0</strong></div>
+          </div>
+          <p class="wr-newbest" id="over-new" hidden><span class="chip chip--gold">New best score!</span></p>
+          <p class="wr-stats muted" id="over-stats"></p>
+          <div class="wr-actions">
+            <button type="button" class="btn btn--lg" id="again">Play again</button>
+            <a class="btn btn--ghost" href="../index.html">Back to the Workshop</a>
+          </div>
+        </section>
+      </div>
+
+      <p class="wr-sr" id="live" aria-live="polite"></p>
+      <div class="wr-probe" id="probe" aria-hidden="true"></div>
+    </div>
+
+    <noscript>
+      <p class="wr-noscript">Wrap Rush needs JavaScript to run. <a href="../index.html">Back to the Workshop</a></p>
+    </noscript>
+  </main>
+</body>
+</html>

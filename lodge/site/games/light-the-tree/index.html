@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Light the Tree - North Pole Lodge</title>
+  <link rel="icon" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../assets/lodge.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-root="../../" data-section="games" data-header="compact" data-snow="off">
+  <header data-lodge-header></header>
+  <main class="ltt" id="ltt" data-state="title">
+
+    <!-- Heads-up display -->
+    <div class="ltt-hud">
+      <div class="ltt-stats">
+        <div class="ltt-stat">
+          <span class="ltt-k">Level</span>
+          <span class="ltt-v" id="hudLevel">1</span>
+        </div>
+        <div class="ltt-stat ltt-stat--grow">
+          <span class="ltt-k">Moves</span>
+          <span class="ltt-v"><span id="hudMoves">0</span><span class="ltt-parin"> / <span class="ltt-parword">par </span><span id="hudPar">0</span></span></span>
+        </div>
+        <div class="ltt-stat ltt-stat--par">
+          <span class="ltt-k">Par</span>
+          <span class="ltt-v" id="hudPar2">0</span>
+        </div>
+        <div class="ltt-stat">
+          <span class="ltt-k">Time</span>
+          <span class="ltt-v" id="hudTime">0:00</span>
+        </div>
+      </div>
+      <div class="ltt-hudbtns">
+        <button type="button" class="ltt-icon js-sound" aria-label="Sound is on. Turn sound off" aria-pressed="false">
+          <svg class="ltt-ico ltt-ico--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4z" fill="currentColor"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <svg class="ltt-ico ltt-ico--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+        <button type="button" class="ltt-icon" id="btnPause" aria-label="Pause">
+          <svg class="ltt-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.4" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Play surface -->
+    <div class="ltt-stage" id="lttStage">
+      <canvas id="lttCanvas" tabindex="0" role="application" aria-label="Puzzle board. Arrow keys move the cursor, Space turns a wire, Shift and Space turns it back."></canvas>
+      <p class="ltt-coach" id="lttCoach" hidden><span id="lttCoachTxt"></span></p>
+    </div>
+
+    <!-- Action bar -->
+    <div class="ltt-bar">
+      <button type="button" class="ltt-btn ltt-btn--ghost ltt-btn--bar" id="btnHint" aria-label="Hint. 3 left">
+        <svg class="ltt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.1 1.1 1.8l.1.9h4.8l.1-.9c.1-.7.5-1.3 1.1-1.8A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.8 19.2h4.4M10.6 21.4h2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span class="ltt-btn__txt">Hint</span>
+        <span class="ltt-count" id="hintCount">3</span>
+      </button>
+      <div class="ltt-meter" id="lttMeter">
+        <svg class="ltt-meter__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9.3" y="2.5" width="5.4" height="4.6" rx="1.2" fill="#c9962a"/><path d="M9.6 7.1c-3.6 2.4-3.4 9.6 2.4 13.9 5.8-4.3 6-11.5 2.4-13.9z" fill="currentColor"/></svg>
+        <span class="ltt-sr">Bulbs lit: </span><span id="hudBulbs">0 / 0</span>
+      </div>
+      <button type="button" class="ltt-btn ltt-btn--ghost ltt-btn--bar" id="btnRestart" aria-label="Restart level">
+        <svg class="ltt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 12a6.8 6.8 0 1 0 2.2-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4.6 4.2v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="ltt-btn__txt" id="restartLabel">Restart</span>
+      </button>
+    </div>
+
+    <div class="ltt-sr" id="lttLive" aria-live="polite"></div>
+
+    <!-- Title screen -->
+    <section class="ltt-ovl ltt-ovl--title" id="ovlTitle" aria-labelledby="lttTitle">
+      <div class="ltt-card ltt-card--title">
+        <button type="button" class="ltt-icon ltt-card__sound js-sound" aria-label="Sound is on. Turn sound off" aria-pressed="false">
+          <svg class="ltt-ico ltt-ico--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4z" fill="currentColor"/><path d="M15.6 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <svg class="ltt-ico ltt-ico--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+        <div class="ltt-title__a">
+          <h1 class="ltt-h1 display" id="lttTitle">Light the Tree</h1>
+          <p class="ltt-tag">Twist the wires until every bulb glows.</p>
+          <svg class="ltt-how" viewBox="0 0 200 52" role="img" aria-label="Turn a wire so it reaches the battery, and its bulb lights up.">
+            <!-- before -->
+            <rect x="2" y="8" width="36" height="36" rx="7" fill="#3a2415" stroke="#c9962a" stroke-opacity=".6"/>
+            <rect x="40" y="8" width="36" height="36" rx="7" fill="#0b1a2e" stroke="#2b4466"/>
+            <path d="M20 26H39" stroke="#7a5410" stroke-width="7" fill="none"/>
+            <path d="M20 26H39" stroke="#f2c14e" stroke-width="4" fill="none"/>
+            <circle cx="39" cy="26" r="3.4" fill="#f2c14e" stroke="#7a5410" stroke-width="1.2"/>
+            <rect x="16.5" y="13.5" width="7" height="4" rx="1.2" fill="#c9962a" stroke="#4a0a17" stroke-width="1.2"/>
+            <rect x="11.5" y="16.5" width="17" height="20" rx="4" fill="#d0233f" stroke="#4a0a17" stroke-width="1.4"/>
+            <path d="M12.6 21.6v-1.4a2.6 2.6 0 0 1 2.6-2.6h9.6a2.6 2.6 0 0 1 2.6 2.6v1.4z" fill="#f2c14e"/>
+            <circle cx="17" cy="27.5" r="1.3" fill="#3a0812"/><circle cx="23" cy="27.5" r="1.3" fill="#3a0812"/>
+            <path d="M17.2 30.6a3.4 3.4 0 0 0 5.6 0" fill="none" stroke="#3a0812" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M58 8.5V19" stroke="#06231a" stroke-width="7" fill="none"/>
+            <path d="M58 8.5V19" stroke="#2a9d6f" stroke-width="4" fill="none"/>
+            <circle cx="58" cy="8.5" r="3.4" fill="#2a9d6f" stroke="#06231a" stroke-width="1.2"/>
+            <rect x="54.3" y="17" width="7.4" height="5.6" rx="1.3" fill="#c9962a" stroke="#081320" stroke-width="1.2"/>
+            <path d="M54.8 22.6c-5.4 3.6-2.6 12.6 3.2 15 5.8-2.4 8.6-11.4 3.2-15z" fill="#22344f" stroke="#081320" stroke-width="1.3"/>
+            <!-- turn arrow -->
+            <path d="M105 34.7A10 10 0 1 1 109.6 23" fill="none" stroke="#f8f5ee" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M104.2 22.4l10.8 2-6.4 7.4z" fill="#f8f5ee" stroke="#f8f5ee" stroke-width="1.4" stroke-linejoin="round"/>
+            <!-- after -->
+            <rect x="124" y="8" width="36" height="36" rx="7" fill="#3a2415" stroke="#c9962a" stroke-opacity=".6"/>
+            <rect x="162" y="8" width="36" height="36" rx="7" fill="#0b1a2e" stroke="#2b4466"/>
+            <circle cx="184" cy="26" r="16" fill="#ff9240" fill-opacity=".2"/>
+            <circle cx="184" cy="26" r="10.5" fill="#ff9240" fill-opacity=".22"/>
+            <path d="M142 26H172" stroke="#7a5410" stroke-width="7" fill="none"/>
+            <path d="M142 26H172" stroke="#f2c14e" stroke-width="4" fill="none"/>
+            <circle cx="161" cy="26" r="3.4" fill="#f2c14e" stroke="#7a5410" stroke-width="1.2"/>
+            <rect x="138.5" y="13.5" width="7" height="4" rx="1.2" fill="#c9962a" stroke="#4a0a17" stroke-width="1.2"/>
+            <rect x="133.5" y="16.5" width="17" height="20" rx="4" fill="#d0233f" stroke="#4a0a17" stroke-width="1.4"/>
+            <path d="M134.6 21.6v-1.4a2.6 2.6 0 0 1 2.6-2.6h9.6a2.6 2.6 0 0 1 2.6 2.6v1.4z" fill="#f2c14e"/>
+            <path d="M137.6 28a1.5 1.5 0 0 1 3 0M143.5 28a1.5 1.5 0 0 1 3 0" fill="none" stroke="#3a0812" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M139 30.4a3.6 3.6 0 0 0 6.2 0" fill="none" stroke="#3a0812" stroke-width="1.2" stroke-linecap="round"/>
+            <rect x="170.4" y="22.3" width="5.6" height="7.4" rx="1.3" fill="#c9962a" stroke="#081320" stroke-width="1.2"/>
+            <path d="M176 22.8c3.6-5.4 12.6-2.6 15 3.2-2.4 5.8-11.4 8.6-15 3.2z" fill="#ff9240" stroke="#7a2f08" stroke-width="1.3"/>
+            <ellipse cx="181.5" cy="23.8" rx="2.2" ry="1.1" fill="#fff" fill-opacity=".6"/>
+          </svg>
+          <p class="ltt-howtxt">Tap a wire to turn it. Join every wire to the battery and the whole tree lights up.</p>
+        </div>
+        <div class="ltt-title__b">
+          <div class="ltt-step" id="lttStep" hidden>
+            <button type="button" class="ltt-icon" id="btnLvDown" aria-label="Earlier level">
+              <svg class="ltt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="ltt-step__v" id="lttStepLabel" aria-live="polite">Level 1</span>
+            <button type="button" class="ltt-icon" id="btnLvUp" aria-label="Later level">
+              <svg class="ltt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <button type="button" class="ltt-btn ltt-btn--lg ltt-btn--play" id="btnPlay">
+            <svg class="ltt-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2z" fill="currentColor"/></svg>
+            <span id="playLabel">Play</span>
+          </button>
+          <p class="ltt-best" id="titleBest">Best: no trees lit yet</p>
+          <p class="ltt-tip ltt-tip--touch">Press and hold a wire to turn it the other way.</p>
+          <p class="ltt-tip ltt-tip--keys"><b>Keys:</b> arrows move, <kbd>Space</kbd> turns, <kbd>Shift</kbd>+<kbd>Space</kbd> turns back, <kbd>H</kbd> hint, <kbd>P</kbd> pause. Right-click also turns back.</p>
+          <p class="ltt-links"><a class="ltt-link" href="../index.html">Back to the Workshop</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paused -->
+    <section class="ltt-ovl" id="ovlPause" hidden aria-labelledby="lttPauseH">
+      <div class="ltt-card ltt-card--pause">
+        <h2 class="ltt-h2 display" id="lttPauseH">Paused</h2>
+        <p class="ltt-muted" id="pauseLine">The lights will wait. So will the cocoa.</p>
+        <div class="ltt-stack">
+          <button type="button" class="ltt-btn ltt-btn--lg" id="btnResume">Keep playing</button>
+          <button type="button" class="ltt-btn ltt-btn--ghost" id="btnPauseRestart">Restart level</button>
+          <button type="button" class="ltt-btn ltt-btn--ghost js-sound js-sound--text" aria-pressed="false">Sound: on</button>
+          <button type="button" class="ltt-btn ltt-btn--ghost" id="btnQuit">Title screen</button>
+        </div>
+        <p class="ltt-links"><a class="ltt-link" href="../index.html">Back to the Workshop</a></p>
+      </div>
+    </section>
+
+    <!-- Level complete -->
+    <section class="ltt-ovl ltt-ovl--win" id="ovlWin" hidden aria-labelledby="lttWinH">
+      <div class="ltt-card ltt-card--win">
+        <div class="ltt-stars" id="winStars" role="img" aria-label="3 of 3 stars">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.7.8-5 4.5 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6-5-4.5 6.7-.8z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.7.8-5 4.5 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6-5-4.5 6.7-.8z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 6.1 6.7.8-5 4.5 1.4 6.6L12 17.3l-5.9 3.3 1.4-6.6-5-4.5 6.7-.8z"/></svg>
+        </div>
+        <h2 class="ltt-h2 display" id="lttWinH">Level 1 is aglow!</h2>
+        <p class="ltt-scoreline">Score: <b id="winScore">level 1</b> <span aria-hidden="true">&middot;</span> Best: <b id="winBest">level 1</b> <span class="ltt-newbest" id="winNew" hidden>New best!</span></p>
+        <dl class="ltt-results">
+          <div><dt>Moves</dt><dd id="winMoves">0</dd></div>
+          <div><dt>Par</dt><dd id="winPar">0</dd></div>
+          <div><dt>Time</dt><dd id="winTime">0:00</dd></div>
+        </dl>
+        <p class="ltt-winline" id="winLine"></p>
+        <div class="ltt-stack ltt-stack--row">
+          <button type="button" class="ltt-btn ltt-btn--gold ltt-btn--lg" id="btnNext">Next level</button>
+          <button type="button" class="ltt-btn ltt-btn--ghost" id="btnAgain">Play again</button>
+        </div>
+        <p class="ltt-links"><a class="ltt-link" href="../index.html">Back to the Workshop</a></p>
+      </div>
+    </section>
+
+    <noscript><p class="ltt-noscript">Light the Tree needs JavaScript to run. <a href="../index.html">Back to the Workshop</a></p></noscript>
+  </main>
+</body>
+</html>

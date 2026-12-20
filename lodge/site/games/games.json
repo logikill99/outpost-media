@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "chimney-run",
+    "title": "Chimney Run",
+    "tagline": "Drop gifts down chimneys from a speeding sleigh.",
+    "players": "1",
+    "controls": "Tap, click or press Space to drop a gift",
+    "lowerIsBetter": false,
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"9\" cy=\"13\" r=\"1.6\" fill=\"#f8f5ee\"/><circle cx=\"56\" cy=\"22\" r=\"1.4\" fill=\"#f8f5ee\"/><circle cx=\"52\" cy=\"7\" r=\"1.1\" fill=\"#b9c7d8\"/><path d=\"M22 3v7M43 2v6\" stroke=\"#b9c7d8\" stroke-width=\"2\" stroke-linecap=\"round\"/><g transform=\"rotate(-12 32 22)\"><rect x=\"23\" y=\"15\" width=\"18\" height=\"15\" rx=\"2\" fill=\"#f2c14e\"/><path d=\"M30.5 15h3v15h-3zM23 21h18v3H23z\" fill=\"#c41e3a\"/><path d=\"M32 15c-2-6-9-4.5-7-1.5 1 1.5 4 1.8 7 1.5zm0 0c2-6 9-4.5 7-1.5-1 1.5-4 1.8-7 1.5z\" fill=\"#c41e3a\"/></g><path d=\"M19 43h26v21H19z\" fill=\"#8f1329\"/><path d=\"M19 50h26M19 57h26M28 43v7M38 43v7M23.5 50v7M33 50v7M42 50v7M28 57v7M38 57v7\" stroke=\"#c41e3a\" stroke-width=\"1.4\"/><rect x=\"15\" y=\"38\" width=\"34\" height=\"7\" rx=\"2\" fill=\"#c41e3a\"/><path d=\"M13.5 40c-1-4 3-6.5 6.5-5 1.5-3.5 7-4 9.5-1.5 2.5-3 8-2.5 9.5.5 3.5-1.5 8 0 8.5 3.5.3 2.3-1.2 3.5-3.2 3.5H17c-1.8 0-3.2-.4-3.5-1z\" fill=\"#f8f5ee\"/></svg>"
+  },
+  {
+    "slug": "cocoa-catch",
+    "title": "Cocoa Catch",
+    "tagline": "Catch the marshmallows. Dodge the coal.",
+    "players": "1",
+    "controls": "Drag, move the mouse, or use the arrow keys",
+    "lowerIsBetter": false,
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect x=\"8\" y=\"4\" width=\"13\" height=\"11\" rx=\"4\" fill=\"#f8f5ee\" transform=\"rotate(-14 14.5 9.5)\"/><rect x=\"26\" y=\"13\" width=\"12\" height=\"10\" rx=\"3.5\" fill=\"#f8f5ee\" transform=\"rotate(11 32 18)\"/><path d=\"M46 5l6-2.5 6 4 1.5 7-5.5 5.5-8-1-3.5-6.5z\" fill=\"#0a1626\" stroke=\"#f08a3c\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M52 2.5l-.5 6 6.5-2M51.5 8.5l-5 2.5M51.5 8.5l2.5 5\" fill=\"none\" stroke=\"#f08a3c\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\".75\"/><path d=\"M46 39h3.5a6.5 6.5 0 0 1 0 13H45\" fill=\"none\" stroke=\"#8f1329\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M13 32h35v17a11 11 0 0 1-11 11H24a11 11 0 0 1-11-11z\" fill=\"#c41e3a\"/><ellipse cx=\"30.5\" cy=\"32\" rx=\"17.5\" ry=\"4.5\" fill=\"#f8f5ee\"/><ellipse cx=\"30.5\" cy=\"32.5\" rx=\"14.5\" ry=\"3\" fill=\"#4a2c1a\"/><path d=\"M13 44h35\" stroke=\"#f2c14e\" stroke-width=\"3\"/></svg>"
+  },
+  {
+    "slug": "tinsel-twins",
+    "title": "Tinsel Twins",
+    "tagline": "Flip ornaments and find the matching pairs.",
+    "players": "1-2",
+    "controls": "Tap or click a card to flip it. Arrow keys and Enter work too.",
+    "lowerIsBetter": true,
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><g transform=\"rotate(-8 17.5 35)\"><rect x=\"5\" y=\"16\" width=\"25\" height=\"38\" rx=\"5\" fill=\"#0f4d3a\" stroke=\"#2a9d6f\" stroke-width=\"2\"/><path d=\"M17.5 22v5\" stroke=\"#f8f5ee\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"14.5\" y=\"26\" width=\"6\" height=\"4.5\" rx=\"1\" fill=\"#c9962a\"/><circle cx=\"17.5\" cy=\"38.5\" r=\"8.5\" fill=\"#f2c14e\"/><path d=\"M9.4 37c5 2.5 11.2 2.5 16.2 0\" fill=\"none\" stroke=\"#c41e3a\" stroke-width=\"2.6\"/><circle cx=\"14.3\" cy=\"34\" r=\"1.5\" fill=\"#f8f5ee\"/></g><g transform=\"rotate(8 46.5 35)\"><rect x=\"34\" y=\"16\" width=\"25\" height=\"38\" rx=\"5\" fill=\"#0f4d3a\" stroke=\"#2a9d6f\" stroke-width=\"2\"/><path d=\"M46.5 22v5\" stroke=\"#f8f5ee\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><rect x=\"43.5\" y=\"26\" width=\"6\" height=\"4.5\" rx=\"1\" fill=\"#c9962a\"/><circle cx=\"46.5\" cy=\"38.5\" r=\"8.5\" fill=\"#f2c14e\"/><path d=\"M38.4 37c5 2.5 11.2 2.5 16.2 0\" fill=\"none\" stroke=\"#c41e3a\" stroke-width=\"2.6\"/><circle cx=\"43.3\" cy=\"34\" r=\"1.5\" fill=\"#f8f5ee\"/></g><path d=\"M32 2l1.6 4 4 1.6-4 1.6L32 13.2l-1.6-4-4-1.6 4-1.6z\" fill=\"#f8f5ee\"/></svg>"
+  },
+  {
+    "slug": "light-the-tree",
+    "title": "Light the Tree",
+    "tagline": "Twist the wires until every bulb glows.",
+    "players": "1",
+    "controls": "Tap a wire to turn it. Hold or right-click to turn it back.",
+    "lowerIsBetter": false,
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect x=\"27.5\" y=\"53\" width=\"9\" height=\"9\" rx=\"1.5\" fill=\"#c9962a\"/><path d=\"M32 30L10 56h44z\" fill=\"#2a9d6f\"/><path d=\"M32 30L10 56h44z\" fill=\"#0f4d3a\" opacity=\".45\"/><path d=\"M32 19L15 42h34z\" fill=\"#2a9d6f\"/><path d=\"M32 19L15 42h34z\" fill=\"#0f4d3a\" opacity=\".22\"/><path d=\"M32 9L20.5 27h23z\" fill=\"#2a9d6f\"/><path d=\"M25 23c4 2.5 9 2.5 14-1.5M19.5 37c7 4.5 17 4.5 25.5-1.5M15 51c10 5 23 5 34.5-1.5\" fill=\"none\" stroke=\"#f8f5ee\" stroke-width=\"1\" opacity=\".7\"/><circle cx=\"27\" cy=\"24\" r=\"4.5\" fill=\"#f2c14e\" opacity=\".3\"/><circle cx=\"27\" cy=\"24\" r=\"2.3\" fill=\"#f2c14e\"/><circle cx=\"37\" cy=\"22.5\" r=\"4.5\" fill=\"#c41e3a\" opacity=\".35\"/><circle cx=\"37\" cy=\"22.5\" r=\"2.3\" fill=\"#c41e3a\"/><circle cx=\"23\" cy=\"38.7\" r=\"4.5\" fill=\"#f08a3c\" opacity=\".3\"/><circle cx=\"23\" cy=\"38.7\" r=\"2.3\" fill=\"#f08a3c\"/><circle cx=\"32.5\" cy=\"40.3\" r=\"4.5\" fill=\"#f8f5ee\" opacity=\".3\"/><circle cx=\"32.5\" cy=\"40.3\" r=\"2.3\" fill=\"#f8f5ee\"/><circle cx=\"42\" cy=\"37.3\" r=\"4.5\" fill=\"#f2c14e\" opacity=\".3\"/><circle cx=\"42\" cy=\"37.3\" r=\"2.3\" fill=\"#f2c14e\"/><circle cx=\"19\" cy=\"52.7\" r=\"4.5\" fill=\"#c41e3a\" opacity=\".35\"/><circle cx=\"19\" cy=\"52.7\" r=\"2.3\" fill=\"#c41e3a\"/><circle cx=\"28.5\" cy=\"54.6\" r=\"4.5\" fill=\"#f2c14e\" opacity=\".3\"/><circle cx=\"28.5\" cy=\"54.6\" r=\"2.3\" fill=\"#f2c14e\"/><circle cx=\"38\" cy=\"54\" r=\"4.5\" fill=\"#f8f5ee\" opacity=\".3\"/><circle cx=\"38\" cy=\"54\" r=\"2.3\" fill=\"#f8f5ee\"/><circle cx=\"46.5\" cy=\"51\" r=\"4.5\" fill=\"#f08a3c\" opacity=\".3\"/><circle cx=\"46.5\" cy=\"51\" r=\"2.3\" fill=\"#f08a3c\"/><path d=\"M32 1.5l1.59 4.32 4.59.17-3.61 2.84 1.25 4.43L32 10.7l-3.82 2.56 1.25-4.43-3.61-2.84 4.59-.17z\" fill=\"#f2c14e\"/></svg>"
+  },
+  {
+    "slug": "snow-fort-showdown",
+    "title": "Snow Fort Showdown",
+    "tagline": "Lob snowballs over the hill. Mind the wind.",
+    "players": "1-2",
+    "controls": "Drag back and let go to throw, or arrow keys and Space.",
+    "lowerIsBetter": false,
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M12 31C19 7 41 5 51 25\" fill=\"none\" stroke=\"#f2c14e\" stroke-width=\"2.2\" stroke-dasharray=\"0.1 4.6\" stroke-linecap=\"round\"/><circle cx=\"41\" cy=\"12.5\" r=\"5.2\" fill=\"#f8f5ee\"/><path d=\"M38.3 15.6a5.2 5.2 0 0 0 6.7-.6\" fill=\"none\" stroke=\"#b9c7d8\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M20 59c5 0 6-19 12-19s7 19 12 19z\" fill=\"#b9c7d8\"/><path d=\"M27 46c2-4 3-6 5-6s3 2 5 6c-3-2-7-2-10 0z\" fill=\"#f8f5ee\"/><path d=\"M0 58h64v6H0z\" fill=\"#b9c7d8\"/><path d=\"M5 39V26\" stroke=\"#c9962a\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M5.9 26l8.5 3.2-8.5 3.2z\" fill=\"#c41e3a\"/><path d=\"M59 39V26\" stroke=\"#c9962a\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M58.1 26l-8.5 3.2 8.5 3.2z\" fill=\"#2a9d6f\"/><path d=\"M2 59V39h4.5v3.5h3V39H14v3.5h3V39h4.5v20z\" fill=\"#f8f5ee\"/><path d=\"M2 46.5h19.5M2 52.5h19.5M8 46.5v6M15 46.5v6M5 52.5V59M11.7 52.5V59M18.5 52.5V59\" stroke=\"#b9c7d8\" stroke-width=\"1.1\"/><path d=\"M62 59V39h-4.5v3.5h-3V39H50v3.5h-3V39h-4.5v20z\" fill=\"#f8f5ee\"/><path d=\"M62 46.5H42.5M62 52.5H42.5M56 46.5v6M49 46.5v6M59 52.5V59M52.3 52.5V59M45.5 52.5V59\" stroke=\"#b9c7d8\" stroke-width=\"1.1\"/></svg>"
+  },
+  {
+    "slug": "elf-slalom",
+    "title": "Elf Slalom",
+    "tagline": "Carve through candy-cane gates at full tilt.",
+    "players": "1",
+    "controls": "Drag or hold a side to steer, or use the arrow keys or A and D.",
+    "lowerIsBetter": false,
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M36 2c-16 7-18 17-4 25s14 19-2 30\" fill=\"none\" stroke=\"#b9c7d8\" stroke-width=\"2\" stroke-dasharray=\"2 5\" stroke-linecap=\"round\"/><path d=\"M8 40V18a6 6 0 0 1 12 0v3\" fill=\"none\" stroke=\"#f8f5ee\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><path d=\"M8 40V18a6 6 0 0 1 12 0v3\" fill=\"none\" stroke=\"#c41e3a\" stroke-width=\"5.5\" stroke-dasharray=\"4.5 5.5\" stroke-dashoffset=\"2\"/><path d=\"M56 50V28a6 6 0 0 0-12 0v3\" fill=\"none\" stroke=\"#f8f5ee\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><path d=\"M56 50V28a6 6 0 0 0-12 0v3\" fill=\"none\" stroke=\"#c41e3a\" stroke-width=\"5.5\" stroke-dasharray=\"4.5 5.5\" stroke-dashoffset=\"2\"/><g transform=\"rotate(-10 28 52)\"><path d=\"M19 55c1-9 5-15 12-17 3-1 6 .5 7.5 3-2.5-.5-4.5.5-5.5 2.5-1.5 3-.5 7.5.500 11.5z\" fill=\"#2a9d6f\"/><rect x=\"16.5\" y=\"52.5\" width=\"19\" height=\"5.5\" rx=\"2.75\" fill=\"#f8f5ee\"/><circle cx=\"39.5\" cy=\"42\" r=\"2.8\" fill=\"#f2c14e\"/><path d=\"M12 61.5h27c2 0 3.5-1 4-2.5\" fill=\"none\" stroke=\"#c41e3a\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></g></svg>"
+  },
+  {
+    "slug": "wrap-rush",
+    "title": "Wrap Rush",
+    "tagline": "Sort the gifts before the belt runs out.",
+    "players": "1",
+    "controls": "Swipe or tap gifts into sacks, or use keys 1-4 and arrows.",
+    "lowerIsBetter": false,
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect x=\"5\" y=\"24\" width=\"18\" height=\"17\" rx=\"2\" fill=\"#c41e3a\"/><path d=\"M12.5 24h3v17h-3z\" fill=\"#f2c14e\"/><path d=\"M14 24c-2-5.5-8-4-6.5-1.3 1 1.5 3.5 1.6 6.5 1.3zm0 0c2-5.5 8-4 6.5-1.3-1 1.5-3.5 1.6-6.5 1.3z\" fill=\"#f2c14e\"/><rect x=\"27\" y=\"15\" width=\"14\" height=\"26\" rx=\"2\" fill=\"#f2c14e\"/><path d=\"M27 25h14v3.5H27z\" fill=\"#c41e3a\"/><path d=\"M32.5 15h3v26h-3z\" fill=\"#c41e3a\"/><path d=\"M34 15c-2-5.5-8-4-6.5-1.3 1 1.5 3.5 1.6 6.5 1.3zm0 0c2-5.5 8-4 6.5-1.3-1 1.5-3.5 1.6-6.5 1.3z\" fill=\"#c41e3a\"/><rect x=\"45\" y=\"28\" width=\"15\" height=\"13\" rx=\"2\" fill=\"#2a9d6f\"/><path d=\"M45 33h15v3H45z\" fill=\"#f8f5ee\"/><path d=\"M51 28h3v13h-3z\" fill=\"#f8f5ee\"/><rect x=\"2\" y=\"42\" width=\"60\" height=\"13\" rx=\"6.5\" fill=\"#1a3352\" stroke=\"#b9c7d8\" stroke-width=\"1.6\"/><circle cx=\"10\" cy=\"48.5\" r=\"3\" fill=\"#f2c14e\"/><circle cx=\"21\" cy=\"48.5\" r=\"3\" fill=\"#f2c14e\"/><circle cx=\"32\" cy=\"48.5\" r=\"3\" fill=\"#f2c14e\"/><circle cx=\"43\" cy=\"48.5\" r=\"3\" fill=\"#f2c14e\"/><circle cx=\"54\" cy=\"48.5\" r=\"3\" fill=\"#f2c14e\"/><path d=\"M24 58.5l3 2.3-3 2.3M31 58.5l3 2.3-3 2.3M38 58.5l3 2.3-3 2.3\" fill=\"none\" stroke=\"#b9c7d8\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+  },
+  {
+    "slug": "jingle-jumble",
+    "title": "Jingle Jumble",
+    "tagline": "Unscramble festive words against the clock.",
+    "players": "1",
+    "controls": "Tap the letter blocks, or type the word on a keyboard.",
+    "lowerIsBetter": false,
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><g transform=\"rotate(-12 16 22)\"><rect x=\"5\" y=\"11\" width=\"22\" height=\"22\" rx=\"5\" fill=\"#f8f5ee\"/><circle cx=\"16\" cy=\"22\" r=\"5.5\" fill=\"none\" stroke=\"#0a1626\" stroke-width=\"3\"/></g><g transform=\"rotate(10 46 19)\"><rect x=\"35\" y=\"8\" width=\"22\" height=\"22\" rx=\"5\" fill=\"#f2c14e\"/><path d=\"M40.5 13.5L46 20l5.5-6.5M46 20v5.5\" fill=\"none\" stroke=\"#0a1626\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"rotate(5 30 47)\"><rect x=\"19\" y=\"36\" width=\"22\" height=\"22\" rx=\"5\" fill=\"#c41e3a\"/><path d=\"M33.5 41.5v8a4 4 0 0 1-8 0\" fill=\"none\" stroke=\"#f8f5ee\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><path d=\"M50 39l1.4 3.6 3.6 1.4-3.6 1.4L50 49l-1.4-3.6-3.6-1.4 3.6-1.4z\" fill=\"#f2c14e\"/><path d=\"M9 43l1 2.5 2.5 1-2.5 1L9 50l-1-2.5-2.5-1 2.5-1z\" fill=\"#b9c7d8\"/></svg>"
+  }
+]

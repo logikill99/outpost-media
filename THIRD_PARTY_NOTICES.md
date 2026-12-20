@@ -30,3 +30,11 @@ projects.
 
 - **Caddy** — Apache License 2.0. Copyright (c) Caddy contributors.
   https://github.com/caddyserver/caddy
+
+## North Pole Lodge (`lodge/`)
+
+- **Mountains of Christmas** font by Tart Workshop (Font Diner, Inc) — Apache License 2.0.
+  Unmodified copy in `lodge/site/assets/fonts/` with its LICENSE.txt.
+  https://github.com/google/fonts/tree/main/apache/mountainsofchristmas
+- **playwright-core** (test runner dependency, not shipped to the Pi) — Apache License 2.0. Copyright (c) Microsoft Corporation.
+  https://github.com/microsoft/playwright

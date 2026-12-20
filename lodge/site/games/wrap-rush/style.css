@@ -1,0 +1,867 @@
+/* =============================================================================
+   Wrap Rush - page styles (games/wrap-rush/style.css)
+   Loads after the shared theme. Every colour and font has a fallback, and the
+   few shared classes this page uses (.btn, .chip, .display, .muted) are
+   re-created under html.no-theme, so the game still looks right if the theme
+   file is missing. game.js adds that class when the theme did not load.
+   ========================================================================== */
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--night, #0a1626);
+  color: var(--snow, #f8f5ee);
+  font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wr-stage,
+.wr-stage *,
+.wr-stage *::before,
+.wr-stage *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Stage: fills the window below the site header ------------------ */
+
+.wr-stage {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--wr-top, var(--header-h, 0px));
+  height: calc(100vh - var(--wr-top, var(--header-h, 0px)));
+  height: calc(100dvh - var(--wr-top, var(--header-h, 0px)));
+  overflow: hidden;
+  background: var(--night, #0a1626);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  /* The panels may scroll on a tiny screen, but nothing in the game zooms: no pinch, no
+     double-tap. A zoomed-in page would cut the belt off. The canvas takes every gesture. */
+  touch-action: manipulation;
+  touch-action: pan-x pan-y;
+}
+
+.wr-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: default;
+}
+
+.wr-stage[data-state="playing"] .wr-canvas {
+  cursor: grab;
+}
+
+.wr-stage[data-state="playing"] .wr-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+/* Reads the safe-area insets for the canvas layout. */
+.wr-probe {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+.wr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wr-noscript {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 40%;
+  z-index: 10;
+  margin: 0;
+  padding: 0 20px;
+  text-align: center;
+  font-size: 1.125rem;
+}
+
+.wr-stage :focus-visible {
+  outline: 3px solid var(--gold, #f2c14e);
+  outline-offset: 3px;
+}
+
+/* ---------- Heads-up display ---------------------------------------------- */
+
+.wr-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+  padding: calc(4px + var(--wr-safe-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 4px max(10px, env(safe-area-inset-left, 0px));
+  pointer-events: none;
+}
+
+.wr-hud__side {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.wr-hud__left {
+  overflow: hidden;
+}
+
+.wr-hud__right {
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.wr-score {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 2.4em;
+  line-height: 1;
+}
+
+.wr-score__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wr-score__num {
+  font-size: 1.625rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  letter-spacing: .01em;
+  color: var(--gold, #f2c14e);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+  transform-origin: 0 60%;
+}
+
+.wr-score__sub {
+  margin-top: 1px;
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--frost, #b9c7d8);
+  white-space: nowrap;
+}
+
+.wr-streak {
+  padding: .12em .6em;
+  border-radius: 999px;
+  background: rgba(242, 193, 78, .16);
+  box-shadow: inset 0 0 0 1px rgba(242, 193, 78, .4);
+  color: var(--gold, #f2c14e);
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.wr-streak:empty {
+  display: none;
+}
+
+.wr-strikes {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 5px;
+}
+
+.wr-life {
+  display: block;
+  width: 24px;
+  height: 28px;
+}
+
+.wr-life__ball {
+  fill: var(--gold, #f2c14e);
+  transition: fill .2s ease;
+}
+
+.wr-life__shine {
+  fill: none;
+  stroke: rgba(255, 255, 255, .75);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.wr-life__x {
+  fill: none;
+  stroke: #ff7d8f;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.wr-life.is-lost .wr-life__ball {
+  fill: #24384f;
+}
+
+.wr-life.is-lost .wr-life__shine {
+  opacity: 0;
+}
+
+.wr-life.is-lost .wr-life__x {
+  opacity: 1;
+}
+
+.wr-icon {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(248, 245, 238, .22);
+  border-radius: 50%;
+  background: rgba(17, 36, 60, .86);
+  color: var(--snow, #f8f5ee);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wr-icon svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.wr-icon:active {
+  background: var(--night-3, #1a3352);
+}
+
+@media (hover: hover) {
+  .wr-icon:hover {
+    background: var(--night-3, #1a3352);
+    border-color: rgba(248, 245, 238, .5);
+  }
+}
+
+#mute[aria-pressed="true"] .wr-snd-on,
+#mute[aria-pressed="false"] .wr-snd-off {
+  display: none;
+}
+
+#mute[aria-pressed="true"] {
+  color: var(--frost, #b9c7d8);
+}
+
+/* The score and the slips only mean something once a round has started. */
+.wr-stage[data-state="title"] .wr-hud__left,
+.wr-stage[data-state="title"] .wr-strikes,
+.wr-stage:not([data-state="playing"]) #pause {
+  visibility: hidden;
+}
+
+/* On short screens the end-of-shift panel needs the room, and it repeats the score. */
+@media (max-height: 520px) {
+  .wr-stage[data-state="over"] .wr-hud__left,
+  .wr-stage[data-state="over"] .wr-strikes {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Wave banner ----------------------------------------------------- */
+
+.wr-banner {
+  position: absolute;
+  left: var(--wr-bx, 50%);
+  top: var(--wr-by, 30%);
+  z-index: 2;
+  width: max-content;
+  max-width: min(88vw, 400px);
+  padding: 10px 22px 12px;
+  border-radius: var(--radius, 18px);
+  background: rgba(8, 18, 32, .9);
+  box-shadow: 0 0 0 2px rgba(242, 193, 78, .6), 0 10px 30px rgba(0, 0, 0, .45);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.86);
+  transition: opacity .16s ease, transform .24s cubic-bezier(.2, 1.5, .4, 1);
+}
+
+.wr-banner.is-on {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.wr-banner__t {
+  margin: 0;
+  font-family: var(--font-display, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
+  font-size: clamp(1.875rem, 1.4rem + 2.4vw, 2.625rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--gold, #f2c14e);
+}
+
+.wr-banner__s {
+  margin: 2px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--snow, #f8f5ee);
+}
+
+.wr-banner__s:empty {
+  display: none;
+}
+
+/* ---------- Overlays: title, paused, game over ------------------------------ */
+
+.wr-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  overflow: auto;
+  padding: 12px max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  background: rgba(6, 13, 24, .66);
+  -webkit-overflow-scrolling: touch;
+}
+
+.wr-overlay[hidden] {
+  display: none;
+}
+
+.wr-panel {
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  padding: 22px 22px 20px;
+  border-radius: var(--radius, 18px);
+  background: var(--night-2, #11243c);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(248, 245, 238, .09);
+  text-align: center;
+}
+
+.wr-title {
+  margin: 0 0 6px;
+  font-size: clamp(2.75rem, 2rem + 4.4vw, 3.75rem);
+  line-height: 1;
+  color: var(--snow, #f8f5ee);
+  text-shadow: 0 3px 0 rgba(0, 0, 0, .3);
+}
+
+.wr-h {
+  margin: 0 0 4px;
+  font-size: clamp(2.125rem, 1.7rem + 2.4vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.wr-how {
+  margin: 0 0 16px;
+}
+
+.wr-hint {
+  display: block;
+  width: 200px;
+  max-width: 78%;
+  height: auto;
+  margin: 2px auto 6px;
+}
+
+.wr-how__text,
+.wr-how__note,
+.wr-how__keys {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.wr-how__note {
+  margin-top: 4px;
+}
+
+.wr-how__keys {
+  margin-top: 8px;
+}
+
+.wr-how__keys[hidden] {
+  display: none;
+}
+
+.wr-stage kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 .4em;
+  border: 1px solid rgba(248, 245, 238, .35);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: rgba(248, 245, 238, .08);
+  color: var(--snow, #f8f5ee);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.wr-play {
+  min-width: 200px;
+}
+
+.wr-best {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  color: var(--frost, #b9c7d8);
+}
+
+.wr-best strong {
+  color: var(--gold, #f2c14e);
+  font-size: 1.125rem;
+}
+
+.wr-quip {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--frost, #b9c7d8);
+}
+
+.wr-scores {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 10px;
+}
+
+.wr-scores__cell {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  max-width: 150px;
+  padding: 8px 10px 6px;
+  border-radius: var(--radius-sm, 10px);
+  background: rgba(6, 14, 26, .5);
+  box-shadow: inset 0 0 0 1px rgba(248, 245, 238, .07);
+}
+
+.wr-label {
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--frost, #b9c7d8);
+}
+
+.wr-big {
+  font-family: var(--font-body, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  font-size: 2.125rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--gold, #f2c14e);
+}
+
+.wr-newbest {
+  margin: 0 0 8px;
+}
+
+.wr-newbest[hidden] {
+  display: none;
+}
+
+.wr-stats {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.wr-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.wr-actions .btn {
+  width: 100%;
+  max-width: 260px;
+}
+
+/* Short and wide (a phone on its side): lay the panels out sideways. */
+@media (max-height: 480px) and (min-width: 440px) {
+  .wr-overlay {
+    padding-top: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .wr-panel {
+    max-width: 540px;
+    padding: 14px 20px;
+  }
+
+  .wr-panel--title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      "name how"
+      "play how"
+      "best how";
+    align-items: center;
+    column-gap: 22px;
+    max-width: 600px;
+  }
+
+  .wr-panel--title .wr-title {
+    grid-area: name;
+    align-self: end;
+    margin-bottom: 14px;
+    font-size: 2.75rem;
+  }
+
+  .wr-panel--title .wr-how {
+    grid-area: how;
+    margin: 0;
+  }
+
+  .wr-panel--title .wr-play {
+    grid-area: play;
+    justify-self: center;
+    min-width: 170px;
+  }
+
+  .wr-panel--title .wr-best {
+    grid-area: best;
+    align-self: start;
+    margin-top: 8px;
+  }
+
+  .wr-hint {
+    width: 170px;
+  }
+
+  .wr-h {
+    font-size: 2rem;
+  }
+
+  .wr-quip {
+    margin-bottom: 8px;
+  }
+
+  .wr-scores {
+    margin-bottom: 6px;
+  }
+
+  .wr-scores__cell {
+    padding: 4px 10px;
+  }
+
+  .wr-big {
+    font-size: 1.875rem;
+  }
+
+  .wr-stats {
+    margin-bottom: 10px;
+  }
+
+  .wr-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .wr-actions .btn {
+    width: auto;
+    max-width: none;
+  }
+
+  .wr-banner {
+    max-width: min(46vw, 400px);
+    padding: 6px 16px 8px;
+  }
+
+  .wr-banner__t {
+    font-size: 1.75rem;
+  }
+}
+
+/* Short and only just wide enough, or very short (an old small phone on its side):
+   keep the sideways panels, shrink the type. */
+@media (max-height: 480px) and (min-width: 440px) and (max-width: 559px), (max-height: 340px) and (min-width: 560px) {
+  .wr-panel {
+    padding: 8px 14px;
+  }
+
+  .wr-panel--title {
+    column-gap: 14px;
+  }
+
+  .wr-panel--title .wr-title {
+    margin-bottom: 8px;
+    font-size: 2.125rem;
+  }
+
+  .wr-hint {
+    width: 130px;
+  }
+
+  .wr-h {
+    margin-bottom: 2px;
+    font-size: 1.625rem;
+  }
+
+  .wr-quip {
+    margin-bottom: 4px;
+  }
+
+  .wr-scores {
+    margin-bottom: 4px;
+  }
+
+  .wr-scores__cell {
+    padding: 2px 10px;
+  }
+
+  .wr-big {
+    font-size: 1.625rem;
+  }
+
+  .wr-newbest {
+    margin-bottom: 4px;
+  }
+
+  .wr-stats {
+    margin-bottom: 6px;
+  }
+}
+
+/* Short upright screens: tighten the panels so nothing needs a scroll. */
+@media (max-height: 560px) and (max-width: 439px) {
+  .wr-overlay {
+    padding-top: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .wr-panel {
+    padding: 12px 14px;
+  }
+
+  .wr-hint {
+    width: 150px;
+  }
+
+  .wr-how {
+    margin-bottom: 10px;
+  }
+
+  .wr-quip {
+    margin-bottom: 8px;
+  }
+
+  .wr-scores {
+    margin-bottom: 6px;
+  }
+
+  .wr-scores__cell {
+    padding: 4px 10px;
+  }
+
+  .wr-big {
+    font-size: 1.875rem;
+  }
+
+  .wr-stats {
+    margin-bottom: 10px;
+  }
+
+  .wr-actions {
+    gap: 8px;
+  }
+
+  .wr-best {
+    margin-top: 8px;
+  }
+}
+
+/* Laptops and big tablets: a score bar you can read from the sofa. */
+@media (min-width: 900px) and (min-height: 600px) {
+  .wr-hud {
+    min-height: 60px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  .wr-score__num {
+    font-size: 2.125rem;
+  }
+
+  .wr-score__sub {
+    font-size: 1rem;
+  }
+
+  .wr-streak {
+    font-size: 1rem;
+  }
+
+  .wr-life {
+    width: 30px;
+    height: 35px;
+  }
+
+  .wr-strikes {
+    gap: 7px;
+  }
+
+  .wr-icon {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+/* Narrow phones: keep a five-figure score and its multiplier on one line. */
+@media (max-width: 400px) {
+  .wr-score__row {
+    gap: 8px;
+  }
+}
+
+/* Very narrow phones. */
+@media (max-width: 359px) {
+  .wr-panel {
+    padding: 18px 14px 16px;
+  }
+
+  .wr-score__num {
+    font-size: 1.5rem;
+  }
+
+  .wr-life {
+    width: 20px;
+    height: 24px;
+  }
+
+  .wr-streak {
+    font-size: .8125rem;
+    padding: .2em .55em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-banner {
+    transform: translate(-50%, -50%);
+    transition: opacity .15s linear;
+  }
+
+  .wr-life__ball {
+    transition: none;
+  }
+}
+
+/* ---------- Fallbacks for a missing shared theme ---------------------------- */
+
+html.no-theme .display {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 700;
+  letter-spacing: .012em;
+}
+
+html.no-theme .muted {
+  color: #b9c7d8;
+}
+
+html.no-theme a {
+  color: #f2c14e;
+}
+
+html.no-theme .btn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #c41e3a;
+  color: #f8f5ee;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 0 #8f1329, 0 8px 18px rgba(0, 0, 0, .28);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.no-theme .btn--ghost {
+  border-color: rgba(248, 245, 238, .42);
+  background: rgba(248, 245, 238, .04);
+  box-shadow: none;
+}
+
+html.no-theme .btn--lg {
+  min-height: 54px;
+  padding: 14px 30px;
+  font-size: 1.125rem;
+}
+
+html.no-theme .chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .2em .8em;
+  border-radius: 999px;
+  background: rgba(242, 193, 78, .16);
+  box-shadow: inset 0 0 0 1px rgba(242, 193, 78, .35);
+  color: #f2c14e;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}

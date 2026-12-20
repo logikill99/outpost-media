@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>The Workshop - North Pole Lodge</title>
+  <meta name="description" content="Eight little games the elves made on their break.">
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="hub.css">
+  <script src="../assets/lodge.js" defer></script>
+  <script src="hub.js" defer></script>
+  <script>
+    /* The display font loads after the page. Until it lands, hub.css (.hub-font-wait) keeps the
+       stand-in title on one line, so the page does not jump when the real one arrives. If the
+       font never comes, the tidy stand-in simply stays. */
+    (function () {
+      var root = document.documentElement;
+      try {
+        var fonts = document.fonts;
+        var face = '700 48px "Lodge Display"';
+        if (!fonts || !fonts.load || fonts.check(face)) { return; }
+        root.classList.add('hub-font-wait');
+        fonts.load(face).then(function (loaded) {
+          if ((loaded && loaded.length) || fonts.check(face)) { root.classList.remove('hub-font-wait'); }
+        }, function () { /* not coming: keep the stand-in */ });
+      } catch (e) { root.classList.remove('hub-font-wait'); }
+    })();
+  </script>
+  <noscript><style>.hub-cta, .hub-toolbar, .hub-grid { display: none !important; }</style></noscript>
+</head>
+<body data-root="../" data-section="games" data-snow="on" data-header="full">
+  <header data-lodge-header></header>
+  <main id="main" class="hub">
+
+    <section class="hub-hero wrap" aria-labelledby="hub-title">
+      <h1 id="hub-title" class="display hub-title">The <span class="hub-title__accent">Workshop</span></h1>
+      <p class="hub-lede" id="hub-lede">Eight little games the elves made on their break.</p>
+      <div class="hub-cta">
+        <button type="button" class="btn btn--gold btn--lg hub-surprise" id="hub-surprise" disabled>
+          <svg class="hub-surprise__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M12 1.5l2.3 6.2 6.2 2.3-6.2 2.3L12 18.5l-2.3-6.2L3.5 10l6.2-2.3z" fill="currentColor"/>
+            <path d="M19.5 15.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1zM4.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor"/>
+          </svg>
+          <span>Surprise me</span>
+        </button>
+      </div>
+      <div class="hub-hero__art" aria-hidden="true">
+        <svg class="hub-art" viewBox="0 0 220 160" focusable="false">
+          <ellipse cx="110" cy="112" rx="104" ry="40" fill="#f2c14e" opacity=".08"/>
+          <path class="hub-art__twinkle" d="M24 30l2.2 5.8 5.8 2.2-5.8 2.2L24 46l-2.2-5.8L16 38l5.8-2.2z" fill="#f2c14e"/>
+          <path class="hub-art__twinkle hub-art__twinkle--late" d="M190 34l1.7 4.3 4.3 1.7-4.3 1.7L190 46l-1.7-4.3L184 40l4.3-1.7z" fill="#f8f5ee"/>
+          <circle cx="96" cy="26" r="2" fill="#b9c7d8"/>
+          <circle cx="204" cy="72" r="1.6" fill="#b9c7d8"/>
+          <!-- workbench -->
+          <rect x="30" y="130" width="12" height="30" fill="#4a2c1a"/>
+          <rect x="178" y="130" width="12" height="30" fill="#4a2c1a"/>
+          <rect x="42" y="140" width="136" height="7" fill="#4a2c1a"/>
+          <rect x="8" y="118" width="204" height="13" rx="5" fill="#6b4126"/>
+          <rect x="8" y="118" width="204" height="4" rx="2" fill="#c9962a" opacity=".55"/>
+          <!-- mug of cocoa -->
+          <path class="hub-art__steam" d="M43 70c-6-7 6-10 0-18" fill="none" stroke="#f8f5ee" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <path class="hub-art__steam hub-art__steam--late" d="M57 72c-6-7 6-10 0-18" fill="none" stroke="#f8f5ee" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+          <path d="M70 92h5a8.5 8.5 0 0 1 0 17h-7" fill="none" stroke="#8f1329" stroke-width="6" stroke-linecap="round"/>
+          <path d="M28 82h44v24a12 12 0 0 1-12 12H40a12 12 0 0 1-12-12z" fill="#c41e3a"/>
+          <path d="M28 96h44" stroke="#f8f5ee" stroke-width="4"/>
+          <ellipse cx="50" cy="82" rx="22" ry="5.5" fill="#f8f5ee"/>
+          <ellipse cx="50" cy="82.6" rx="18.5" ry="3.8" fill="#4a2c1a"/>
+          <rect x="43" y="78.5" width="10" height="6.5" rx="2.6" fill="#f8f5ee" transform="rotate(-8 48 82)"/>
+          <!-- elf hat -->
+          <path d="M96 110c1-24 11-44 30-52 11-4.5 21 1 23 12-6-5-13-4-17 2-6 9-3 24 0 38z" fill="#2a9d6f"/>
+          <path d="M132 72c-6 9-3 24 0 38h-12c-2-14-1-28 12-38z" fill="#0f4d3a" opacity=".5"/>
+          <rect x="88" y="104" width="52" height="15" rx="7.5" fill="#f8f5ee"/>
+          <circle cx="150" cy="74" r="7" fill="#f2c14e"/>
+          <path d="M145.5 76.5h9" stroke="#c9962a" stroke-width="2" stroke-linecap="round"/>
+          <!-- toy engine -->
+          <rect x="182" y="84" width="9" height="12" rx="1.5" fill="#8f1329"/>
+          <rect x="179.5" y="80" width="14" height="5" rx="2.5" fill="#f2c14e"/>
+          <rect x="158" y="74" width="20" height="24" rx="3" fill="#f2c14e"/>
+          <rect x="162" y="79" width="12" height="9" rx="1.5" fill="#11243c"/>
+          <rect x="155" y="70" width="26" height="6" rx="3" fill="#c9962a"/>
+          <rect x="154" y="94" width="50" height="16" rx="4" fill="#c41e3a"/>
+          <circle cx="166" cy="110" r="8" fill="#f2c14e"/><circle cx="166" cy="110" r="3" fill="#c9962a"/>
+          <circle cx="192" cy="110" r="8" fill="#f2c14e"/><circle cx="192" cy="110" r="3" fill="#c9962a"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="hub-shelf wrap" aria-labelledby="hub-games-title">
+      <h2 id="hub-games-title" class="sr-only hub-sr">Games</h2>
+
+      <div class="hub-toolbar" id="hub-toolbar">
+        <div class="hub-filters" role="group" aria-label="Show games for">
+          <button type="button" class="hub-filter" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="hub-filter" data-filter="one" aria-pressed="false">One player</button>
+          <button type="button" class="hub-filter" data-filter="two" aria-pressed="false">Two players</button>
+        </div>
+        <p class="hub-status" id="hub-status" role="status" aria-live="polite">Fetching the games from the shelf&hellip;</p>
+      </div>
+
+      <ul class="hub-grid" id="hub-grid" aria-busy="true">
+        <li class="hub-skel" aria-hidden="true"><span></span><i></i><i></i><i></i></li>
+        <li class="hub-skel" aria-hidden="true"><span></span><i></i><i></i><i></i></li>
+        <li class="hub-skel" aria-hidden="true"><span></span><i></i><i></i><i></i></li>
+        <li class="hub-skel" aria-hidden="true"><span></span><i></i><i></i><i></i></li>
+        <li class="hub-skel" aria-hidden="true"><span></span><i></i><i></i><i></i></li>
+        <li class="hub-skel" aria-hidden="true"><span></span><i></i><i></i><i></i></li>
+        <li class="hub-skel" aria-hidden="true"><span></span><i></i><i></i><i></i></li>
+        <li class="hub-skel" aria-hidden="true"><span></span><i></i><i></i><i></i></li>
+      </ul>
+
+      <div class="hub-message" id="hub-message" hidden>
+        <svg class="hub-message__art" viewBox="0 0 96 72" aria-hidden="true" focusable="false">
+          <path d="M6 22c14 16 26-10 40 4s24-8 44 6" fill="none" stroke="#b9c7d8" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="19" cy="30" r="6" fill="#1a3352" stroke="#b9c7d8" stroke-width="2"/>
+          <circle cx="46" cy="27" r="6" fill="#f2c14e"/>
+          <circle cx="46" cy="27" r="11" fill="#f2c14e" opacity=".22"/>
+          <circle cx="73" cy="29" r="6" fill="#1a3352" stroke="#b9c7d8" stroke-width="2"/>
+          <path d="M36 58c4-5 16-5 20 0" fill="none" stroke="#f8f5ee" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h2 class="display hub-message__title" id="hub-message-title"></h2>
+        <p class="hub-message__text" id="hub-message-text"></p>
+        <div class="hub-message__actions">
+          <button type="button" class="btn" id="hub-message-action"></button>
+          <a class="btn btn--ghost" id="hub-message-home" href="../index.html">Back to the lodge</a>
+        </div>
+      </div>
+
+      <noscript>
+        <p class="hub-noscript">The Workshop needs JavaScript switched on to set out the games.</p>
+      </noscript>
+
+      <aside class="hub-tip" id="hub-tip" aria-label="Two player tip" hidden>
+        <svg class="hub-tip__art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="16" y="9" width="16" height="30" rx="4" fill="#11243c" stroke="#f8f5ee" stroke-width="2.5"/>
+          <path d="M22 33.5h4" stroke="#f8f5ee" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M4 20c0-6 3-10 8-12M9.5 5.5L12.5 8l-2.3 3.2" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M44 28c0 6-3 10-8 12M38.5 42.5L35.5 40l2.3-3.2" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="hub-tip__text"><strong>Two players, one screen.</strong> <span id="hub-tip-text">Take your turn, then pass the phone along.</span></p>
+      </aside>
+
+      <p class="hub-note" id="hub-note" hidden>Best scores are kept on this device, so every phone has its own champion.</p>
+    </section>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[Unit]
+Description=North Pole Lodge: remembers devices that have seen the welcome card
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/outpost/lodge-portal/portal.py
+User=outpost
+StateDirectory=lodge-portal
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

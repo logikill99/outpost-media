@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Chimney Run - North Pole Lodge</title>
+  <link rel="icon" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../assets/lodge.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body class="cr-page" data-root="../../" data-section="games" data-snow="off" data-header="compact">
+  <header data-lodge-header></header>
+  <main>
+    <div class="cr-stage" id="cr-stage">
+      <canvas id="cr-canvas" role="img" aria-label="A sleigh flying over a snowy village at night"></canvas>
+
+      <!-- Heads-up display -->
+      <div class="cr-hud" id="cr-hud" hidden>
+        <div class="cr-hud__left">
+          <div class="cr-hearts" id="cr-hearts" role="img" aria-label="3 of 3 hearts left">
+            <svg class="cr-heart" viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path d="M12 20.6C5.2 15.2 1.6 11.5 1.6 7.4 1.6 4.2 4 1.7 7.1 1.7c1.9 0 3.7 1 4.9 2.7 1.2-1.7 3-2.7 4.9-2.7 3.1 0 5.5 2.5 5.5 5.7 0 4.1-3.6 7.8-10.4 13.2z"/></svg>
+            <svg class="cr-heart" viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path d="M12 20.6C5.2 15.2 1.6 11.5 1.6 7.4 1.6 4.2 4 1.7 7.1 1.7c1.9 0 3.7 1 4.9 2.7 1.2-1.7 3-2.7 4.9-2.7 3.1 0 5.5 2.5 5.5 5.7 0 4.1-3.6 7.8-10.4 13.2z"/></svg>
+            <svg class="cr-heart" viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path d="M12 20.6C5.2 15.2 1.6 11.5 1.6 7.4 1.6 4.2 4 1.7 7.1 1.7c1.9 0 3.7 1 4.9 2.7 1.2-1.7 3-2.7 4.9-2.7 3.1 0 5.5 2.5 5.5 5.7 0 4.1-3.6 7.8-10.4 13.2z"/></svg>
+          </div>
+          <div class="cr-meta"><span id="cr-night">Night 1</span><span class="cr-meta__dot" aria-hidden="true"></span><span id="cr-prog" aria-label="Houses passed">0/14</span></div>
+        </div>
+        <div class="cr-hud__mid">
+          <div class="cr-score" id="cr-score" aria-label="Score">0</div>
+          <div class="cr-mult" id="cr-mult" aria-label="Streak multiplier"><b id="cr-multx">&times;1</b><span class="cr-pips" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        </div>
+      </div>
+
+      <div class="cr-corner">
+        <button type="button" class="cr-icon" id="cr-mute" aria-pressed="false" aria-label="Sound is on. Turn sound off">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path class="cr-spk" d="M3.5 9.2h3.6l4.6-3.9c.5-.4 1.3-.1 1.3.6v12.2c0 .7-.8 1-1.3.6l-4.6-3.9H3.5c-.6 0-1-.4-1-1v-3.6c0-.6.4-1 1-1z"/>
+            <path class="cr-waves" d="M16.2 8.6c1 .9 1.6 2.1 1.6 3.4s-.6 2.5-1.6 3.4M18.6 6c1.7 1.5 2.7 3.6 2.7 6s-1 4.5-2.7 6" fill="none" stroke-linecap="round"/>
+            <path class="cr-cross" d="M16.6 9.3l5 5.4M21.6 9.3l-5 5.4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button type="button" class="cr-icon" id="cr-pause" aria-label="Pause" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4.4" height="14" rx="1.4"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.4"/></svg>
+        </button>
+      </div>
+
+      <div class="cr-wind" id="cr-wind" hidden><span id="cr-wind-t">Wind</span><span class="cr-wind__arrows" id="cr-wind-a" aria-hidden="true"></span></div>
+
+      <div class="cr-banner" id="cr-banner" aria-hidden="true">
+        <div class="cr-banner__t display" id="cr-banner-t"></div>
+        <div class="cr-banner__s" id="cr-banner-s"></div>
+      </div>
+
+      <!-- Title -->
+      <section class="cr-overlay cr-overlay--title" id="cr-title" aria-labelledby="cr-title-h">
+        <div class="cr-card cr-card--title card">
+          <div class="cr-art" aria-hidden="true">
+            <svg viewBox="0 0 240 104" focusable="false">
+              <g fill="#f8f5ee"><circle cx="20" cy="62" r="1.2" opacity=".7"/><circle cx="98" cy="10" r="1" opacity=".6"/><circle cx="150" cy="18" r="1.3" opacity=".8"/><circle cx="226" cy="12" r="1.1" opacity=".7"/><circle cx="210" cy="36" r=".9" opacity=".6"/><circle cx="70" cy="72" r="1" opacity=".5"/><circle cx="118" cy="80" r=".9" opacity=".5"/></g>
+              <path d="M4 18h13M1 27h9" fill="none" stroke="#b9c7d8" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+              <!-- sleigh -->
+              <g transform="translate(48 22)">
+                <circle cx="-9" cy="-9" r="8" fill="#2a9d6f"/>
+                <path d="M-23 11h36c8 0 10-4 10-10" fill="none" stroke="#c9962a" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M-19-13c-6-1-7 5-5 11 2 5 6 8 12 8h17c8 0 13-5 14-12 0-3-3-4-5-2-1 4-4 6-9 6h-18c-4 0-5-4-6-11z" fill="#c41e3a"/>
+                <path d="M-18-1h24" fill="none" stroke="#f2c14e" stroke-width="1.6" stroke-linecap="round"/>
+              </g>
+              <!-- the gift keeps moving forward as it falls -->
+              <path d="M33 34C82 30 136 30 163 46" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 8.4"/>
+              <g transform="translate(106 35) rotate(14)"><rect x="-7.5" y="-6.5" width="15" height="13" rx="2" fill="#f2c14e"/><rect x="-1.6" y="-6.5" width="3.2" height="13" fill="#c41e3a"/><rect x="-7.5" y="-1.6" width="15" height="3.2" fill="#c41e3a"/></g>
+              <!-- cottage with its chimney -->
+              <rect x="157" y="54" width="20" height="28" fill="#8a3626"/>
+              <rect x="170" y="54" width="7" height="28" fill="#000" opacity=".18"/>
+              <path d="M157 61h20M157 67h20M157 73h20" fill="none" stroke="#f8f5ee" stroke-width=".8" opacity=".25"/>
+              <path d="M146 100V79l37-15 37 15v21z" fill="#a32a3d"/>
+              <path d="M198 70l22 9v21h-22z" fill="#000" opacity=".14"/>
+              <path d="M138 82l45-18 45 18" fill="none" stroke="#b3c5dc" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M138 80l45-18 45 18" fill="none" stroke="#f4f7fb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="154.5" y="49.5" width="25" height="6.5" rx="2.2" fill="#d8c6a6"/>
+              <ellipse cx="167" cy="52.4" rx="9.2" ry="2.4" fill="#070b12"/>
+              <ellipse cx="167" cy="53.1" rx="5.5" ry="1.1" fill="#f08a3c" opacity=".75"/>
+              <circle cx="154.6" cy="49.8" r="2.7" fill="#f4f7fb"/><circle cx="179.4" cy="49.8" r="2.7" fill="#f4f7fb"/>
+              <rect x="191" y="84" width="13" height="12" rx="1.5" fill="#f2c14e"/><path d="M197.5 84v12M191 90h13" fill="none" stroke="#8f1329" stroke-width="1.4"/>
+              <rect x="161" y="83" width="11" height="17" rx="2.5" fill="#0f4d3a"/>
+              <path d="M0 101c40-5 80 3 120-1s80-4 120 0v6H0z" fill="#dfe8f4"/>
+            </svg>
+          </div>
+          <div class="cr-title__body">
+            <h1 class="cr-h1 display" id="cr-title-h">Chimney Run</h1>
+            <p class="cr-how">Tap anywhere to drop a gift. It keeps flying forward as it falls, so let go a little early.</p>
+            <p class="cr-rule"><svg class="cr-heart cr-heart--inline" viewBox="0 0 24 22" aria-hidden="true" focusable="false"><path d="M12 20.6C5.2 15.2 1.6 11.5 1.6 7.4 1.6 4.2 4 1.7 7.1 1.7c1.9 0 3.7 1 4.9 2.7 1.2-1.7 3-2.7 4.9-2.7 3.1 0 5.5 2.5 5.5 5.7 0 4.1-3.6 7.8-10.4 13.2z"/></svg> Miss a house and you lose a heart. Lose all three and the run is over.</p>
+            <button type="button" class="btn btn--lg cr-play" id="cr-play">Play</button>
+            <p class="cr-best">Best score <b id="cr-best-title">0</b></p>
+            <p class="cr-keys" id="cr-keys" hidden><kbd>Space</kbd> or click to drop <span aria-hidden="true">&middot;</span> <kbd>P</kbd> pause <span aria-hidden="true">&middot;</span> <kbd>M</kbd> sound</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paused -->
+      <section class="cr-overlay cr-overlay--dim" id="cr-paused" aria-labelledby="cr-paused-h" hidden>
+        <div class="cr-card card">
+          <h2 class="cr-h2 display" id="cr-paused-h">Paused</h2>
+          <p class="cr-sub">The reindeer are treading air.</p>
+          <div class="cr-actions">
+            <button type="button" class="btn btn--lg" id="cr-resume">Resume</button>
+            <button type="button" class="btn btn--ghost" id="cr-restart">Start over</button>
+            <a class="cr-link" href="../index.html">Back to the Workshop</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Between nights -->
+      <section class="cr-overlay" id="cr-summary" aria-labelledby="cr-sum-h" hidden>
+        <div class="cr-card card">
+          <h2 class="cr-h2 display" id="cr-sum-h">Night 1 wrapped!</h2>
+          <dl class="cr-stats">
+            <div><dt>Delivered</dt><dd id="cr-sum-del">0 of 14</dd></div>
+            <div><dt>Best streak</dt><dd id="cr-sum-streak">0</dd></div>
+            <div><dt>Night bonus</dt><dd id="cr-sum-bonus">+0</dd></div>
+          </dl>
+          <p class="cr-note cr-note--gold" id="cr-sum-extra" hidden></p>
+          <p class="cr-note" id="cr-sum-next"></p>
+          <div class="cr-actions">
+            <button type="button" class="btn btn--lg" id="cr-next"><span id="cr-next-t">Start Night 2</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game over -->
+      <section class="cr-overlay cr-overlay--dim" id="cr-over" aria-labelledby="cr-over-h" hidden>
+        <div class="cr-card card">
+          <h2 class="cr-h2 display" id="cr-over-h">Out of hearts!</h2>
+          <p class="cr-sub" id="cr-over-sub">Too many chimneys got away. The reindeer vote for cocoa.</p>
+          <div class="cr-final">
+            <div class="cr-final__score" id="cr-over-score">0</div>
+            <div class="cr-final__best"><span class="chip cr-newbest" id="cr-over-new" hidden>New best!</span> <span>Best <b id="cr-over-best">0</b></span></div>
+          </div>
+          <p class="cr-note" id="cr-over-stats"></p>
+          <div class="cr-actions">
+            <button type="button" class="btn btn--lg" id="cr-again">Play again</button>
+            <a class="cr-link" href="../index.html">Back to the Workshop</a>
+          </div>
+        </div>
+      </section>
+
+      <p class="sr-only" id="cr-live" aria-live="polite"></p>
+    </div>
+  </main>
+  <noscript><p style="padding:24px;font-size:18px">Chimney Run needs JavaScript to fly. <a href="../index.html">Back to the Workshop</a></p></noscript>
+</body>
+</html>

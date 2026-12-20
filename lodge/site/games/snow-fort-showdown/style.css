@@ -1,0 +1,912 @@
+/* Snow Fort Showdown - page styles.
+   Works with or without the shared theme: every theme token has a local fallback. */
+
+html {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.sfs-body {
+  --c-night: var(--night, #0a1626);
+  --c-night-2: var(--night-2, #11243c);
+  --c-night-3: var(--night-3, #1a3352);
+  --c-pine: var(--pine, #0f4d3a);
+  --c-pine-bright: var(--pine-bright, #2a9d6f);
+  --c-berry: var(--berry, #c41e3a);
+  --c-berry-deep: var(--berry-deep, #8f1329);
+  --c-gold: var(--gold, #f2c14e);
+  --c-gold-deep: var(--gold-deep, #c9962a);
+  --c-snow: var(--snow, #f8f5ee);
+  --c-frost: var(--frost, #b9c7d8);
+  --c-r: var(--radius, 18px);
+  --c-r-sm: var(--radius-sm, 10px);
+  --f-display: var(--font-display, "Lodge Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif);
+  --f-body: var(--font-body, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--c-night);
+  color: var(--c-snow);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* The page never scrolls or zooms: a stray pinch or double tap must not shift the game. */
+  touch-action: pan-x pan-y;
+}
+
+.sfs-body *,
+.sfs-body *::before,
+.sfs-body *::after {
+  box-sizing: border-box;
+}
+
+.sfs-body > header {
+  flex: none;
+}
+
+.sfs {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sfs [hidden] {
+  display: none !important;
+}
+
+.sfs-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.sfs button {
+  font-family: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sfs button:focus-visible,
+.sfs a:focus-visible {
+  outline: 3px solid var(--c-gold);
+  outline-offset: 3px;
+}
+
+
+/* ---------- Stage: playfield + controls ---------------------------------- */
+
+.sfs-stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+  touch-action: none;
+}
+
+.sfs-field {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  height: 340px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #050b17 0%, #0a1626 55%, #1b3556 100%);
+}
+
+/* A caption over the snow at the foot of the playfield. Only used where the control
+   bar is too narrow to hold the banner (see .no-banner below). */
+.sfs-toast {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  z-index: 2;
+  display: none;
+  max-width: calc(100% - 16px);
+  padding: 2px 14px 3px;
+  overflow: hidden;
+  border: 1px solid rgba(185, 199, 216, .4);
+  border-radius: 999px;
+  background: rgba(5, 12, 24, .88);
+  color: var(--c-snow);
+  font-size: 16px;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity .22s ease;
+  pointer-events: none;
+}
+
+.sfs-stage.no-banner .sfs-toast {
+  display: block;
+}
+
+.sfs-toast.is-on {
+  opacity: 1;
+}
+
+.sfs-canvas {
+  position: relative;
+  z-index: 1;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+  will-change: transform;
+}
+
+.sfs-panel {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow: hidden;
+  border-top: 1px solid var(--c-night-3);
+  background: linear-gradient(180deg, var(--c-night-2), var(--c-night));
+}
+
+.sfs-ctl {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "top top"
+    "ang pow"
+    "throw throw";
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.sfs-top {
+  display: flex;
+  grid-area: top;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sfs-banner {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 48px;
+  padding: 5px 12px;
+  border-left: 6px solid var(--c-gold);
+  border-radius: var(--c-r-sm);
+  background: rgba(5, 12, 24, .55);
+}
+
+.sfs-banner[data-side="0"] { border-left-color: var(--c-berry); }
+.sfs-banner[data-side="1"] { border-left-color: var(--c-pine-bright); }
+
+.sfs-banner__main {
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sfs-banner__sub {
+  overflow: hidden;
+  color: var(--c-frost);
+  font-size: 16px;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sfs-banner__sub:empty {
+  display: none;
+}
+
+/* Tall phones have room to spare: let the second line wrap instead of cutting it short.
+   The height is reserved up front so the buttons underneath never jump. */
+.sfs-stage.is-roomy .sfs-banner {
+  min-height: 74px;
+}
+
+.sfs-stage.is-roomy .sfs-banner__sub {
+  display: -webkit-box;
+  max-height: 2.5em;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.sfs-stage.is-roomy .sfs-banner__sub:empty {
+  display: none;
+}
+
+.sfs-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--c-night-3);
+  border-radius: 50%;
+  background: var(--c-night-2);
+  color: var(--c-snow);
+  cursor: pointer;
+}
+
+.sfs-icon .sfs-ico-off { display: none; }
+.sfs-icon[aria-pressed="false"] .sfs-ico-on { display: none; }
+.sfs-icon[aria-pressed="false"] .sfs-ico-off { display: inline; }
+.sfs-icon[aria-pressed="false"] { color: var(--c-frost); }
+
+.sfs-dial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(5, 12, 24, .55);
+}
+
+.sfs-dial[data-dial="angle"] { grid-area: ang; }
+.sfs-dial[data-dial="power"] { grid-area: pow; }
+
+.sfs-dial__val {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+  line-height: 1.1;
+}
+
+.sfs-dial__num {
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sfs-dial__lab {
+  color: var(--c-frost);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.sfs-step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid var(--c-night-3);
+  border-radius: 50%;
+  background: var(--c-night-2);
+  color: var(--c-snow);
+  cursor: pointer;
+}
+
+.sfs-step:active:not(:disabled),
+.sfs-icon:active {
+  background: var(--c-night-3);
+  transform: scale(.94);
+}
+
+.sfs-throw {
+  grid-area: throw;
+  min-height: 54px;
+  padding: 8px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--c-gold);
+  color: #2a1a05;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 3px 0 var(--c-gold-deep);
+  font-family: var(--f-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .03em;
+  cursor: pointer;
+}
+
+.sfs-throw:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 1px 0 var(--c-gold-deep);
+}
+
+.sfs-throw:disabled,
+.sfs-step:disabled {
+  opacity: .42;
+  cursor: default;
+}
+
+.sfs-pad {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 0;
+  margin: 0 12px 12px;
+  padding: 6px 10px;
+  overflow: hidden;
+  border: 2px dashed rgba(185, 199, 216, .32);
+  border-radius: var(--c-r);
+  color: var(--c-frost);
+  font-size: 16px;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.sfs-pad svg {
+  flex: none;
+  max-height: 44px;
+}
+
+.sfs-stage.is-pine .sfs-pad svg {
+  transform: scaleX(-1);
+}
+
+.sfs-stage.is-wait .sfs-pad,
+.sfs-stage.is-drag .sfs-pad > * {
+  opacity: .45;
+}
+
+.sfs-stage.pad-small .sfs-pad {
+  padding: 2px 8px;
+  border-color: transparent;
+  line-height: 1.2;
+}
+
+.sfs-stage.pad-small .sfs-pad svg {
+  display: none;
+}
+
+.sfs-stage.no-pad .sfs-pad,
+.sfs-stage.is-bar .sfs-pad {
+  display: none;
+}
+
+/* Wide screens: one control bar under the playfield. */
+.sfs-stage.is-bar .sfs-ctl {
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  grid-template-areas: "top ang pow throw";
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+}
+
+.sfs-stage.is-bar .sfs-throw {
+  min-width: 132px;
+  min-height: 50px;
+}
+
+.sfs-stage.is-bar.is-short .sfs-ctl {
+  gap: 8px;
+  padding: 3px 10px;
+}
+
+.sfs-stage.is-bar.is-short .sfs-banner {
+  min-height: 44px;
+  padding: 3px 10px;
+}
+
+.sfs-stage.is-bar.is-short .sfs-banner__main { font-size: 16px; }
+.sfs-stage.is-bar.is-short .sfs-banner__sub { font-size: 16px; line-height: 1.15; }
+
+.sfs-stage.is-bar.is-short .sfs-throw {
+  min-width: 104px;
+  min-height: 44px;
+  padding: 4px 20px;
+  font-size: 22px;
+}
+
+.sfs-stage.is-bar.is-short .sfs-dial {
+  padding: 0;
+}
+
+.sfs-stage.is-bar.is-short .sfs-icon,
+.sfs-stage.is-bar.is-short .sfs-step {
+  width: 44px;
+  height: 44px;
+}
+
+/* A control bar too narrow for the banner (a phone on its side, a small tablet):
+   the banner goes, its text shows as a caption on the playfield, and the controls spread out. */
+.sfs-stage.is-bar.no-banner .sfs-banner {
+  display: none;
+}
+
+.sfs-stage.is-bar.no-banner .sfs-ctl {
+  grid-template-columns: auto auto auto auto;
+  justify-content: space-between;
+}
+
+.sfs-stage.is-bar.no-banner .sfs-throw {
+  min-width: 132px;
+}
+
+/* Drag feedback (drawn in the DOM so it also shows over the aim pad). */
+.sfs-pull,
+.sfs-anchor,
+.sfs-knob {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: none;
+  pointer-events: none;
+}
+
+.sfs-pull {
+  height: 0;
+  border-top: 3px dashed rgba(248, 245, 238, .7);
+  transform-origin: 0 50%;
+}
+
+.sfs-anchor {
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 3px solid rgba(248, 245, 238, .85);
+  border-radius: 50%;
+}
+
+.sfs-knob {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 3px solid var(--c-gold);
+  border-radius: 50%;
+  background: rgba(242, 193, 78, .28);
+}
+
+.sfs-stage.is-drag .sfs-pull,
+.sfs-stage.is-drag .sfs-anchor,
+.sfs-stage.is-drag .sfs-knob {
+  display: block;
+}
+
+
+/* ---------- Overlays: title, paused, match over --------------------------- */
+
+.sfs-overlay {
+  position: absolute;
+  top: var(--sfs-top, 0px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  padding: 14px max(14px, env(safe-area-inset-right, 0px)) max(14px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: rgba(5, 12, 24, .76);
+}
+
+.sfs-card {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 20px 18px 16px;
+  border: 1px solid var(--c-night-3);
+  border-radius: var(--c-r);
+  background: var(--c-night-2);
+  box-shadow: var(--shadow, 0 10px 30px rgba(0, 0, 0, .35));
+  text-align: center;
+}
+
+.sfs-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.sfs-col--setup {
+  margin-top: 12px;
+}
+
+.sfs-h1,
+.sfs-h2 {
+  margin: 0 0 4px;
+  color: var(--c-snow);
+  font-family: var(--f-display);
+  font-size: clamp(34px, 9.4vw, 46px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: .012em;
+}
+
+.sfs-h2 {
+  font-size: clamp(32px, 8.6vw, 42px);
+}
+
+.sfs-tag {
+  margin: 0 0 10px;
+  color: var(--c-gold);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.sfs-how {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--c-r-sm);
+  background: rgba(5, 12, 24, .5);
+  text-align: left;
+}
+
+.sfs-how__art {
+  flex: none;
+  width: 118px;
+  height: auto;
+  border-radius: 8px;
+  background: #0a1626;
+}
+
+.sfs-how__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.sfs-keys {
+  margin: 10px 0 0;
+  color: var(--c-frost);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.sfs-keys kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  margin: 0 2px;
+  padding: 0 .4em;
+  border: 1px solid rgba(185, 199, 216, .5);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: var(--c-night);
+  color: var(--c-snow);
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.sfs-keys__sep {
+  display: inline-block;
+  width: 10px;
+}
+
+.sfs-seg {
+  display: flex;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 999px;
+  background: rgba(5, 12, 24, .6);
+}
+
+.sfs-seg__btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--c-frost);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.sfs-seg__btn[aria-pressed="true"] {
+  border-color: var(--c-gold);
+  background: var(--c-night-3);
+  color: var(--c-snow);
+}
+
+.sfs-note {
+  min-height: 2.6em;
+  margin: 0 0 10px;
+  color: var(--c-frost);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.sfs .btn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--c-berry);
+  color: var(--c-snow);
+  font-family: var(--f-body);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sfs .btn--lg {
+  min-height: 56px;
+  padding: 12px 34px;
+  font-size: 20px;
+}
+
+.sfs .btn--ghost {
+  border-color: rgba(248, 245, 238, .42);
+  background: rgba(248, 245, 238, .04);
+  box-shadow: none;
+}
+
+.sfs .sfs-play {
+  width: 100%;
+  max-width: 300px;
+  font-family: var(--f-display);
+  font-size: 28px;
+  letter-spacing: .04em;
+}
+
+.sfs-best {
+  margin: 12px 0 0;
+  color: var(--c-snow);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.sfs-best strong {
+  color: var(--c-gold);
+  font-size: 20px;
+}
+
+.sfs-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 18px;
+  margin: 6px 0 0;
+}
+
+.sfs-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--c-gold);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  cursor: pointer;
+}
+
+.sfs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 0 0;
+}
+
+.sfs-score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 14px;
+  margin: 4px 0 0;
+  font-family: var(--f-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.sfs-score strong {
+  font-family: var(--f-body);
+  font-size: 40px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sfs-score__side--berry { color: #ff8fa3; }
+.sfs-score__side--pine { color: #7fe0b4; }
+.sfs-score__dash { color: var(--c-frost); font-family: var(--f-body); font-weight: 400; }
+
+.sfs-noscript {
+  position: absolute;
+  top: 40%;
+  right: 16px;
+  left: 16px;
+  z-index: 20;
+  padding: 16px;
+  border-radius: var(--c-r-sm);
+  background: var(--c-night-2);
+  text-align: center;
+}
+
+/* Paused and match-over cards: let the playfield show through. On tall screens
+   the card sits low, over the controls, so the winners can be seen celebrating. */
+.sfs-overlay--low {
+  background: rgba(5, 12, 24, .56);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .sfs-overlay--low {
+    background: linear-gradient(180deg, rgba(5, 12, 24, .12) 0%, rgba(5, 12, 24, .3) 30%, rgba(5, 12, 24, .82) 52%);
+  }
+
+  .sfs-overlay--low .sfs-card {
+    margin-bottom: 4px;
+  }
+}
+
+/* Short, wide screens (a phone on its side): the title card goes two-up. */
+@media (min-aspect-ratio: 5/4) and (max-height: 600px) {
+  .sfs-overlay {
+    padding-top: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .sfs-card {
+    max-width: 560px;
+    padding: 12px 18px 8px;
+  }
+
+  .sfs-card--title {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 4px 22px;
+    align-items: center;
+    max-width: 800px;
+  }
+
+  .sfs-col--setup {
+    margin-top: 0;
+  }
+
+  .sfs-h1 { font-size: clamp(30px, 5.2vw, 42px); }
+  .sfs-h2 { font-size: 34px; }
+  .sfs-tag { margin-bottom: 6px; }
+  .sfs-how { flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 8px 10px; }
+  .sfs-how__art { width: 132px; }
+  .sfs-keys { margin-top: 6px; font-size: 16px; line-height: 1.7; }
+  .sfs-seg { margin-bottom: 6px; }
+  .sfs-note { min-height: 0; margin-bottom: 6px; }
+  .sfs .sfs-play { min-height: 50px; padding: 8px 30px; }
+  .sfs-best { margin-top: 6px; }
+  .sfs-links { margin-top: 0; }
+  .sfs-actions { margin-top: 8px; }
+  .sfs-score strong { font-size: 36px; }
+}
+
+/* A phone on its side with the browser's bars showing: every pixel of height counts. */
+@media (min-aspect-ratio: 5/4) and (max-height: 400px) {
+  .sfs-overlay {
+    padding-top: 4px;
+    padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .sfs-card { padding: 8px 16px 4px; }
+  .sfs-note { display: none; }
+  .sfs-how { gap: 4px; padding: 6px 10px; }
+  .sfs-how__art { width: 104px; }
+  .sfs-how__text { line-height: 1.3; }
+  .sfs-best { margin-top: 4px; }
+  .sfs-score { margin-top: 0; }
+  .sfs-actions { margin-top: 6px; }
+}
+
+/* ...and the very smallest of those: text only, and the header's own Workshop button
+   stands in for the link on the title card. */
+@media (min-aspect-ratio: 5/4) and (max-height: 400px) and (max-width: 640px) {
+  .sfs-how__art { display: none; }
+  .sfs-card--title .sfs-links a { display: none; }
+}
+
+/* Small phones held upright: the same title card, packed a little tighter. */
+@media (max-aspect-ratio: 5/4) and (max-height: 700px) {
+  .sfs-overlay {
+    padding-top: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .sfs-card { padding: 12px 14px 8px; }
+  .sfs-h1 { font-size: clamp(28px, 9.4vw, 46px); }
+  .sfs-tag { margin-bottom: 6px; font-size: 16px; }
+  .sfs-how { gap: 10px; padding: 8px 10px; }
+  .sfs-how__art { width: 84px; }
+  .sfs-how__text { line-height: 1.3; }
+  .sfs-col--setup { margin-top: 8px; }
+  .sfs-seg { margin-bottom: 6px; }
+  .sfs-note { margin-bottom: 6px; }
+  .sfs .sfs-play { min-height: 50px; padding: 8px 30px; }
+  .sfs-best { margin-top: 6px; }
+  .sfs-links { margin-top: 0; }
+  .sfs-actions { margin-top: 10px; }
+}
+
+@media (max-aspect-ratio: 5/4) and (max-height: 600px) {
+  .sfs-overlay {
+    padding-top: 6px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .sfs-how__art { display: none; }
+  .sfs-how__text { text-align: center; }
+  .sfs-note { min-height: 0; }
+}
+
+/* Very narrow screens: slimmer buttons so both dials still sit side by side. */
+@media (max-width: 350px) {
+  .sfs-ctl { gap: 8px; padding: 8px; }
+  .sfs-top { gap: 6px; }
+  .sfs-dial { gap: 0; padding: 2px; }
+  .sfs-dial__val { flex: 1 1 auto; min-width: 0; }
+  .sfs-step,
+  .sfs-icon { width: 44px; height: 44px; }
+  .sfs-pad { margin: 0 8px 8px; }
+  .sfs-links { gap: 0 8px; }
+  .sfs-link { padding: 0 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sfs-toast {
+    transition: none;
+  }
+
+  .sfs-step:active:not(:disabled),
+  .sfs-icon:active,
+  .sfs-throw:active:not(:disabled) {
+    transform: none;
+  }
+}

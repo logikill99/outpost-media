@@ -1,0 +1,9 @@
+{
+  "slug": "light-the-tree",
+  "title": "Light the Tree",
+  "tagline": "Twist the wires until every bulb glows.",
+  "players": "1",
+  "controls": "Tap a wire to turn it. Hold or right-click to turn it back.",
+  "lowerIsBetter": false,
+  "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect x=\"28\" y=\"52\" width=\"8\" height=\"10\" rx=\"1.5\" fill=\"#4a2c1a\"/><path d=\"M32 10 43 26h-4.5L48 40h-5l11 14H10l11-14h-5l9.5-14H21z\" fill=\"#0f4d3a\" stroke=\"#2a9d6f\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M24.5 24q7.5 5 15 0M19.5 37q12.5 8 25 0M14 50.5q18 6.5 36 0\" fill=\"none\" stroke=\"#f2c14e\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"29.5\" r=\"5.5\" fill=\"#c41e3a\" fill-opacity=\".3\"/><circle cx=\"25.7\" cy=\"43\" r=\"5.5\" fill=\"#f08a3c\" fill-opacity=\".3\"/><circle cx=\"38.3\" cy=\"43\" r=\"5.5\" fill=\"#f8f5ee\" fill-opacity=\".25\"/><ellipse cx=\"32\" cy=\"29.5\" rx=\"2.6\" ry=\"3.3\" fill=\"#c41e3a\" stroke=\"#f8f5ee\" stroke-width=\".7\"/><ellipse cx=\"25.7\" cy=\"43\" rx=\"2.6\" ry=\"3.3\" fill=\"#f08a3c\"/><ellipse cx=\"38.3\" cy=\"43\" rx=\"2.6\" ry=\"3.3\" fill=\"#f8f5ee\"/><ellipse cx=\"21.2\" cy=\"55.3\" rx=\"2.4\" ry=\"3\" fill=\"#f2c14e\"/><ellipse cx=\"32\" cy=\"56.5\" rx=\"2.4\" ry=\"3\" fill=\"#c41e3a\" stroke=\"#f8f5ee\" stroke-width=\".7\"/><ellipse cx=\"42.8\" cy=\"55.3\" rx=\"2.4\" ry=\"3\" fill=\"#b9c7d8\"/><circle cx=\"32\" cy=\"8\" r=\"9\" fill=\"#f2c14e\" fill-opacity=\".22\"/><path d=\"M32 .5l1.94 4.83 5.19.35-3.99 3.34 1.27 5.05L32 11.3l-4.41 2.77 1.27-5.05-3.99-3.34 5.19-.35z\" fill=\"#f2c14e\" stroke=\"#c9962a\" stroke-width=\".9\" stroke-linejoin=\"round\"/></svg>"
+}

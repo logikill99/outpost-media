@@ -1,0 +1,908 @@
+/* =============================================================================
+   NORTH POLE LODGE - shared theme (assets/theme.css)
+   Loaded by every page, before the page's own styles. Hand-written, no build.
+
+   HOW IT IS BUILT
+   - Element defaults (links, headings, inputs) are wrapped in :where(), so they
+     have zero specificity: any selector in a page's own CSS wins over them.
+   - Shared classes are single-class selectors (.btn, .card ...): override them
+     with a later rule or a more specific one.
+   - The site header and footer (drawn by assets/lodge.js) are fenced off with
+     "all: unset", so page rules such as "header { ... }" or "a:hover { ... }"
+     do not leak into them.
+
+   CUSTOM PROPERTIES (on :root)
+     Colours
+       --night        #0a1626   page background, deep winter night
+       --night-2      #11243c   raised surface
+       --night-3      #1a3352   hover, borders
+       --pine         #0f4d3a
+       --pine-bright  #2a9d6f
+       --berry        #c41e3a   primary action
+       --berry-deep   #8f1329
+       --gold         #f2c14e
+       --gold-deep    #c9962a
+       --snow         #f8f5ee   text on dark
+       --frost        #b9c7d8   secondary text
+       --cocoa        #4a2c1a
+       --ember        #f08a3c
+     Shape
+       --radius       18px
+       --radius-sm    10px
+       --shadow       0 10px 30px rgba(0,0,0,.35)
+     Type
+       --font-display "Lodge Display" (bundled) then a serif fallback stack
+       --font-body    the system UI font stack
+     Layout
+       --header-h     rendered height of the site header. The CSS default below
+                      matches the real height; lodge.js then measures the header
+                      and keeps the value current (0px when data-header="none").
+       --gutter       (extra) side padding used by .wrap and the header:
+                      clamp(16px, 4vw, 32px)
+
+   BASE
+     box-sizing: border-box everywhere. body: margin 0, background var(--night)
+     with a soft moonlit glow at the top of the page and a fainter snow-light
+     glow at the bottom, color var(--snow), font var(--font-body), line-height 1.5.
+     color-scheme is dark and accent-color is gold, so native checkboxes, radio
+     buttons, range sliders and progress bars match the theme on their own.
+     Element defaults: h1 and h2 use the display font; h3 to h6 use the body
+     font; links are gold; text, search, select and textarea controls are dark
+     with a 44px minimum height; :focus-visible draws a gold ring; text
+     selection is gold; scrollbars are dark and quiet.
+
+   CLASSES
+     .wrap          centered container, max-width 1100px, side padding that
+                    respects safe-area insets
+     .display       sets any element in the display font (bold, tuned spacing)
+     .muted         secondary text colour (--frost)
+     .btn           pill button: berry background, snow text, min-height 44px.
+                    Works on <button> and <a>.
+       .btn--gold     gold background, dark text
+       .btn--ghost    transparent with an outline
+       .btn--lg       larger: min-height 54px
+     .card          raised rounded surface (--night-2, --radius, --shadow).
+                    No padding of its own: add what you need.
+     .chip          small pill label
+       .chip--gold  .chip--berry  .chip--pine   (extras) tinted variants
+     .sr-only       visually hidden, still read by screen readers
+     .is-hidden     display: none !important
+
+   PAGE ATTRIBUTES (on <body>, read by this file and by lodge.js)
+     data-root      relative path to the site root ("./", "../", "../../")
+     data-section   home | cinema | games | fireside
+     data-snow      on | off
+     data-header    full | compact | none
+     data-footer    off   (optional: no footer line on a full-header page)
+
+   INTERNAL (owned by lodge.js; listed so nobody reuses the names)
+     [data-lodge-header]  .lodge-header--full  .lodge-header--compact
+     .lodge-header__inner  .lodge-brand  .lodge-brand__name  .lodge-mark
+     .lodge-nav  .lodge-nav__link  .lodge-back  .lodge-footer
+     .lodge-footer--pinned  .lodge-footer__dot  .lodge-snow
+   ========================================================================== */
+
+
+/* ---------- Display font (Mountains of Christmas, files unmodified) -------- */
+
+@font-face {
+  font-family: "Lodge Display";
+  src: url("fonts/MountainsofChristmas-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lodge Display";
+  src: url("fonts/MountainsofChristmas-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ---------- Tokens --------------------------------------------------------- */
+
+:root {
+  --night: #0a1626;
+  --night-2: #11243c;
+  --night-3: #1a3352;
+  --pine: #0f4d3a;
+  --pine-bright: #2a9d6f;
+  --berry: #c41e3a;
+  --berry-deep: #8f1329;
+  --gold: #f2c14e;
+  --gold-deep: #c9962a;
+  --snow: #f8f5ee;
+  --frost: #b9c7d8;
+  --cocoa: #4a2c1a;
+  --ember: #f08a3c;
+
+  --radius: 18px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+
+  --font-display: "Lodge Display", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --header-h: 0px;
+  --gutter: clamp(16px, 4vw, 32px);
+
+  color-scheme: dark;
+  accent-color: var(--gold);
+}
+
+/* Default header height before lodge.js has measured the real one. These match
+   the fixed heights in the header rules further down, and are plain lengths so
+   that parseFloat() on the computed value works. lodge.js then writes the
+   measured value inline on both <html> and <body>, which overrides these. */
+body {
+  --header-h: 104px;
+}
+
+@media (min-width: 640px) {
+  body {
+    --header-h: 64px;
+  }
+}
+
+body[data-header="compact"] {
+  --header-h: 48px;
+}
+
+body[data-header="none"] {
+  --header-h: 0px;
+}
+
+
+/* ---------- Base ----------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-color: #2b4a72 transparent;
+}
+
+/* The glows are painted on the page canvas (html has no background of its
+   own), so the snowfall canvas, which sits at z-index -1, shows above them. */
+body {
+  margin: 0;
+  background-color: var(--night);
+  background-image:
+    radial-gradient(ellipse 80% 100% at 50% 0%, rgba(52, 100, 164, .5) 0%, rgba(30, 64, 110, .26) 42%, rgba(10, 22, 38, 0) 100%),
+    radial-gradient(ellipse 85% 100% at 50% 100%, rgba(52, 100, 164, .2) 0%, rgba(30, 64, 110, .1) 45%, rgba(10, 22, 38, 0) 100%);
+  background-repeat: no-repeat;
+  background-position: 50% 0, 50% 100%;
+  background-size: 100% 640px, 100% 380px;
+  color: var(--snow);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lets the footer line rest at the bottom of the window on short pages. */
+body[data-header="full"]:not([data-footer="off"]) {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+::selection {
+  background: var(--gold);
+  color: #1d1304;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: #2b4a72;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #3a6092;
+}
+
+
+/* ---------- Text ----------------------------------------------------------- */
+
+:where(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 .5em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+/* The display face is narrow with a small x-height, so it runs larger than a
+   sans heading would, always bold, with a touch of extra letter-spacing. */
+:where(h1, h2) {
+  font-family: var(--font-display);
+  letter-spacing: .012em;
+}
+
+:where(h1) {
+  font-size: clamp(2.375rem, 1.7rem + 3.4vw, 3.75rem);
+  line-height: 1.06;
+}
+
+:where(h2) {
+  font-size: clamp(1.875rem, 1.5rem + 1.8vw, 2.5rem);
+  line-height: 1.12;
+}
+
+:where(h3) {
+  font-size: 1.25rem;
+}
+
+:where(h4) {
+  font-size: 1.0625rem;
+}
+
+:where(h5, h6) {
+  font-size: 1rem;
+}
+
+:where(a) {
+  color: var(--gold);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .18em;
+}
+
+@media (hover: hover) {
+  :where(a:hover) {
+    color: #ffdc8f;
+  }
+}
+
+:where(hr) {
+  height: 1px;
+  margin: 2rem 0;
+  border: 0;
+  background: linear-gradient(90deg, rgba(242, 193, 78, 0), rgba(242, 193, 78, .4) 20%, rgba(242, 193, 78, .4) 80%, rgba(242, 193, 78, 0));
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: .012em;
+}
+
+:where(h3, h4, h5, h6).display {
+  font-size: 1.5rem;
+}
+
+.muted {
+  color: var(--frost);
+}
+
+
+/* ---------- Layout --------------------------------------------------------- */
+
+.wrap {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+
+/* ---------- Buttons -------------------------------------------------------- */
+
+.btn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--berry);
+  color: var(--snow);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 2px 0 var(--berry-deep), 0 8px 18px rgba(0, 0, 0, .28);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: .01em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .1s ease;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 var(--berry-deep), 0 3px 8px rgba(0, 0, 0, .3);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: #2a1a05;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 2px 0 var(--gold-deep), 0 8px 18px rgba(0, 0, 0, .28);
+}
+
+.btn--gold:active {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 0 0 var(--gold-deep), 0 3px 8px rgba(0, 0, 0, .3);
+}
+
+.btn--ghost {
+  border-color: rgba(248, 245, 238, .42);
+  background: rgba(248, 245, 238, .04);
+  color: var(--snow);
+  box-shadow: none;
+}
+
+.btn--ghost:active {
+  box-shadow: none;
+}
+
+.btn--lg {
+  min-height: 54px;
+  padding: 14px 30px;
+  font-size: 1.125rem;
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background: #d92c4a;
+  }
+
+  .btn--gold:hover {
+    background: #f8d06e;
+  }
+
+  .btn--ghost:hover {
+    border-color: var(--snow);
+    background: rgba(248, 245, 238, .12);
+  }
+
+  .btn:disabled:hover,
+  .btn[aria-disabled="true"]:hover {
+    background: var(--berry);
+  }
+
+  .btn--gold:disabled:hover,
+  .btn--gold[aria-disabled="true"]:hover {
+    background: var(--gold);
+  }
+
+  .btn--ghost:disabled:hover,
+  .btn--ghost[aria-disabled="true"]:hover {
+    border-color: rgba(248, 245, 238, .42);
+    background: rgba(248, 245, 238, .04);
+  }
+}
+
+
+/* ---------- Cards and chips ------------------------------------------------ */
+
+.card {
+  border-radius: var(--radius);
+  background: var(--night-2);
+  box-shadow: var(--shadow), inset 0 0 0 1px rgba(248, 245, 238, .05);
+}
+
+.card:where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: .2em .8em;
+  border-radius: 999px;
+  background: var(--night-3);
+  color: var(--snow);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+
+.chip--gold {
+  background: rgba(242, 193, 78, .16);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(242, 193, 78, .35);
+}
+
+.chip--berry {
+  background: var(--berry);
+  color: var(--snow);
+}
+
+.chip--pine {
+  background: var(--pine);
+  color: #c9f2df;
+  box-shadow: inset 0 0 0 1px rgba(42, 157, 111, .5);
+}
+
+
+/* ---------- Form controls -------------------------------------------------- */
+
+:where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+:where(button) {
+  font-size: 100%;
+}
+
+/* 1rem also stops iOS from zooming the page when a field takes focus. */
+:where(input, select, textarea) {
+  font-size: 1rem;
+}
+
+:where(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], input[type="url"], input:not([type]), select, textarea) {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid #2b4a72;
+  border-radius: var(--radius-sm);
+  background-color: rgba(6, 14, 26, .6);
+  color: var(--snow);
+  line-height: 1.4;
+}
+
+:where(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], input[type="url"], input:not([type]), textarea) {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+:where(input[type="search"]) {
+  border-radius: 999px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+:where(input[type="text"], input[type="search"], input[type="email"], input[type="password"], input[type="number"], input[type="tel"], input[type="url"], input:not([type]), select, textarea):focus {
+  border-color: var(--gold);
+}
+
+:where(input, textarea)::placeholder {
+  color: var(--frost);
+  opacity: .75;
+}
+
+/* Range sliders, checkboxes and radio buttons are left native on purpose: they
+   pick up accent-color (gold) and the dark colour scheme from :root, and a
+   page that draws its own slider inherits nothing unexpected from here. */
+
+
+/* ---------- Helpers -------------------------------------------------------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+
+/* =============================================================================
+   SITE HEADER (markup is written by lodge.js)
+   Full:    two rows on phones (wordmark, then nav)  = 104px
+            one row from 640px up                    =  64px
+   Compact: one slim row                             =  48px
+   plus the top safe-area inset in every case.
+   ========================================================================== */
+
+[data-lodge-header] {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  min-height: calc(104px + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background: linear-gradient(180deg, rgba(5, 12, 22, .62), rgba(8, 18, 32, .3));
+  color: var(--snow);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+[data-lodge-header]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(242, 193, 78, 0), rgba(242, 193, 78, .34) 18%, rgba(242, 193, 78, .34) 82%, rgba(242, 193, 78, 0));
+  pointer-events: none;
+}
+
+body[data-header="compact"] [data-lodge-header] {
+  min-height: calc(48px + env(safe-area-inset-top, 0px));
+}
+
+body[data-header="none"] [data-lodge-header],
+[data-lodge-header][hidden] {
+  display: none;
+}
+
+[data-lodge-header] :where(div, nav, a, span) {
+  all: unset;
+  box-sizing: border-box;
+}
+
+[data-lodge-header] .lodge-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 1100px;
+  height: 104px;
+  margin: 0 auto;
+  padding: 6px max(var(--gutter), env(safe-area-inset-right, 0px)) 10px max(var(--gutter), env(safe-area-inset-left, 0px));
+}
+
+[data-lodge-header] .lodge-brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 44px;
+  min-width: 0;
+  border-radius: 12px;
+  color: var(--snow);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .015em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-lodge-header] .lodge-brand__name {
+  overflow: hidden;
+  padding-top: .08em;
+  text-overflow: ellipsis;
+}
+
+[data-lodge-header] .lodge-mark {
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+[data-lodge-header] .lodge-nav {
+  display: flex;
+  flex: none;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(17, 36, 60, .78);
+  box-shadow: inset 0 0 0 1px rgba(248, 245, 238, .08);
+}
+
+/* The 3px transparent border insets the highlight pill while the whole 44px
+   tall segment stays tappable. */
+[data-lodge-header] .lodge-nav__link {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+  color: var(--frost);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+[data-lodge-header] .lodge-nav__link:active {
+  background-color: rgba(248, 245, 238, .1);
+  color: var(--snow);
+}
+
+[data-lodge-header] .lodge-nav__link[aria-current] {
+  background-color: rgba(242, 193, 78, .17);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px rgba(242, 193, 78, .45);
+}
+
+[data-lodge-header] .lodge-back {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+  height: 36px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+  background: rgba(17, 36, 60, .78);
+  box-shadow: inset 0 0 0 1px rgba(248, 245, 238, .12);
+  color: var(--snow);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease;
+}
+
+/* Stretches the tap target to the full 48px height of the bar. */
+[data-lodge-header] .lodge-back::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  bottom: -6px;
+  left: -6px;
+}
+
+[data-lodge-header] .lodge-back svg {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+[data-lodge-header] .lodge-back:active {
+  background-color: var(--night-3);
+}
+
+/* Plain :focus first, for browsers that do not know :focus-visible. */
+[data-lodge-header] a:focus {
+  outline: 3px solid var(--gold);
+  outline-offset: 1px;
+}
+
+[data-lodge-header] a:focus:not(:focus-visible) {
+  outline: none;
+}
+
+[data-lodge-header] .lodge-nav__link:focus {
+  outline-offset: -3px;
+}
+
+[data-lodge-header].lodge-header--compact .lodge-header__inner {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+[data-lodge-header].lodge-header--compact .lodge-brand {
+  flex: 0 1 auto;
+  gap: 8px;
+  height: 48px;
+  font-size: 1.25rem;
+}
+
+[data-lodge-header].lodge-header--compact .lodge-mark {
+  width: 24px;
+  height: 24px;
+}
+
+@media (hover: hover) {
+  [data-lodge-header] .lodge-nav__link:hover {
+    background-color: rgba(248, 245, 238, .08);
+    color: var(--snow);
+  }
+
+  [data-lodge-header] .lodge-nav__link[aria-current]:hover {
+    background-color: rgba(242, 193, 78, .24);
+    color: var(--gold);
+  }
+
+  [data-lodge-header] .lodge-back:hover {
+    background-color: var(--night-3);
+  }
+
+  [data-lodge-header] .lodge-brand:hover .lodge-brand__name {
+    color: var(--gold);
+  }
+}
+
+/* Very narrow phones (320px): tighten the nav so four labels still fit. */
+@media (max-width: 359px) {
+  [data-lodge-header] .lodge-header__inner {
+    padding-left: max(10px, env(safe-area-inset-left, 0px));
+    padding-right: max(10px, env(safe-area-inset-right, 0px));
+  }
+
+  [data-lodge-header] .lodge-nav__link {
+    padding: 0 4px;
+    font-size: .9375rem;
+  }
+
+  [data-lodge-header] .lodge-brand {
+    font-size: 1.625rem;
+  }
+
+  [data-lodge-header].lodge-header--compact .lodge-brand {
+    font-size: 1.125rem;
+  }
+}
+
+/* One row: wordmark on the left, nav on the right. */
+@media (min-width: 640px) {
+  [data-lodge-header] {
+    min-height: calc(64px + env(safe-area-inset-top, 0px));
+  }
+
+  [data-lodge-header] .lodge-header__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 64px;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  [data-lodge-header] .lodge-brand {
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    font-size: 1.875rem;
+  }
+
+  [data-lodge-header] .lodge-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  [data-lodge-header] .lodge-nav__link {
+    padding: 0 12px;
+  }
+
+  [data-lodge-header].lodge-header--compact .lodge-brand {
+    font-size: 1.375rem;
+  }
+
+  [data-lodge-header].lodge-header--compact .lodge-mark {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (min-width: 900px) {
+  [data-lodge-header] .lodge-nav__link {
+    padding: 0 20px;
+  }
+}
+
+
+/* =============================================================================
+   SITE FOOTER (added by lodge.js after <main> on full-header pages)
+   ========================================================================== */
+
+.lodge-footer {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  position: relative;
+  margin-top: 40px;
+  padding: 22px max(var(--gutter), env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
+  color: var(--frost);
+  font-family: var(--font-body);
+  font-size: .9375rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lodge-footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(420px, 70%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(242, 193, 78, 0), rgba(242, 193, 78, .4) 30%, rgba(242, 193, 78, .4) 70%, rgba(242, 193, 78, 0));
+}
+
+/* Short page: slide the footer down to the bottom edge of the window. */
+.lodge-footer.lodge-footer--pinned {
+  position: sticky;
+  top: 100vh;
+}
+
+.lodge-footer :where(p, span, strong) {
+  all: unset;
+}
+
+.lodge-footer p {
+  display: block;
+}
+
+/* Phones: the name sits on its own line above the tagline. */
+.lodge-footer strong {
+  display: block;
+  color: var(--snow);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+
+.lodge-footer .lodge-footer__dot {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .lodge-footer strong,
+  .lodge-footer .lodge-footer__dot {
+    display: inline;
+  }
+}
+
+
+/* ---------- Reduced motion ------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  [data-lodge-header] .lodge-nav__link,
+  [data-lodge-header] .lodge-back {
+    transition: none;
+  }
+
+  .btn:active {
+    transform: none;
+  }
+}

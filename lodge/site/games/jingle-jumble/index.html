@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Jingle Jumble - North Pole Lodge</title>
+  <link rel="icon" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../assets/lodge.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-root="../../" data-section="games" data-snow="off" data-header="compact">
+  <header data-lodge-header></header>
+  <main>
+    <div class="jj" id="jj" data-state="title">
+
+      <!-- Storybook backdrop: snowy hills with pines at the edges. -->
+      <svg class="jj-scene" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 74C120 28 250 18 390 58s270 46 410-12v154H0z" fill="#11294a"/>
+        <path d="M0 118C150 72 300 86 440 116s250 28 360-22v106H0z" fill="#183556"/>
+        <path d="M0 160c190-42 370-34 520-12s210 10 280-10v62H0z" fill="#214466"/>
+      </svg>
+      <svg class="jj-pines jj-pines--l" viewBox="0 0 110 120" aria-hidden="true" focusable="false">
+        <rect x="35" y="100" width="9" height="18" fill="#2b170c"/>
+        <path d="M40 8l18 30h-9l16 28H54l18 36H8l18-36H15l16-28h-9z" fill="#0d4030"/>
+        <path d="M40 8l8.500 14c-5.500 3.500-11.500 3.500-17 0z" fill="#f8f5ee"/>
+        <path d="M27 44c8 5 18 5 26 0l5 9c-11 5-25 5-36 0z" fill="#f8f5ee" opacity=".22"/>
+        <rect x="84" y="104" width="6" height="14" fill="#2b170c"/>
+        <path d="M87 54l11 19h-6l10 17h-7l10 18H69l10-18h-7l10-17h-6z" fill="#0f4d3a"/>
+        <path d="M87 54l5.500 9.500c-3.500 2-7.500 2-11 0z" fill="#f8f5ee"/>
+      </svg>
+      <svg class="jj-pines jj-pines--r" viewBox="0 0 110 120" aria-hidden="true" focusable="false">
+        <rect x="19" y="104" width="6" height="14" fill="#2b170c"/>
+        <path d="M22 60l10 17h-5.500l9 15h-6l9 16H5.500l9-16h-6l9-15H12z" fill="#0f4d3a"/>
+        <path d="M22 60l5 8.500c-3 2-7 2-10 0z" fill="#f8f5ee"/>
+        <rect x="66" y="100" width="9" height="18" fill="#2b170c"/>
+        <path d="M70 14l17 28h-8.500l15 26H83l17 34H40l17-34H46.500l15-26H53z" fill="#0d4030"/>
+        <path d="M70 14l8 13c-5 3.500-11 3.500-16 0z" fill="#f8f5ee"/>
+        <path d="M58 48c7 4.500 17 4.500 24 0l5 8.500c-10 5-24 5-34 0z" fill="#f8f5ee" opacity=".22"/>
+      </svg>
+
+      <!-- Score bar -->
+      <div class="jj-bar" id="jjBar">
+        <button type="button" class="jj-ib jj-pausebtn" id="jjPauseBtn" aria-label="Pause game">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4.4" height="14" rx="1.6" fill="currentColor"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.6" fill="currentColor"/></svg>
+        </button>
+        <div class="jj-stat jj-score" id="jjScoreBox">
+          <span class="jj-stat__k">Score</span>
+          <span class="jj-stat__v" id="jjScore">0</span>
+        </div>
+        <div class="jj-streak" id="jjStreak" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5l2.7 6 6.5.7-4.9 4.4 1.4 6.4-5.7-3.3-5.7 3.3 1.4-6.4-4.9-4.4 6.5-.7z" fill="currentColor"/></svg>
+          <span id="jjStreakN">2 in a row</span>
+        </div>
+        <div class="jj-clock" id="jjClock">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="7.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 9v4.4l2.8 1.8M9.5 3h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="jj-clock__t" id="jjTime" aria-label="Time left">1:30</span>
+        </div>
+        <div class="jj-meter" aria-hidden="true"><div class="jj-meter__fill" id="jjMeter"></div></div>
+        <button type="button" class="jj-ib jj-sound" id="jjSound" aria-label="Turn sound off">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9.6h3.3l4.9-4.1v13l-4.9-4.1H4z" fill="currentColor"/>
+            <path class="jj-sound__on" d="M15.6 9.2a4 4 0 0 1 0 5.6M18.2 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+            <path class="jj-sound__off" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Play surface -->
+      <div class="jj-play" id="jjPlay" hidden>
+        <div class="jj-board" id="jjBoard">
+          <div class="jj-slots" id="jjSlots" aria-hidden="true"></div>
+          <div class="jj-hyph" id="jjHyph" aria-hidden="true" hidden></div>
+          <div class="jj-clue" id="jjClue">
+            <div class="jj-jot" id="jjJot" data-jot></div>
+            <p class="jj-bubble" id="jjBubble"><span class="jj-bubble__tag" id="jjBubbleTag">Clue</span> <span id="jjBubbleText"></span></p>
+          </div>
+          <svg class="jj-cabin" id="jjCabin" viewBox="0 0 200 100" aria-hidden="true" focusable="false" style="display:none">
+            <ellipse cx="100" cy="89" rx="98" ry="10" fill="#2b5580"/>
+            <ellipse cx="111" cy="91" rx="17" ry="3.500" fill="#f2c14e" opacity=".3"/>
+            <path d="M38 30l13 22h-6.500l11 19H47l12 20H17l12-20h-8.500l11-19H25z" fill="#0d4030"/>
+            <path d="M38 30l6 10c-4 2.500-8 2.500-12 0z" fill="#f8f5ee"/>
+            <path d="M172 52l9 15h-5l8 13h-5l7 11h-28l7-11h-5l8-13h-5z" fill="#0f4d3a"/>
+            <path d="M172 52l4.500 7.500c-3 1.800-6 1.800-9 0z" fill="#f8f5ee"/>
+            <path d="M136 31c-5-6 4-9 0-16" fill="none" stroke="#b9c7d8" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+            <rect x="131" y="36" width="10" height="20" fill="#3a2414"/>
+            <path d="M129.500 36.500h13" stroke="#f8f5ee" stroke-width="4" stroke-linecap="round"/>
+            <path d="M84 62l34-23 34 23v28H84z" fill="#5d3a22"/>
+            <path d="M84 70h68M84 78h68M84 86h68" stroke="#4a2c1a" stroke-width="1.400"/>
+            <rect x="103" y="67" width="15" height="15" rx="2" fill="#f2c14e"/>
+            <path d="M110.500 67v15M103 74.500h15" stroke="#c9962a" stroke-width="1.600"/>
+            <rect x="129" y="67" width="13" height="23" rx="2" fill="#2b170c"/>
+            <circle cx="138.500" cy="79" r="1.300" fill="#f2c14e"/>
+            <path d="M77 65.500l41-28 41 28" fill="none" stroke="#f8f5ee" stroke-width="7.500" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="jj-shelf" id="jjShelf0" aria-hidden="true"></div>
+          <div class="jj-shelf" id="jjShelf1" aria-hidden="true" hidden></div>
+          <div class="jj-tiles" id="jjTiles" role="group" aria-label="Letter blocks"></div>
+        </div>
+        <div class="jj-actions" id="jjActions">
+          <button type="button" class="jj-act" id="jjShuffle">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5h3.2c2 0 3.3.9 4.4 2.7l2.3 3.6c1.1 1.8 2.4 2.7 4.4 2.7h3.2M3 16.5h3.2c1.4 0 2.5-.5 3.4-1.4M14.2 8.9c.9-.9 1.900-1.400 3.100-1.400h3.200M18 5l2.500 2.500L18 10M18 14l2.500 2.500L18 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Shuffle</span><kbd>Space</kbd>
+          </button>
+          <button type="button" class="jj-act" id="jjClear">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 9h8.800a4.700 4.700 0 0 1 0 9.400H8.500M5 9l3.600-3.600M5 9l3.600 3.600" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Clear</span><kbd>Del</kbd>
+          </button>
+          <button type="button" class="jj-act jj-act--hint" id="jjHint" aria-label="Hint: reveal the next letter. Costs 15 points.">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.300 17.600h5.400M10.300 20.600h3.400M12 3.400a6 6 0 0 0-3.700 10.700c.700.600 1 1.100 1 1.900h5.400c0-.800.300-1.300 1-1.900A6 6 0 0 0 12 3.400z" fill="none" stroke="currentColor" stroke-width="2.100" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Hint</span><small>-15</small><kbd>?</kbd>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title screen -->
+      <section class="jj-screen jj-title" id="jjTitle" aria-labelledby="jjName">
+        <div class="jj-title__inner">
+          <div class="jj-title__head">
+            <div class="jj-jot jj-jot--hero" data-jot></div>
+            <h1 class="jj-name" id="jjName">Jingle Jumble</h1>
+            <div class="jj-demo" aria-hidden="true">
+              <span class="jj-mini" data-ink="1">L</span><span class="jj-mini" data-ink="0">F</span><span class="jj-mini" data-ink="2">E</span>
+              <svg class="jj-demo__arrow" viewBox="0 0 36 24" focusable="false"><path d="M4 12h26M22 5l8 7-8 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="jj-mini jj-mini--ok">E</span><span class="jj-mini jj-mini--ok">L</span><span class="jj-mini jj-mini--ok">F</span>
+            </div>
+            <p class="jj-how"><span class="jj-how__lead">The elves dropped the alphabet blocks again! </span>Tap the blocks to spell each festive word before the clock runs out.</p>
+            <p class="jj-keys" id="jjKeys" hidden>
+              <span><kbd>A</kbd>-<kbd>Z</kbd> place a letter</span>
+              <span><kbd>Backspace</kbd> take one back</span>
+              <span><kbd>Enter</kbd> check</span>
+              <span><kbd>Space</kbd> shuffle</span>
+              <span><kbd>?</kbd> hint</span>
+              <span><kbd>Esc</kbd> pause</span>
+            </p>
+          </div>
+          <div class="jj-title__side">
+            <div class="jj-tiers" role="group" aria-label="Choose a level">
+              <button type="button" class="jj-tier" data-tier="sprout" aria-pressed="false">
+                <svg class="jj-tier__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 28V15" fill="none" stroke="#2a9d6f" stroke-width="3" stroke-linecap="round"/><path d="M16 17C9 17 5 13 5 7c7 0 11 4 11 10z" fill="#2a9d6f"/><path d="M16 14c0-5 3.500-8.500 10-8.500 0 5.500-3.500 8.500-10 8.500z" fill="#57c795"/><path d="M9 28h14" stroke="#f8f5ee" stroke-width="3" stroke-linecap="round"/></svg>
+                <span class="jj-tier__text"><strong>Sprout</strong><span>3-5 letters<span class="jj-tier__more">, first one given</span></span></span>
+              </button>
+              <button type="button" class="jj-tier" data-tier="evergreen" aria-pressed="true">
+                <svg class="jj-tier__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="14" y="24" width="4" height="5" rx="1" fill="#7a4f24"/><path d="M16 3l-7 9h4l-6 8h5l-5 6h18l-5-6h5l-6-8h4z" fill="#2a9d6f"/><path d="M16 3l-3.200 4.100c2 1 4.400 1 6.400 0z" fill="#f8f5ee"/></svg>
+                <span class="jj-tier__text"><strong>Evergreen</strong><span>5-7 letters</span></span>
+              </button>
+              <button type="button" class="jj-tier" data-tier="blizzard" aria-pressed="false">
+                <svg class="jj-tier__icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="none" stroke="#b9c7d8" stroke-width="2.400" stroke-linecap="round"><path d="M16 4v24M5.600 10l20.800 12M26.400 10L5.600 22"/><path d="M13 6.500l3 3 3-3M13 25.500l3-3 3 3M6 14.500l4-1-1-4M26 17.500l-4 1 1 4M26 14.500l-4-1 1-4M6 17.500l4 1-1 4"/></g></svg>
+                <span class="jj-tier__text"><strong>Blizzard</strong><span>7-10 letters<span class="jj-tier__more"> and phrases</span></span></span>
+              </button>
+            </div>
+            <button type="button" class="jj-btn jj-btn--lg jj-playbtn" id="jjPlayBtn">Play</button>
+            <p class="jj-best" id="jjBest">Best score: 0</p>
+            <a class="jj-link" id="jjBackLink" href="../index.html" hidden>Back to the Workshop</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paused -->
+      <section class="jj-screen jj-pause" id="jjPause" aria-labelledby="jjPauseTitle" hidden>
+        <div class="jj-card">
+          <div class="jj-jot jj-jot--card is-sleepy" data-jot></div>
+          <h2 class="jj-card__title" id="jjPauseTitle">Paused</h2>
+          <p class="jj-card__text">The blocks are tucked under a blanket until you get back. No peeking!</p>
+          <div class="jj-card__btns">
+            <button type="button" class="jj-btn jj-btn--lg" id="jjResume">Resume</button>
+            <button type="button" class="jj-btn jj-btn--ghost jj-btn--half" id="jjRestart">Start over</button>
+            <button type="button" class="jj-btn jj-btn--ghost jj-btn--half" id="jjQuit">Change level</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Game over -->
+      <section class="jj-screen jj-over" id="jjOver" aria-labelledby="jjOverTitle" hidden>
+        <div class="jj-card jj-card--over">
+          <div class="jj-over__top">
+            <div class="jj-jot jj-jot--card" id="jjOverJot" data-jot></div>
+            <h2 class="jj-card__title" id="jjOverTitle">Time's up!</h2>
+            <p class="jj-rank" id="jjRank"></p>
+            <p class="jj-final"><span class="jj-final__k">Score</span><strong class="jj-final__v" id="jjFinal">0</strong></p>
+            <div class="jj-bestrow">
+              <p class="jj-newbest" id="jjNewBest" hidden>New best!</p>
+              <p class="jj-overbest" id="jjOverBest"></p>
+            </div>
+          </div>
+          <div class="jj-over__side">
+            <ul class="jj-stats">
+              <li><strong id="jjStWords">0</strong><span>words</span></li>
+              <li><strong id="jjStStreak">0</strong><span>best streak</span></li>
+              <li><strong id="jjStHints">0</strong><span>hints</span></li>
+            </ul>
+            <p class="jj-missed" id="jjMissed"></p>
+            <div class="jj-card__btns">
+              <button type="button" class="jj-btn jj-btn--lg" id="jjAgain">Play again</button>
+              <button type="button" class="jj-btn jj-btn--ghost jj-btn--half" id="jjLevels">Change level</button>
+              <a class="jj-btn jj-btn--ghost jj-btn--half" href="../index.html" aria-label="Back to the Workshop"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.500 5.500L8 12l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Workshop</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <canvas class="jj-fx" id="jjFx" aria-hidden="true"></canvas>
+      <div class="jj-sr" id="jjLive" aria-live="polite"></div>
+      <noscript><p class="jj-noscript">Jingle Jumble needs JavaScript to shuffle its blocks. <a href="../index.html">Back to the Workshop</a></p></noscript>
+    </div>
+  </main>
+</body>
+</html>

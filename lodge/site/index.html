@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Home - North Pole Lodge</title>
+  <meta name="description" content="North Pole Lodge: movies by the fire, games by the tree.">
+  <link rel="icon" href="./assets/img/favicon.svg">
+  <link rel="preload" href="./assets/fonts/MountainsofChristmas-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./assets/theme.css">
+  <link rel="stylesheet" href="./home.css">
+  <script src="./assets/lodge.js" defer></script>
+  <script src="./home.js" defer onerror="window.nplHomeFailed=true;var s=document.getElementById('now-showing');if(s)s.hidden=true"></script>
+</head>
+<body data-root="./" data-section="home" data-snow="on" data-header="full">
+  <header data-lodge-header></header>
+  <main class="home">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="scene" role="img" aria-label="A snow-covered log lodge with glowing windows and a smoking chimney, tucked between pine trees beside a striped signpost and a lantern, under a starry sky.">
+        <div class="scene__stage" aria-hidden="true">
+          <svg class="scene__art" viewBox="-600 0 2800 520" focusable="false">
+            <defs>
+              <radialGradient id="hs-aurora-a"><stop offset="0" stop-color="#3ad6a2" stop-opacity=".34"/><stop offset=".55" stop-color="#3ad6a2" stop-opacity=".12"/><stop offset="1" stop-color="#3ad6a2" stop-opacity="0"/></radialGradient>
+              <radialGradient id="hs-aurora-b"><stop offset="0" stop-color="#7f8cff" stop-opacity=".30"/><stop offset=".55" stop-color="#7f8cff" stop-opacity=".10"/><stop offset="1" stop-color="#7f8cff" stop-opacity="0"/></radialGradient>
+              <radialGradient id="hs-warm"><stop offset="0" stop-color="#ffd27a" stop-opacity=".6"/><stop offset=".5" stop-color="#ffb648" stop-opacity=".2"/><stop offset="1" stop-color="#ffb648" stop-opacity="0"/></radialGradient>
+              <radialGradient id="hs-moonglow"><stop offset="0" stop-color="#fdf3d7" stop-opacity=".4"/><stop offset="1" stop-color="#fdf3d7" stop-opacity="0"/></radialGradient>
+              <linearGradient id="hs-ridge" gradientUnits="userSpaceOnUse" x1="0" y1="292" x2="0" y2="520"><stop offset="0" stop-color="#1d3d66"/><stop offset="1" stop-color="#12284a"/></linearGradient>
+              <linearGradient id="hs-mid" gradientUnits="userSpaceOnUse" x1="0" y1="377" x2="0" y2="520"><stop offset="0" stop-color="#bfd3ec"/><stop offset=".55" stop-color="#7d9cc6"/><stop offset="1" stop-color="#4c6c9b"/></linearGradient>
+              <linearGradient id="hs-fore" gradientUnits="userSpaceOnUse" x1="0" y1="436" x2="0" y2="520"><stop offset="0" stop-color="#f4f8fd"/><stop offset=".34" stop-color="#c2d4eb"/><stop offset=".72" stop-color="#5877a6"/><stop offset="1" stop-color="#2c4a78"/></linearGradient>
+              <linearGradient id="hs-pane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#f7a93a"/></linearGradient>
+              <linearGradient id="hs-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2a"/><stop offset="1" stop-color="#5c3820"/></linearGradient>
+              <pattern id="hs-stripe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="12" height="12" fill="#f8f5ee"/><rect width="12" height="6" fill="#c41e3a"/></pattern>
+              <linearGradient id="hs-fade-down" x1="0" y1="0" x2="0" y2="1"><stop offset=".89" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <linearGradient id="hs-fade-left" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".25" stop-color="#000" stop-opacity=".84"/><stop offset=".5" stop-color="#000" stop-opacity=".5"/><stop offset=".75" stop-color="#000" stop-opacity=".16"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+              <linearGradient id="hs-fade-right" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".25" stop-color="#000" stop-opacity=".16"/><stop offset=".5" stop-color="#000" stop-opacity=".5"/><stop offset=".75" stop-color="#000" stop-opacity=".84"/><stop offset="1" stop-color="#000"/></linearGradient>
+              <mask id="hs-mask" maskUnits="userSpaceOnUse" x="-600" y="0" width="2800" height="520">
+                <rect x="-600" width="2800" height="520" fill="url(#hs-fade-down)"/>
+                <rect x="-600" width="300" height="520" fill="url(#hs-fade-left)"/>
+                <rect x="1900" width="300" height="520" fill="url(#hs-fade-right)"/>
+              </mask>
+              <clipPath id="hs-gable"><path d="M670 349 800 256 930 349Z"/></clipPath>
+
+              <symbol id="hs-pine" viewBox="0 0 100 160">
+                <rect x="45" y="134" width="10" height="26" fill="#3b2314"/>
+                <path d="M50 60 99 138Q50 154 1 138Z" fill="#eef4fb"/>
+                <path d="M50 73 92 140Q50 153 8 140Z" fill="#0d4332"/>
+                <path d="M50 30 89 100Q50 114 11 100Z" fill="#eef4fb"/>
+                <path d="M50 43 82 102Q50 113 18 102Z" fill="#105240"/>
+                <path d="M50 2 77 60Q50 72 23 60Z" fill="#eef4fb"/>
+                <path d="M50 15 70 62Q50 71 30 62Z" fill="#14604a"/>
+              </symbol>
+              <symbol id="hs-fir" viewBox="0 0 60 100">
+                <path d="M30 0 44 34 38 32 52 66 44 63 60 96H34V100H26V96H0L16 63 8 66 22 32 16 34Z"/>
+              </symbol>
+              <g id="hs-window">
+                <rect x="-15" y="-2" width="9" height="50" rx="1.5" fill="#1d6b50"/>
+                <rect x="48" y="-2" width="9" height="50" rx="1.5" fill="#1d6b50"/>
+                <path d="M-13 8h5M-13 18h5M-13 28h5M-13 38h5M50 8h5M50 18h5M50 28h5M50 38h5" stroke="#0f4d3a" stroke-width="2"/>
+                <rect x="-5" y="-5" width="52" height="56" rx="3" fill="#3b2314"/>
+                <rect width="42" height="46" fill="url(#hs-pane)"/>
+                <path d="M0 0H15Q12 15 0 22ZM42 0H27Q30 15 42 22Z" fill="#c41e3a" opacity=".9"/>
+                <path d="M21 0V46M0 23H42" stroke="#3b2314" stroke-width="3"/>
+                <path d="M-9 47Q-10 41-2 42H44Q52 41 51 47 52 53 44 52H-2Q-10 53-9 47Z" fill="#f4f8fd"/>
+              </g>
+            </defs>
+
+            <!-- steady stars -->
+            <g fill="none" stroke-linecap="round">
+              <path stroke="#fff" stroke-opacity=".55" stroke-width="2.2" d="M836 189h.01M301 160h.01M305 210h.01M1019 281h.01M462 112h.01M398 44h.01M1507 268h.01M376 207h.01M1057 57h.01M484 132h.01M660 59h.01M1237 262h.01M1046 24h.01M145 94h.01M1500 128h.01M665 13h.01M109 73h.01M948 189h.01M1538 201h.01M928 246h.01M1377 102h.01M144 149h.01M445 44h.01M286 33h.01M1448 81h.01M1502 93h.01M1005 56h.01M900 27h.01M1489 123h.01M499 33h.01M1064 22h.01M604 173h.01M1412 263h.01M228 275h.01M225 72h.01M719 229h.01M1097 34h.01M799 179h.01M1240 146h.01M694 213h.01M581 6h.01M280 262h.01M-288 27h.01M-547 84h.01M-482 54h.01M-562 103h.01M-455 20h.01M-286 18h.01M-542 39h.01M-88 256h.01M-158 32h.01M-295 38h.01M-437 237h.01M-151 107h.01M-37 108h.01M-305 205h.01M-544 208h.01M-73 25h.01M1774 163h.01M1730 28h.01M2091 198h.01M1719 256h.01M1882 15h.01M2033 44h.01M1989 40h.01M2071 173h.01M1679 42h.01M2069 44h.01M1799 131h.01M2079 161h.01M1692 18h.01M1886 58h.01M2066 189h.01M1829 174h.01"/>
+              <path stroke="#dbe8ff" stroke-opacity=".85" stroke-width="3" d="M1405 92h.01M644 266h.01M1433 100h.01M504 38h.01M182 42h.01M508 114h.01M1354 36h.01M746 165h.01M398 93h.01M1559 196h.01M95 55h.01M270 72h.01M1514 226h.01M737 62h.01M408 265h.01M317 152h.01M50 30h.01M1034 7h.01M1202 61h.01M1146 71h.01M1357 68h.01M256 108h.01M457 258h.01M827 46h.01M1475 68h.01M1580 65h.01M-44 249h.01M-477 40h.01M-301 235h.01M-540 43h.01M-338 131h.01M-27 39h.01M-208 162h.01M-218 37h.01M-51 35h.01M-579 196h.01M1704 38h.01M2116 68h.01M2030 244h.01M2035 145h.01M1867 145h.01M1652 54h.01M1962 246h.01M2085 135h.01M1639 16h.01M1985 196h.01"/>
+              <path stroke="#fdf3d7" stroke-opacity=".9" stroke-width="4" d="M473 126h.01M1066 29h.01M437 19h.01M587 232h.01M60 179h.01M1163 93h.01M1241 37h.01M1414 165h.01M257 26h.01M289 157h.01M869 23h.01M325 47h.01M-525 147h.01M-59 129h.01M-519 55h.01M-589 29h.01M1976 115h.01M1842 46h.01M1962 193h.01M2123 102h.01"/>
+            </g>
+
+            <!-- moon -->
+            <circle cx="1034" cy="186" r="58" fill="url(#hs-moonglow)"/>
+            <path d="M1044 164a24 24 0 1 0 12 40 19 19 0 0 1-12-40Z" fill="#fdf3d7"/>
+
+            <!-- everything below fades out softly at the bottom and at the far edges -->
+            <g mask="url(#hs-mask)">
+            <!-- far sky glow (the page's snowfall shows through it) -->
+            <ellipse cx="380" cy="350" rx="520" ry="210" fill="url(#hs-aurora-a)"/>
+            <ellipse cx="1230" cy="350" rx="540" ry="220" fill="url(#hs-aurora-b)"/>
+            <ellipse cx="800" cy="400" rx="420" ry="170" fill="url(#hs-aurora-a)" opacity=".55"/>
+            <ellipse cx="-330" cy="360" rx="440" ry="190" fill="url(#hs-aurora-b)" opacity=".8"/>
+            <ellipse cx="1960" cy="360" rx="460" ry="200" fill="url(#hs-aurora-a)" opacity=".8"/>
+
+            <!-- far ridge and distant firs -->
+            <path d="M-600 336C-520 300-440 296-360 322S-110 384 0 342C110 300 220 292 330 318S520 366 640 332 860 272 1000 314 1240 366 1370 322 1530 298 1600 316 1780 366 1900 338 2100 296 2200 318V520H-600Z" fill="url(#hs-ridge)"/>
+            <g fill="#12284a">
+              <use href="#hs-fir" x="24" y="290" width="30" height="50"/>
+              <use href="#hs-fir" x="48" y="278" width="36" height="60"/>
+              <use href="#hs-fir" x="186" y="262" width="30" height="50"/>
+              <use href="#hs-fir" x="208" y="252" width="38" height="62"/>
+              <use href="#hs-fir" x="350" y="282" width="34" height="56"/>
+              <use href="#hs-fir" x="560" y="296" width="36" height="60"/>
+              <use href="#hs-fir" x="590" y="304" width="28" height="46"/>
+              <use href="#hs-fir" x="1118" y="300" width="34" height="56"/>
+              <use href="#hs-fir" x="1146" y="310" width="28" height="46"/>
+              <use href="#hs-fir" x="1396" y="276" width="34" height="56"/>
+              <use href="#hs-fir" x="1422" y="262" width="40" height="66"/>
+              <use href="#hs-fir" x="1556" y="276" width="32" height="52"/>
+              <!-- more of the same for wide screens -->
+              <use href="#hs-fir" x="-577" y="277" width="34" height="56"/>
+              <use href="#hs-fir" x="-499" y="257" width="38" height="62"/>
+              <use href="#hs-fir" x="-464" y="271" width="28" height="46"/>
+              <use href="#hs-fir" x="-266" y="302" width="32" height="52"/>
+              <use href="#hs-fir" x="-138" y="308" width="36" height="60"/>
+              <use href="#hs-fir" x="-109" y="322" width="28" height="46"/>
+              <use href="#hs-fir" x="1673" y="287" width="34" height="56"/>
+              <use href="#hs-fir" x="1708" y="301" width="28" height="46"/>
+              <use href="#hs-fir" x="1942" y="274" width="36" height="60"/>
+              <use href="#hs-fir" x="2060" y="250" width="40" height="66"/>
+              <use href="#hs-fir" x="2097" y="265" width="30" height="50"/>
+              <use href="#hs-fir" x="2164" y="268" width="32" height="52"/>
+            </g>
+
+            <!-- middle hills -->
+            <path d="M-600 404C-520 376-420 380-330 412S-120 445.6 0 418C200 372 420 378 600 408S900 438 1100 404 1420 368 1600 398 1860 430 1960 410 2120 378 2200 394V520H-600Z" fill="url(#hs-mid)"/>
+            <path d="M-600 404C-520 376-420 380-330 412S-120 445.6 0 418C200 372 420 378 600 408S900 438 1100 404 1420 368 1600 398 1860 430 1960 410 2120 378 2200 394" fill="none" stroke="#e3edf9" stroke-width="3" stroke-opacity=".7"/>
+
+            <!-- pines on the middle hills -->
+            <use href="#hs-pine" x="13" y="282" width="94" height="150"/>
+            <use href="#hs-pine" x="111" y="300" width="78" height="124"/>
+            <use href="#hs-pine" x="212" y="270" width="100" height="160"/>
+            <use href="#hs-pine" x="285" y="332" width="65" height="104"/>
+            <use href="#hs-pine" x="367" y="320" width="75" height="120"/>
+            <use href="#hs-pine" x="1326" y="266" width="100" height="160"/>
+            <use href="#hs-pine" x="1398" y="324" width="69" height="110"/>
+            <use href="#hs-pine" x="1458" y="288" width="85" height="136"/>
+            <use href="#hs-pine" x="1524" y="270" width="103" height="164"/>
+            <!-- more pines for wide screens -->
+            <use href="#hs-pine" x="-608" y="274" width="96" height="154"/>
+            <use href="#hs-pine" x="-505" y="322" width="70" height="112"/>
+            <use href="#hs-pine" x="-442" y="264" width="104" height="166"/>
+            <use href="#hs-pine" x="-332" y="338" width="64" height="102"/>
+            <use href="#hs-pine" x="-259" y="306" width="88" height="140"/>
+            <use href="#hs-pine" x="-156" y="334" width="72" height="116"/>
+            <use href="#hs-pine" x="-75" y="350" width="60" height="96"/>
+            <use href="#hs-pine" x="1637" y="334" width="66" height="106"/>
+            <use href="#hs-pine" x="1699" y="296" width="92" height="148"/>
+            <use href="#hs-pine" x="1800" y="328" width="70" height="112"/>
+            <use href="#hs-pine" x="1880" y="272" width="100" height="160"/>
+            <use href="#hs-pine" x="1978" y="326" width="64" height="102"/>
+            <use href="#hs-pine" x="2047" y="282" width="86" height="138"/>
+            <use href="#hs-pine" x="2121" y="268" width="98" height="156"/>
+
+            <!-- near pines that frame the lodge -->
+            <use href="#hs-pine" x="431" y="272" width="110" height="176"/>
+            <use href="#hs-pine" x="1000" y="250" width="123" height="196"/>
+            <use href="#hs-pine" x="1082" y="324" width="80" height="128"/>
+
+            <!-- foreground snow -->
+            <path d="M-600 444C-470 432-330 436-200 448-135 454-52 456.8 0 452 260 428 520 436 800 442S1340 430 1600 448C1652 451.6 1740 452 1820 446S2080 432 2200 442V520H-600Z" fill="url(#hs-fore)"/>
+
+            <!-- warm light spilling onto the snow -->
+            <ellipse cx="800" cy="452" rx="150" ry="16" fill="url(#hs-warm)" opacity=".7"/>
+            <!-- trodden path from the door -->
+            <path d="M786 446C778 462 826 470 814 488 806 502 764 508 752 520H866C862 506 880 494 868 478 858 464 822 458 818 446Z" fill="#6d8bb8" opacity=".32"/>
+
+            <!-- sled with parcels (wide screens) -->
+            <g transform="translate(318 418)">
+              <ellipse cx="30" cy="23" rx="38" ry="4" fill="#52719f" opacity=".45"/>
+              <path d="M0 20H52Q61 20 61 11" fill="none" stroke="#c41e3a" stroke-width="3" stroke-linecap="round"/>
+              <path d="M10 20V12M40 20V12" stroke="#4a2c1a" stroke-width="2.5"/>
+              <rect x="3" y="8" width="46" height="5" rx="2" fill="#8a5a34"/>
+              <rect x="8" y="-9" width="19" height="17" rx="1.5" fill="#c41e3a"/>
+              <rect x="15.5" y="-9" width="4" height="17" fill="#f2c14e"/>
+              <path d="M17.5-9q-7-8-9-2 3 3 9 2Zm0 0q7-8 9-2-3 3-9 2Z" fill="#f2c14e"/>
+              <rect x="27" y="-3" width="17" height="11" rx="1.5" fill="#2a9d6f"/>
+              <rect x="34" y="-3" width="3" height="11" fill="#f8f5ee"/>
+            </g>
+
+            <!-- snowman (tablets and up) -->
+            <g transform="translate(72 -2)">
+              <ellipse cx="1204" cy="447" rx="30" ry="5" fill="#52719f" opacity=".45"/>
+              <circle cx="1200" cy="424" r="22" fill="#f4f8fd"/>
+              <circle cx="1200" cy="393" r="15.5" fill="#f4f8fd"/>
+              <circle cx="1200" cy="370" r="11.5" fill="#f4f8fd"/>
+              <path d="M1213 407a22 22 0 0 1-2 36 26 26 0 0 0 2-36ZM1209 381a15.5 15.5 0 0 1-1 25 19 19 0 0 0 1-25Z" fill="#c2d4eb"/>
+              <path d="M1186 391 1166 378M1172 382 1169 374M1214 391 1235 377M1229 381 1234 373" stroke="#4a2c1a" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M1189 378Q1200 385 1211 378L1212 384Q1200 391 1188 384Z" fill="#c41e3a"/>
+              <path d="M1205 385 1210 400 1203 401 1200 387Z" fill="#a8182f"/>
+              <circle cx="1196" cy="368" r="1.5" fill="#1a2233"/><circle cx="1204" cy="368" r="1.5" fill="#1a2233"/>
+              <path d="M1200 371 1211 373.5 1200 375Z" fill="#f08a3c"/>
+              <circle cx="1200" cy="392" r="1.6" fill="#1a2233"/><circle cx="1200" cy="400" r="1.6" fill="#1a2233"/>
+              <path d="M1189.5 364Q1189 350 1200 350 1211 350 1210.5 364Z" fill="#2a9d6f"/>
+              <rect x="1187.5" y="360" width="25" height="5.5" rx="2.7" fill="#f8f5ee"/>
+              <circle cx="1200" cy="348" r="4" fill="#f2c14e"/>
+            </g>
+
+            <!-- the signpost and its lantern -->
+            <g>
+              <ellipse cx="558" cy="448" rx="18" ry="4" fill="#52719f" opacity=".45"/>
+              <circle cx="524" cy="379" r="34" fill="url(#hs-warm)"/>
+              <rect x="551.5" y="350" width="9" height="98" rx="2" fill="url(#hs-stripe)"/>
+              <rect x="551.5" y="350" width="9" height="98" rx="2" fill="none" stroke="#8f1329" stroke-width="1" stroke-opacity=".5"/>
+              <circle cx="556" cy="345" r="6.5" fill="#f2c14e"/>
+              <path d="M549 344Q550 336 556 336 562 336 563 344 556 340 549 344Z" fill="#f4f8fd"/>
+              <path d="M546 365H588L600 376 588 387H546Z" fill="#8a5a34" stroke="#3b2314" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M545 366Q544 360 551 361H586Q592 361 590 366Z" fill="#f4f8fd"/>
+              <path d="M567 371.5l1.8 3.6 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6Z" fill="#f2c14e"/>
+              <path d="M552 357H531Q524 357 524 364V367" fill="none" stroke="#3b2314" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M516 372 524 365 532 372Z" fill="#3b2314"/>
+              <rect x="517.5" y="372" width="13" height="15" rx="2" fill="#ffe2a0"/>
+              <path d="M524 372V387" stroke="#3b2314" stroke-width="1.2"/>
+              <rect x="516" y="386" width="16" height="3.5" rx="1" fill="#3b2314"/>
+            </g>
+
+            <!-- the lodge -->
+            <g>
+              <ellipse cx="800" cy="447" rx="176" ry="9" fill="#52719f" opacity=".4"/>
+              <!-- chimney -->
+              <path d="M872 214H904V302L872 280Z" fill="#8c95a6"/>
+              <path d="M872 214H881V286L872 280Z" fill="#6c7587"/>
+              <path d="M884 228h12M888 242h12M884 256h10M889 270h11" stroke="#6c7587" stroke-width="2" stroke-linecap="round"/>
+              <rect x="867" y="207" width="42" height="9" rx="2" fill="#535c6d"/>
+              <path d="M864 209Q865 197 878 198 888 191 899 198 911 197 912 209Z" fill="#f4f8fd"/>
+              <!-- walls -->
+              <path d="M670 443V349L800 256 930 349V443Z" fill="url(#hs-wall)"/>
+              <g clip-path="url(#hs-gable)">
+                <rect x="670" y="256" width="260" height="93" fill="#83522f"/>
+                <path d="M696 256V349M722 256V349M748 256V349M774 256V349M800 256V349M826 256V349M852 256V349M878 256V349M904 256V349" stroke="#5c3820" stroke-width="2"/>
+              </g>
+              <path d="M670 362H930M670 375H930M670 388H930M670 401H930M670 414H930M670 427H930" stroke="#42270f" stroke-width="2.5" stroke-opacity=".75"/>
+              <path d="M670 353H930M670 366H930M670 379H930M670 392H930M670 405H930M670 418H930M670 431H930" stroke="#9a6a40" stroke-width="1.5" stroke-opacity=".5"/>
+              <rect x="664" y="345" width="272" height="8" rx="2" fill="#42270f"/>
+              <g fill="#9a6a40" stroke="#42270f" stroke-width="2">
+                <circle cx="670" cy="360" r="6"/><circle cx="670" cy="373" r="6"/><circle cx="670" cy="386" r="6"/><circle cx="670" cy="399" r="6"/><circle cx="670" cy="412" r="6"/><circle cx="670" cy="425" r="6"/><circle cx="670" cy="438" r="6"/>
+                <circle cx="930" cy="360" r="6"/><circle cx="930" cy="373" r="6"/><circle cx="930" cy="386" r="6"/><circle cx="930" cy="399" r="6"/><circle cx="930" cy="412" r="6"/><circle cx="930" cy="425" r="6"/><circle cx="930" cy="438" r="6"/>
+              </g>
+              <!-- attic window -->
+              <circle cx="800" cy="306" r="34" fill="url(#hs-warm)"/>
+              <circle cx="800" cy="306" r="19" fill="#3b2314"/>
+              <circle cx="800" cy="306" r="14.5" fill="url(#hs-pane)"/>
+              <path d="M800 291.5V320.5M785.5 306H814.5" stroke="#3b2314" stroke-width="3"/>
+              <!-- windows -->
+              <circle cx="719" cy="393" r="44" fill="url(#hs-warm)"/>
+              <circle cx="881" cy="393" r="44" fill="url(#hs-warm)"/>
+              <use href="#hs-window" x="698" y="370"/>
+              <use href="#hs-window" x="860" y="370"/>
+              <!-- door -->
+              <circle cx="800" cy="360" r="20" fill="url(#hs-warm)"/>
+              <path d="M772 443V389Q772 364 800 364 828 364 828 389V443Z" fill="#3b2314"/>
+              <path d="M778 443V390Q778 370 800 370 822 370 822 390V443Z" fill="#c41e3a"/>
+              <path d="M784 443V392Q784 377 800 377 816 377 816 392V443" fill="none" stroke="#8f1329" stroke-width="1.5"/>
+              <circle cx="800" cy="399" r="9.5" fill="none" stroke="#2a9d6f" stroke-width="5.5"/>
+              <circle cx="800" cy="399" r="9.5" fill="none" stroke="#14604a" stroke-width="5.5" stroke-dasharray="3 5"/>
+              <path d="M800 407.5l-6 4.5v-7ZM800 407.5l6 4.5v-7Z" fill="#f2c14e"/>
+              <circle cx="792.5" cy="393.5" r="1.7" fill="#ff8a8a"/><circle cx="808" cy="395" r="1.7" fill="#ff8a8a"/><circle cx="800" cy="389.5" r="1.7" fill="#ff8a8a"/>
+              <circle cx="816.5" cy="418" r="2.4" fill="#f2c14e"/>
+              <circle cx="800" cy="358" r="3.6" fill="#fff0b8"/>
+              <path d="M795 356.5Q800 350 805 356.5Z" fill="#3b2314"/>
+              <!-- roof -->
+              <path d="M630 362 800 241 970 362 958 369 800 257 642 369Z" fill="#42270f"/>
+              <path d="M612 364Q605 352 618 346L792 222Q800 216 808 222L982 346Q995 352 988 364 980 373 970 362L800 241 630 362Q620 373 612 364Z" fill="#f4f8fd"/>
+              <path d="M624 366 800 241 976 366" fill="none" stroke="#c2d4eb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+              <!-- string lights along the eaves -->
+              <g>
+                <circle cx="780.3" cy="268" r="6.5" fill="#f2c14e" opacity=".28"/><circle cx="780.3" cy="268" r="3.2" fill="#ffd76b"/>
+                <circle cx="757.4" cy="284.3" r="6.5" fill="#ff5a6e" opacity=".28"/><circle cx="757.4" cy="284.3" r="3.2" fill="#ff6b7d"/>
+                <circle cx="734.4" cy="300.6" r="6.5" fill="#4ade9b" opacity=".28"/><circle cx="734.4" cy="300.6" r="3.2" fill="#5fe6a8"/>
+                <circle cx="711.4" cy="316.9" r="6.5" fill="#7cc6ff" opacity=".28"/><circle cx="711.4" cy="316.9" r="3.2" fill="#8fd0ff"/>
+                <circle cx="688.5" cy="333.2" r="6.5" fill="#f2c14e" opacity=".28"/><circle cx="688.5" cy="333.2" r="3.2" fill="#ffd76b"/>
+                <circle cx="665.5" cy="349.5" r="6.5" fill="#ff5a6e" opacity=".28"/><circle cx="665.5" cy="349.5" r="3.2" fill="#ff6b7d"/>
+                <circle cx="644.2" cy="364.7" r="6.5" fill="#4ade9b" opacity=".28"/><circle cx="644.2" cy="364.7" r="3.2" fill="#5fe6a8"/>
+                <circle cx="819.7" cy="268" r="6.5" fill="#7cc6ff" opacity=".28"/><circle cx="819.7" cy="268" r="3.2" fill="#8fd0ff"/>
+                <circle cx="842.6" cy="284.3" r="6.5" fill="#4ade9b" opacity=".28"/><circle cx="842.6" cy="284.3" r="3.2" fill="#5fe6a8"/>
+                <circle cx="865.6" cy="300.6" r="6.5" fill="#f2c14e" opacity=".28"/><circle cx="865.6" cy="300.6" r="3.2" fill="#ffd76b"/>
+                <circle cx="888.6" cy="316.9" r="6.5" fill="#ff5a6e" opacity=".28"/><circle cx="888.6" cy="316.9" r="3.2" fill="#ff6b7d"/>
+                <circle cx="911.5" cy="333.2" r="6.5" fill="#7cc6ff" opacity=".28"/><circle cx="911.5" cy="333.2" r="3.2" fill="#8fd0ff"/>
+                <circle cx="934.5" cy="349.5" r="6.5" fill="#4ade9b" opacity=".28"/><circle cx="934.5" cy="349.5" r="3.2" fill="#5fe6a8"/>
+                <circle cx="955.8" cy="364.7" r="6.5" fill="#f2c14e" opacity=".28"/><circle cx="955.8" cy="364.7" r="3.2" fill="#ffd76b"/>
+              </g>
+              <!-- doorstep and drifts -->
+              <path d="M762 444Q800 434 838 444 842 452 800 453 758 452 762 444Z" fill="#f4f8fd"/>
+              <path d="M652 446Q668 432 700 440 730 436 752 446ZM848 446Q872 436 902 440 936 432 950 446Z" fill="#f4f8fd"/>
+            </g>
+            </g>
+          </svg>
+
+          <!-- twinkling stars: tiny composited layers, opacity and transform only -->
+          <i class="tw" style="left:33%;top:9%;animation-duration:4.4s;animation-delay:-.4s"></i>
+          <i class="tw tw--big" style="left:31.6%;top:30%;animation-duration:5.2s;animation-delay:-2.1s"></i>
+          <i class="tw" style="left:40.2%;top:16%;animation-duration:3.1s;animation-delay:-1.3s"></i>
+          <i class="tw" style="left:43.8%;top:35%;animation-duration:4.8s;animation-delay:-3s"></i>
+          <i class="tw tw--big" style="left:46.5%;top:6%;animation-duration:3.7s;animation-delay:-.9s"></i>
+          <i class="tw" style="left:47%;top:36%;animation-duration:5.6s;animation-delay:-4.2s"></i>
+          <i class="tw" style="left:54%;top:12%;animation-duration:2.9s;animation-delay:-1.7s"></i>
+          <i class="tw tw--big" style="left:61.5%;top:8%;animation-duration:4.1s;animation-delay:-2.6s"></i>
+          <i class="tw" style="left:66%;top:12%;animation-duration:3.4s;animation-delay:-.2s"></i>
+          <i class="tw" style="left:68.5%;top:17%;animation-duration:5s;animation-delay:-3.6s"></i>
+          <i class="tw" style="left:3.5%;top:22%;animation-duration:4.6s;animation-delay:-1.1s"></i>
+          <i class="tw tw--big" style="left:8%;top:40%;animation-duration:3.3s;animation-delay:-2.4s"></i>
+          <i class="tw" style="left:12.5%;top:10%;animation-duration:5.4s;animation-delay:-.7s"></i>
+          <i class="tw" style="left:17%;top:30%;animation-duration:2.8s;animation-delay:-1.9s"></i>
+          <i class="tw" style="left:25.5%;top:14%;animation-duration:4.2s;animation-delay:-3.3s"></i>
+          <i class="tw tw--big" style="left:28.5%;top:36%;animation-duration:3.9s;animation-delay:-.5s"></i>
+          <i class="tw" style="left:72.5%;top:36%;animation-duration:4.7s;animation-delay:-2.8s"></i>
+          <i class="tw tw--big" style="left:76%;top:9%;animation-duration:3.2s;animation-delay:-1.4s"></i>
+          <i class="tw" style="left:80%;top:26%;animation-duration:5.1s;animation-delay:-4s"></i>
+          <i class="tw" style="left:88.5%;top:13%;animation-duration:3.6s;animation-delay:-.8s"></i>
+          <i class="tw tw--big" style="left:92.5%;top:31%;animation-duration:4.3s;animation-delay:-2.2s"></i>
+          <i class="tw" style="left:96.5%;top:20%;animation-duration:2.7s;animation-delay:-1.6s"></i>
+          <i class="tw tw--far" style="left:-31%;top:14%;animation-duration:4.5s;animation-delay:-1s"></i>
+          <i class="tw tw--big tw--far" style="left:-24%;top:33%;animation-duration:3.8s;animation-delay:-2.7s"></i>
+          <i class="tw tw--far" style="left:-17%;top:9%;animation-duration:5.3s;animation-delay:-.6s"></i>
+          <i class="tw tw--big tw--far" style="left:-8.5%;top:21%;animation-duration:4s;animation-delay:-3.1s"></i>
+          <i class="tw tw--big tw--far" style="left:106%;top:12%;animation-duration:3.5s;animation-delay:-1.8s"></i>
+          <i class="tw tw--far" style="left:113%;top:29%;animation-duration:4.9s;animation-delay:-.3s"></i>
+          <i class="tw tw--big tw--far" style="left:121%;top:8%;animation-duration:4.2s;animation-delay:-2.9s"></i>
+          <i class="tw tw--far" style="left:130%;top:23%;animation-duration:3s;animation-delay:-1.2s"></i>
+
+          <!-- firelight that breathes behind the windows and in the lantern -->
+          <i class="glow" style="left:42.06%;top:66.73%;width:5.75%"></i>
+          <i class="glow glow--b" style="left:52.19%;top:66.73%;width:5.75%"></i>
+          <i class="glow glow--attic" style="left:47.75%;top:51.92%;width:4.5%"></i>
+          <i class="glow glow--lantern" style="left:30.5%;top:65.96%;width:4.5%"></i>
+
+          <!-- fairy lights along the eaves take turns to glow -->
+          <div class="lights"><i style="left:44.21%;top:10.34%;--c:#ffd76b"></i><i style="left:30.71%;top:38.45%;--c:#5fe6a8"></i><i style="left:17.21%;top:66.55%;--c:#ffd76b"></i><i style="left:4.18%;top:93.71%;--c:#5fe6a8"></i><i style="left:62.53%;top:24.4%;--c:#5fe6a8"></i><i style="left:76.06%;top:52.5%;--c:#ff6b7d"></i><i style="left:89.56%;top:80.6%;--c:#5fe6a8"></i></div>
+          <div class="lights lights--b"><i style="left:37.47%;top:24.4%;--c:#ff6b7d"></i><i style="left:23.94%;top:52.5%;--c:#8fd0ff"></i><i style="left:10.44%;top:80.6%;--c:#ff6b7d"></i><i style="left:55.79%;top:10.34%;--c:#8fd0ff"></i><i style="left:69.29%;top:38.45%;--c:#ffd76b"></i><i style="left:82.79%;top:66.55%;--c:#8fd0ff"></i><i style="left:95.82%;top:93.71%;--c:#ffd76b"></i></div>
+
+          <!-- chimney smoke -->
+          <div class="smoke">
+            <i class="puff" style="--i:0"></i>
+            <i class="puff" style="--i:1"></i>
+            <i class="puff" style="--i:2"></i>
+            <i class="puff" style="--i:3"></i>
+            <i class="puff" style="--i:4"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__text">
+        <h1 id="hero-title" class="display hero__title">North Pole Lodge</h1>
+        <p class="hero__tag">Movies by the fire. Games by the tree.</p>
+      </div>
+    </section>
+
+    <!-- ============ The three doors ============ -->
+    <section class="doors wrap" aria-labelledby="doors-title">
+      <h2 id="doors-title" class="sr-only">Pick a door</h2>
+      <ul class="doors__grid" role="list">
+        <li>
+          <a class="door door--cinema" href="./cinema/index.html">
+            <span class="door__art">
+              <svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="dc-glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".5"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="dc-screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132c55"/><stop offset="1" stop-color="#3f78b6"/></linearGradient>
+                  <clipPath id="dc-clip"><rect x="64" y="26" width="112" height="66" rx="3"/></clipPath>
+                  <g id="dc-curtain">
+                    <path d="M0 6H60Q58 44 42 64 28 82 26 150H0Z" fill="#c41e3a"/>
+                    <path d="M14 8Q20 60 9 150M35 8Q37 48 24 78" fill="none" stroke="#8f1329" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M50 8Q50 36 38 58" fill="none" stroke="#e0455e" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+                    <path d="M22 78Q34 76 44 60" fill="none" stroke="#f2c14e" stroke-width="3.5" stroke-linecap="round"/>
+                  </g>
+                </defs>
+                <rect width="240" height="150" fill="#210a15"/>
+                <ellipse cx="120" cy="58" rx="120" ry="78" fill="url(#dc-glow)"/>
+                <rect x="60" y="22" width="120" height="74" rx="6" fill="#f2c14e"/>
+                <rect x="64" y="26" width="112" height="66" rx="3" fill="url(#dc-screen)"/>
+                <g clip-path="url(#dc-clip)">
+                  <path d="M78 36h.01M96 44h.01M118 34h.01M134 50h.01M166 62h.01M108 56h.01M84 58h.01" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+                  <circle cx="152" cy="45" r="8.5" fill="#fdf3d7"/>
+                  <path d="M64 80Q92 62 122 76T176 70V92H64Z" fill="#eaf2fb"/>
+                  <path d="M86 80l9-24 9 24ZM103 82l7-17 7 17Z" fill="#14604a"/>
+                  <path d="M131 76h14v9h-14ZM128 77l10-8 10 8Z" fill="#6e4426"/>
+                  <rect x="136" y="78.5" width="4.5" height="4.5" fill="#ffd76b"/>
+                </g>
+                <use href="#dc-curtain"/>
+                <use href="#dc-curtain" transform="translate(240 0) scale(-1 1)"/>
+                <path d="M0 0H240V10Q225 23 210 10 195 23 180 10 165 23 150 10 135 23 120 10 105 23 90 10 75 23 60 10 45 23 30 10 15 23 0 10Z" fill="#8f1329"/>
+                <path d="M0 10Q15 23 30 10 45 23 60 10 75 23 90 10 105 23 120 10 135 23 150 10 165 23 180 10 195 23 210 10 225 23 240 10" fill="none" stroke="#f2c14e" stroke-width="1.8"/>
+                <g fill="#56101f" stroke="#7d1a2e" stroke-width="2">
+                  <rect x="30" y="122" width="40" height="40" rx="11"/><rect x="76" y="122" width="40" height="40" rx="11"/><rect x="122" y="122" width="40" height="40" rx="11"/><rect x="168" y="122" width="40" height="40" rx="11"/>
+                </g>
+                <g>
+                  <path d="M147 108H179L175 142H151Z" fill="#f8f5ee"/>
+                  <path d="M153.5 108h6.5l-.7 34h-4.6ZM166.5 108h6.5l-2.5 34h-4.6Z" fill="#c41e3a"/>
+                  <g fill="#fff0b8"><circle cx="151" cy="105" r="5"/><circle cx="160" cy="100" r="5.5"/><circle cx="170" cy="101" r="5.5"/><circle cx="177" cy="106" r="4.5"/><circle cx="165" cy="106" r="5"/></g>
+                  <g fill="#ffd76b"><circle cx="156" cy="106" r="3.5"/><circle cx="172" cy="107" r="3.5"/></g>
+                </g>
+              </svg>
+            </span>
+            <span class="door__body">
+              <span class="door__name display">The Cinema</span>
+              <span class="door__line">Holiday films, ready when you are.</span>
+            </span>
+            <span class="door__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="door door--workshop" href="./games/index.html">
+            <span class="door__art">
+              <svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="dw-glow"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe2a0" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="240" height="150" fill="#0b2e24"/>
+                <path d="M30 0V110M60 0V110M90 0V110M120 0V110M150 0V110M180 0V110M210 0V110" stroke="#0f3d30" stroke-width="2"/>
+                <ellipse cx="120" cy="40" rx="100" ry="70" fill="url(#dw-glow)"/>
+                <!-- hanging lamp -->
+                <path d="M120 0V14" stroke="#f2c14e" stroke-width="2"/>
+                <path d="M106 26Q106 13 120 13 134 13 134 26Z" fill="#f2c14e"/>
+                <circle cx="120" cy="28" r="4.5" fill="#fff0b8"/>
+                <!-- gears on the wall -->
+                <g fill="none" stroke="#2a9d6f">
+                  <circle cx="62" cy="44" r="13" stroke-width="7" stroke-dasharray="5.1 5.1"/><circle cx="62" cy="44" r="9" stroke-width="5"/>
+                  <circle cx="85" cy="60" r="8" stroke-width="5" stroke-dasharray="3.6 3.6"/><circle cx="85" cy="60" r="5" stroke-width="4"/>
+                </g>
+                <!-- bunting -->
+                <path d="M140 10Q185 34 240 20" fill="none" stroke="#f8f5ee" stroke-width="1.5" opacity=".7"/>
+                <path d="M152 16l9 3-7 9ZM172 23l9 1-5 10ZM193 26l9-1-3 11ZM214 25l9-2-1 11Z" fill="#c41e3a"/>
+                <path d="M162 20l9 2-6 10ZM183 25l9 0-4 11ZM204 26l9-2-2 11Z" fill="#f2c14e"/>
+                <!-- bench -->
+                <rect y="108" width="240" height="11" fill="#9a6a40"/>
+                <rect y="119" width="240" height="31" fill="#5c3820"/>
+                <rect x="92" y="125" width="56" height="18" rx="3" fill="#4a2c1a"/><circle cx="120" cy="134" r="3" fill="#f2c14e"/>
+                <!-- dice -->
+                <rect x="52" y="84" width="24" height="24" rx="5" fill="#f8f5ee"/>
+                <g fill="#1a2233"><circle cx="58.5" cy="90.5" r="2.2"/><circle cx="64" cy="96" r="2.2"/><circle cx="69.5" cy="101.5" r="2.2"/></g>
+                <g transform="rotate(-14 70 72)">
+                  <rect x="60" y="62" width="21" height="21" rx="4.5" fill="#f2c14e"/>
+                  <g fill="#4a2c1a"><circle cx="65.5" cy="67.5" r="2"/><circle cx="75.5" cy="67.5" r="2"/><circle cx="65.5" cy="77.5" r="2"/><circle cx="75.5" cy="77.5" r="2"/></g>
+                </g>
+                <!-- wrapped parcel -->
+                <rect x="97" y="70" width="46" height="38" fill="#c41e3a"/>
+                <rect x="93" y="62" width="54" height="12" rx="2" fill="#de3552"/>
+                <rect x="116" y="62" width="8" height="46" fill="#f2c14e"/>
+                <path d="M120 62Q104 44 102 56 106 64 120 62ZM120 62Q136 44 138 56 134 64 120 62Z" fill="#f2c14e" stroke="#c9962a" stroke-width="1.5"/>
+                <!-- toy joystick -->
+                <rect x="158" y="93" width="38" height="15" rx="5" fill="#1a3352"/>
+                <rect x="158" y="93" width="38" height="5" rx="2.5" fill="#2a4a73"/>
+                <path d="M174 94 180 72" stroke="#b9c7d8" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="181" cy="67" r="8.5" fill="#c41e3a"/><circle cx="178.5" cy="64.5" r="2.5" fill="#ff8a9b"/>
+                <circle cx="188" cy="100.5" r="3" fill="#f2c14e"/>
+                <!-- cocoa mug -->
+                <path d="M208 88H228V102Q228 108 222 108H214Q208 108 208 102Z" fill="#f8f5ee"/>
+                <path d="M228 92Q236 92 236 97.5 236 103 228 103" fill="none" stroke="#f8f5ee" stroke-width="3"/>
+                <rect x="208" y="92" width="20" height="4" fill="#c41e3a"/>
+                <path d="M214 82Q211 77 215 73M222 82Q219 76 223 71" fill="none" stroke="#f8f5ee" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+                <!-- elf hat -->
+                <path d="M10 108Q14 78 38 70 30 86 40 108Z" fill="#2a9d6f"/>
+                <rect x="6" y="101" width="38" height="8" rx="4" fill="#c41e3a"/>
+                <circle cx="39" cy="69" r="4" fill="#f2c14e"/>
+              </svg>
+            </span>
+            <span class="door__body">
+              <span class="door__name display">The Workshop</span>
+              <span class="door__line">Eight little games the elves made on their break.</span>
+            </span>
+            <span class="door__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </li>
+        <li>
+          <a class="door door--fireside" href="./fireside/index.html">
+            <span class="door__art">
+              <svg viewBox="0 0 240 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="df-glow"><stop offset="0" stop-color="#ff9d45" stop-opacity=".7"/><stop offset=".6" stop-color="#f08a3c" stop-opacity=".18"/><stop offset="1" stop-color="#f08a3c" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect width="240" height="150" fill="#25130b"/>
+                <ellipse cx="120" cy="104" rx="130" ry="92" fill="url(#df-glow)"/>
+                <rect y="132" width="240" height="18" fill="#3d2315"/>
+                <ellipse cx="120" cy="136" rx="62" ry="6" fill="#f08a3c" opacity=".35"/>
+                <!-- wreath above the mantel -->
+                <circle cx="120" cy="27" r="12" fill="none" stroke="#2a9d6f" stroke-width="7"/>
+                <circle cx="120" cy="27" r="12" fill="none" stroke="#14604a" stroke-width="7" stroke-dasharray="4 6"/>
+                <path d="M120 38l-7 6v-9ZM120 38l7 6v-9Z" fill="#c41e3a"/>
+                <circle cx="111" cy="20" r="2" fill="#ff6b7d"/><circle cx="129" cy="22" r="2" fill="#ff6b7d"/><circle cx="120" cy="15.5" r="2" fill="#ff6b7d"/>
+                <!-- stone surround -->
+                <path d="M68 132V60H172V132H149V94Q149 73 120 73 91 73 91 94V132Z" fill="#8c95a6"/>
+                <path d="M68 78H90M150 78H172M68 96H91M149 96H172M68 114H91M149 114H172M80 60V78M160 60V78M78 96V114M162 96V114M102 60V70M138 60V70M120 60V73" stroke="#6c7587" stroke-width="2"/>
+                <path d="M91 132V94Q91 73 120 73 149 73 149 94V132Z" fill="#170b07"/>
+                <!-- fire -->
+                <path d="M120 82C127 94 140 100 138 115 136 128 127 131 120 131 113 131 104 128 102 115 101 105 109 103 111 94 115 98 118 92 120 82Z" fill="#f08a3c"/>
+                <path d="M121 96C125 104 132 108 131 117 130 126 125 130 120 130 115 130 110 126 109 118 109 111 114 110 116 104 118 107 120 102 121 96Z" fill="#f2c14e"/>
+                <path d="M120 111C123 115 126 118 125 123 124 127 122 129 120 129 118 129 115 127 115 123 115 119 118 118 120 111Z" fill="#fff0b8"/>
+                <path d="M100 126 138 133M140 126 102 133" stroke="#5c3820" stroke-width="6" stroke-linecap="round"/>
+                <!-- mantel, garland and stockings -->
+                <rect x="60" y="50" width="120" height="11" rx="2.5" fill="#7a4b2a"/>
+                <rect x="60" y="50" width="120" height="3.5" rx="1.7" fill="#9a6a40"/>
+                <path d="M64 61Q80 75 96 62 120 78 144 62 160 75 176 61" fill="none" stroke="#2a9d6f" stroke-width="6.5" stroke-linecap="round"/>
+                <path d="M64 61Q80 75 96 62 120 78 144 62 160 75 176 61" fill="none" stroke="#14604a" stroke-width="6.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+                <circle cx="80" cy="68" r="2.3" fill="#ff6b7d"/><circle cx="120" cy="70" r="2.3" fill="#ff6b7d"/><circle cx="160" cy="68" r="2.3" fill="#ff6b7d"/>
+                <path d="M72 64H84V84Q84 87 87 88.5L93 91Q97 93 95 97 93 100 88 100H78Q72 100 72 94Z" fill="#c41e3a"/>
+                <rect x="70" y="61" width="16" height="8" rx="2.5" fill="#f8f5ee"/>
+                <path d="M156 64H168V94Q168 100 162 100H152Q147 100 145 97 143 93 147 91L153 88.5Q156 87 156 84Z" fill="#2a9d6f"/>
+                <rect x="154" y="61" width="16" height="8" rx="2.5" fill="#f8f5ee"/>
+                <!-- candles -->
+                <rect x="97" y="38" width="6" height="12" rx="1" fill="#f8f5ee"/><path d="M100 30Q103 34 100 38 97 34 100 30Z" fill="#f2c14e"/>
+                <rect x="137" y="40" width="6" height="10" rx="1" fill="#f8f5ee"/><path d="M140 32Q143 36 140 40 137 36 140 32Z" fill="#f2c14e"/>
+                <!-- armchair -->
+                <path d="M4 150V104Q4 90 18 90H30Q44 90 44 104V118H52Q58 118 58 124V150Z" fill="#8f1329"/>
+                <path d="M12 150V106Q12 98 20 98H28Q36 98 36 106V122H50" fill="none" stroke="#c41e3a" stroke-width="3" stroke-linecap="round"/>
+                <!-- little tree -->
+                <path d="M210 62 232 96H222L238 124H182L198 96H188Z" fill="#14604a"/>
+                <rect x="205" y="124" width="10" height="10" fill="#5c3820"/>
+                <path d="M210 54l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.7 2.5.9-5.3-3.9-3.7 5.3-.8Z" fill="#f2c14e"/>
+                <circle cx="204" cy="92" r="2.5" fill="#ff6b7d"/><circle cx="218" cy="106" r="2.5" fill="#ffd76b"/><circle cx="200" cy="114" r="2.5" fill="#8fd0ff"/><circle cx="212" cy="80" r="2.5" fill="#ffd76b"/><circle cx="224" cy="117" r="2.5" fill="#ff6b7d"/>
+              </svg>
+            </span>
+            <span class="door__body">
+              <span class="door__name display">Fireside</span>
+              <span class="door__line">A crackling fire for the big screen.</span>
+            </span>
+            <span class="door__go" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ Now showing (filled in by home.js; hidden if the library is missing or empty) ============ -->
+    <section class="showing wrap" id="now-showing" aria-labelledby="showing-title" hidden>
+      <div class="showing__head">
+        <h2 id="showing-title" class="display section-title">Now showing</h2>
+        <a class="more-link" href="./cinema/index.html">All films<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="strip" id="now-strip" aria-busy="true">
+        <!-- empty frames that hold the strip's place while the library loads -->
+        <div class="strip__group" aria-hidden="true">
+          <span class="strip__label strip__label--ghost">&nbsp;</span>
+          <span class="strip__row">
+            <span class="poster poster--ghost"><span class="poster__frame"></span><span class="poster__cap"></span></span><span class="poster poster--ghost"><span class="poster__frame"></span><span class="poster__cap"></span></span><span class="poster poster--ghost"><span class="poster__frame"></span><span class="poster__cap"></span></span>
+            <span class="poster poster--ghost"><span class="poster__frame"></span><span class="poster__cap"></span></span><span class="poster poster--ghost"><span class="poster__frame"></span><span class="poster__cap"></span></span><span class="poster poster--ghost"><span class="poster__frame"></span><span class="poster__cap"></span></span>
+          </span>
+        </div>
+      </div>
+    </section>
+    <script>
+      /* Runs before the page is first drawn. Unless this device found nothing to
+         show last time, the strip is opened with as many empty frames as it had
+         posters then, so nothing below jumps when home.js brings the real ones. */
+      (function () {
+        var section = document.getElementById('now-showing');
+        var last = null;
+        var onTheGo = false;
+        try {
+          var store = window.localStorage;
+          last = store.getItem('npl.home.strip');
+          for (var i = 0; i < store.length && !onTheGo; i++) {
+            var key = store.key(i);
+            if (!key || key.indexOf('npl.pos.') !== 0) continue;
+            try {
+              var pos = JSON.parse(store.getItem(key));
+              onTheGo = !!pos && !pos.done && pos.t > 0;
+            } catch (err) { /* a damaged entry: skip it */ }
+          }
+        } catch (err) { /* no storage: fall through with the defaults */ }
+        try {
+          if (!section || last === '0' || window.nplHomeFailed) return;
+          var keep = parseInt(last, 10);
+          var ghosts = section.querySelectorAll('.poster--ghost');
+          for (var g = ghosts.length - 1; keep >= 1 && g >= keep; g--) ghosts[g].parentNode.removeChild(ghosts[g]);
+          if (onTheGo) section.className += ' showing--labelled';
+          section.hidden = false;
+        } catch (err) { /* the strip simply appears when it is ready */ }
+      })();
+    </script>
+
+    <!-- ============ Sleeps + How it works ============ -->
+    <div class="guest wrap">
+      <section class="sleeps" id="sleeps" aria-labelledby="sleeps-title">
+        <div class="sleeps__main">
+          <div class="bauble" aria-hidden="true">
+            <span class="bauble__cap"></span>
+            <span class="bauble__ball"><span class="bauble__num" id="sleeps-num"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.4l6.6-.9Z" fill="currentColor"/></svg></span></span>
+          </div>
+          <div class="sleeps__body">
+            <h2 class="display sleeps__title" id="sleeps-title">Christmas is on its way</h2>
+            <p class="sleeps__line" id="sleeps-line">The elves are keeping count so you do not have to.</p>
+          </div>
+        </div>
+        <p class="sleeps__note" id="sleeps-note" hidden>Counted on your device's clock. The Lodge does not own one.</p>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <h2 id="how-title" class="display section-title">How it works</h2>
+        <ol class="how__steps" role="list">
+          <li><span>Join the Wi-Fi named <strong data-lodge-ssid>North Pole Lodge</strong>.</span></li>
+          <li><span>Open <strong data-lodge-url>northpole.local</strong> in your browser.</span></li>
+          <li><span>Pick a film or a game.</span></li>
+        </ol>
+        <p class="how__note">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l1.6 3.9L12 9.5 10.4 6.9ZM12 21l-1.6-3.9L12 14.5l1.6 2.6ZM3 12l3.9-1.6L9.5 12 6.9 13.6ZM21 12l-3.9 1.6L14.5 12l2.6-1.6Z" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
+          <span>This Wi-Fi has no internet. It is just the Lodge.</span>
+        </p>
+      </section>
+    </div>
+
+  </main>
+</body>
+</html>

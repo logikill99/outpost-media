@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Tinsel Twins - North Pole Lodge</title>
+  <link rel="icon" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../assets/theme.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../../assets/lodge.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body data-root="../../" data-section="games" data-snow="off" data-header="compact">
+  <header data-lodge-header></header>
+  <main class="tt" id="tt">
+
+    <!-- Every picture in the game lives here, drawn once and reused. -->
+    <svg class="tt-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="tt-clip-bauble"><circle cx="32" cy="37" r="20.5"/></clipPath>
+        <clipPath id="tt-clip-cone"><path d="M32 9c11 0 17 9 17 20 0 13-9 25-17 29-8-4-17-16-17-29 0-11 6-20 17-20z"/></clipPath>
+        <pattern id="tt-garland-p" width="168" height="46" patternUnits="userSpaceOnUse">
+          <path d="M0 5Q84 52 168 5" fill="none" stroke="#c9962a" stroke-width="2"/>
+          <path d="M0 5Q84 52 168 5" fill="none" stroke="#f2c14e" stroke-width="10" stroke-dasharray="1.6 2.7" opacity=".9"/>
+          <rect x="40" y="20.5" width="4" height="4" rx="1" fill="#b9c7d8"/>
+          <circle cx="42" cy="28.5" r="4.8" fill="#c41e3a"/>
+          <rect x="82" y="26.5" width="4" height="4" rx="1" fill="#b9c7d8"/>
+          <circle cx="84" cy="34.5" r="4.8" fill="#2a9d6f"/>
+          <rect x="124" y="20.5" width="4" height="4" rx="1" fill="#b9c7d8"/>
+          <circle cx="126" cy="28.5" r="4.8" fill="#f8f5ee"/>
+        </pattern>
+      </defs>
+
+      <!-- interface bits -->
+      <symbol id="tt-bow" viewBox="0 0 64 64">
+        <path d="M29 35L19 54l8-4 4 7 3-21zM35 35l10 19-8-4-4 7-3-21z" fill="#c9962a" stroke="#9a6f17" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M32 32C24 18 6 16 8 28s16 8 24 4zM32 32c8-14 26-16 24-4s-16 8-24 4z" fill="#f2c14e" stroke="#9a6f17" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="32" cy="32" r="6" fill="#f2c14e" stroke="#9a6f17" stroke-width="2"/>
+      </symbol>
+      <symbol id="tt-star" viewBox="0 0 64 64">
+        <path d="M32 10l6.2 15.5 16.6 1.1L42 37.2l4.1 16.2L32 44.5l-14.1 8.9L22 37.2 9.2 26.6l16.6-1.1z" stroke-width="5" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="tt-fir" viewBox="0 0 40 60">
+        <path d="M20 0l10 18h-5l9 16h-6l10 18H2l10-18H6l9-16h-5z"/>
+        <rect x="17" y="51" width="6" height="9"/>
+      </symbol>
+      <symbol id="tt-p-berry" viewBox="0 0 24 24">
+        <circle cx="12" cy="14" r="7.5" fill="currentColor"/>
+        <path d="M12 7c0-3 2-4.5 5-4.5 0 3-2 4.5-5 4.5z" fill="currentColor"/>
+      </symbol>
+      <symbol id="tt-p-pine" viewBox="0 0 24 24">
+        <path d="M12 2l8.5 16.5h-17z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="10.3" y="19" width="3.4" height="3.5" fill="currentColor"/>
+      </symbol>
+
+      <!-- card faces: twenty designs, each its own shape and its own colour -->
+      <symbol id="tt-f-bauble" viewBox="0 0 64 64">
+        <circle cx="32" cy="6" r="2.6" fill="none" stroke="#c9962a" stroke-width="2"/>
+        <rect x="26.5" y="9" width="11" height="9" rx="2.5" fill="#f2c14e" stroke="#c9962a" stroke-width="1.5"/>
+        <circle cx="32" cy="37" r="20.5" fill="#c41e3a"/>
+        <g clip-path="url(#tt-clip-bauble)">
+          <path d="M10 50h44v10H10z" fill="#8f1329" opacity=".6"/>
+          <path d="M9.5 33l5 5.5 5-5.5 5 5.5 5-5.5 5 5.5 5-5.5 5 5.5 5-5.5 5 5.5" fill="none" stroke="#f8f5ee" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M10 45.5h44" stroke="#f2c14e" stroke-width="3.2"/>
+        </g>
+        <ellipse cx="23.5" cy="26" rx="3" ry="5.2" transform="rotate(38 23.5 26)" fill="#fff" opacity=".45"/>
+      </symbol>
+
+      <symbol id="tt-f-star" viewBox="0 0 64 64">
+        <path d="M32 10l6.2 15.5 16.6 1.1L42 37.2l4.1 16.2L32 44.5l-14.1 8.9L22 37.2 9.2 26.6l16.6-1.1z" fill="#c9962a" stroke="#c9962a" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M32 10l6.2 15.5 16.6 1.1L42 37.2l4.1 16.2L32 44.5l-14.1 8.9L22 37.2 9.2 26.6l16.6-1.1z" fill="#f2c14e" stroke="#f2c14e" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="27.8" cy="31.5" r="1.9" fill="#4a2c1a"/>
+        <circle cx="36.2" cy="31.5" r="1.9" fill="#4a2c1a"/>
+        <path d="M27.5 36.5q4.5 4.2 9 0" fill="none" stroke="#4a2c1a" stroke-width="1.9" stroke-linecap="round"/>
+        <circle cx="23.8" cy="35.5" r="2.3" fill="#f08a3c" opacity=".6"/>
+        <circle cx="40.2" cy="35.5" r="2.3" fill="#f08a3c" opacity=".6"/>
+      </symbol>
+
+      <symbol id="tt-f-bell" viewBox="0 0 64 64">
+        <circle cx="32" cy="54" r="5" fill="#4a2c1a"/>
+        <path d="M32 12c-9.5 0-14.5 7.5-14.5 18v9L11 48v3h42v-3l-6.5-9v-9c0-10.5-5-18-14.5-18z" fill="#c9962a"/>
+        <path d="M32 12c-9.5 0-14.5 7.5-14.5 18v9L11 48v3h11c-1.5-7-2-15-1-22 1-8 4.5-13.5 11-17z" fill="#f2c14e" opacity=".7"/>
+        <path d="M18.5 37h27" stroke="#8a6414" stroke-width="2.2" opacity=".55"/>
+        <rect x="8.5" y="46.5" width="47" height="6.5" rx="3.2" fill="#f2c14e" stroke="#a87a1c" stroke-width="1.5"/>
+        <path d="M32 12c-3-6.5-12-7.5-12-2.5s8 4 12 2.5zM32 12c3-6.5 12-7.5 12-2.5s-8 4-12 2.5z" fill="#c41e3a"/>
+        <circle cx="32" cy="11.5" r="3" fill="#8f1329"/>
+      </symbol>
+
+      <symbol id="tt-f-tree" viewBox="0 0 64 64">
+        <rect x="28" y="50" width="8" height="10" rx="1.5" fill="#4a2c1a"/>
+        <path d="M32 28l21 23H11z" fill="#0f4d3a" stroke="#0f4d3a" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M32 18l16 20H16z" fill="#17694d" stroke="#17694d" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M32 10l11 15H21z" fill="#2a9d6f" stroke="#2a9d6f" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M32 2l1.9 4.3 4.3 1.9-4.3 1.9L32 14.4l-1.9-4.3-4.3-1.9 4.3-1.9z" fill="#f2c14e" stroke="#c9962a" stroke-width="1"/>
+        <circle cx="27" cy="22" r="2.3" fill="#f8f5ee"/>
+        <circle cx="38" cy="33" r="2.6" fill="#c41e3a"/>
+        <circle cx="25" cy="35" r="2.3" fill="#f2c14e"/>
+        <circle cx="21" cy="47" r="2.6" fill="#c41e3a"/>
+        <circle cx="33" cy="45" r="2.3" fill="#f8f5ee"/>
+        <circle cx="44" cy="47" r="2.6" fill="#f2c14e"/>
+      </symbol>
+
+      <symbol id="tt-f-ginger" viewBox="0 0 64 64">
+        <g fill="none" stroke="#b9743a" stroke-linecap="round">
+          <path d="M15.5 31h33" stroke-width="10.5"/>
+          <path d="M32 41l-8 14M32 41l8 14" stroke-width="11"/>
+          <path d="M32 27v14" stroke-width="16"/>
+        </g>
+        <circle cx="32" cy="16" r="10.5" fill="#b9743a"/>
+        <circle cx="28.2" cy="14.5" r="1.7" fill="#4a2c1a"/>
+        <circle cx="35.8" cy="14.5" r="1.7" fill="#4a2c1a"/>
+        <path d="M27.5 19.2q4.5 4 9 0" fill="none" stroke="#f8f5ee" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M17.5 27.5v7M46.5 27.5v7M21 50.5l6 3.4M43 50.5l-6 3.4" stroke="#f8f5ee" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="32" cy="30.5" r="2.3" fill="#c41e3a"/>
+        <circle cx="32" cy="37.5" r="2.3" fill="#2a9d6f"/>
+      </symbol>
+
+      <symbol id="tt-f-stocking" viewBox="0 0 64 64">
+        <path d="M21 14h19v19l10.5 7.5c6 4.5 4 15.5-4.5 15.5H33c-7 0-12-5-12-12z" fill="#2f6aa8"/>
+        <path d="M21 44c0 7 5 12 12 12 0-6-5-11.5-12-12z" fill="#f2c14e"/>
+        <path d="M46 56c8.5 0 10.5-11 4.5-15.5-5 3-7 10-4.5 15.5z" fill="#f2c14e"/>
+        <path d="M41.5 10c5-4 8.5 1.5 3 4" fill="none" stroke="#c9962a" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="18" y="7" width="25" height="11" rx="4.5" fill="#f8f5ee" stroke="#8fa6c0" stroke-width="1.7"/>
+        <circle cx="30.5" cy="25" r="2.1" fill="#f8f5ee"/>
+        <circle cx="26.5" cy="33" r="1.7" fill="#f8f5ee"/>
+        <circle cx="35" cy="35" r="1.7" fill="#f8f5ee"/>
+        <circle cx="38" cy="45.5" r="1.7" fill="#f8f5ee"/>
+      </symbol>
+
+      <symbol id="tt-f-cane" viewBox="0 0 64 64">
+        <g transform="rotate(14 32 32)" fill="none">
+          <path d="M25 56V22a11 11 0 0 1 22 0v5" stroke="#8f1329" stroke-width="13" stroke-linecap="round"/>
+          <path d="M25 56V22a11 11 0 0 1 22 0v5" stroke="#f8f5ee" stroke-width="9.5" stroke-linecap="round"/>
+          <path d="M25 56V22a11 11 0 0 1 22 0v5" stroke="#c41e3a" stroke-width="9.5" stroke-dasharray="5.5 6.5" stroke-dashoffset="-3"/>
+        </g>
+      </symbol>
+
+      <symbol id="tt-f-mitten" viewBox="0 0 64 64">
+        <ellipse cx="47" cy="31" rx="6.2" ry="10" transform="rotate(28 47 31)" fill="#d6701f"/>
+        <path d="M17 45V23a13 13 0 0 1 26 0v22z" fill="#f08a3c"/>
+        <path d="M30 18v14M23.9 21.5l12.2 7M36.1 21.5l-12.2 7" stroke="#f8f5ee" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="14" y="43" width="32" height="13" rx="4.5" fill="#f8f5ee" stroke="#8fa6c0" stroke-width="1.7"/>
+        <path d="M22 46.5v6M30 46.5v6M38 46.5v6" stroke="#8fa6c0" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="tt-f-flake" viewBox="0 0 64 64">
+        <g fill="none" stroke="#3a97d4" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 32V7M32 15l-5.5-5M32 15l5.5-5M32 24l-4.5-4M32 24l4.5-4"/>
+          <path d="M32 32V7M32 15l-5.5-5M32 15l5.5-5M32 24l-4.5-4M32 24l4.5-4" transform="rotate(60 32 32)"/>
+          <path d="M32 32V7M32 15l-5.5-5M32 15l5.5-5M32 24l-4.5-4M32 24l4.5-4" transform="rotate(120 32 32)"/>
+          <path d="M32 32V7M32 15l-5.5-5M32 15l5.5-5M32 24l-4.5-4M32 24l4.5-4" transform="rotate(180 32 32)"/>
+          <path d="M32 32V7M32 15l-5.5-5M32 15l5.5-5M32 24l-4.5-4M32 24l4.5-4" transform="rotate(240 32 32)"/>
+          <path d="M32 32V7M32 15l-5.5-5M32 15l5.5-5M32 24l-4.5-4M32 24l4.5-4" transform="rotate(300 32 32)"/>
+        </g>
+        <circle cx="32" cy="32" r="4.2" fill="#3a97d4"/>
+      </symbol>
+
+      <symbol id="tt-f-sleigh" viewBox="0 0 64 64">
+        <path d="M19 33c-4-9 2-16 9-16s11 7 8 16z" fill="#17694d"/>
+        <path d="M24.5 18.5h7" stroke="#f2c14e" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M20 44v11M41 44v11" stroke="#c9962a" stroke-width="3"/>
+        <path d="M10 55.5h37c6 0 9.5-3.5 9.5-9" fill="none" stroke="#c9962a" stroke-width="3.6" stroke-linecap="round"/>
+        <path d="M9 19c0-2.5 3.5-3.5 5.5-1 2 9 5 14.5 13.5 14.5h12c4 0 6-3 6-7 0-4.5 4.5-7 8.5-4.5 3 2 2 6-1 7 1 9-3.5 17-11.5 17H21C13 45 9 37 9 19z" fill="#b21b35"/>
+        <path d="M17.5 39h24" stroke="#f2c14e" stroke-width="2.8" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="tt-f-wreath" viewBox="0 0 64 64">
+        <circle cx="32" cy="35" r="17" fill="none" stroke="#17694d" stroke-width="12.5"/>
+        <circle cx="32" cy="35" r="19.5" fill="none" stroke="#2a9d6f" stroke-width="4" stroke-dasharray="5 6.5" stroke-linecap="round"/>
+        <circle cx="32" cy="35" r="14" fill="none" stroke="#0f4d3a" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
+        <circle cx="16.5" cy="30" r="2.5" fill="#f2c14e"/>
+        <circle cx="19.5" cy="46" r="2.5" fill="#f2c14e"/>
+        <circle cx="32" cy="52.5" r="2.5" fill="#f2c14e"/>
+        <circle cx="44.5" cy="46" r="2.5" fill="#f2c14e"/>
+        <circle cx="47.5" cy="30" r="2.5" fill="#f2c14e"/>
+        <path d="M30 19l-6 10 6-2 2-6zM34 19l6 10-6-2-2-6z" fill="#8f1329"/>
+        <path d="M32 18c-4-7.5-14-7.5-13-1.5s8 3.5 13 1.5zM32 18c4-7.5 14-7.5 13-1.5s-8 3.5-13 1.5z" fill="#c41e3a"/>
+        <circle cx="32" cy="18" r="3.2" fill="#8f1329"/>
+      </symbol>
+
+      <symbol id="tt-f-candle" viewBox="0 0 64 64">
+        <circle cx="32" cy="16" r="14" fill="#f2c14e" opacity=".32"/>
+        <path d="M32 3c5 6.5 7 10 7 13.5a7 7 0 0 1-14 0c0-3.5 2-7 7-13.5z" fill="#f08a3c"/>
+        <path d="M32 11.5c2.5 3.3 3.3 5 3.3 6.7a3.3 3.3 0 0 1-6.6 0c0-1.7.8-3.4 3.3-6.7z" fill="#fff3c4"/>
+        <path d="M32 23v5" stroke="#4a2c1a" stroke-width="2.2" stroke-linecap="round"/>
+        <rect x="22.5" y="27" width="19" height="26" rx="3" fill="#d5e0ee" stroke="#7f97b3" stroke-width="2"/>
+        <path d="M23.5 28h17v4c0 2-2.5 2-2.5 0 0-2.5-3-2.5-3 0v5c0 2.2-3 2.2-3 0v-4c0-2.5-3-2.5-3 0v1.5c0 2-2.5 2-2.5 0 0-2.5-3-3-3-1z" fill="#fff"/>
+        <ellipse cx="32" cy="54.5" rx="18" ry="4.7" fill="#c9962a"/>
+        <ellipse cx="32" cy="53.4" rx="13.5" ry="2.7" fill="#f2c14e"/>
+        <circle cx="52.5" cy="50.5" r="4" fill="none" stroke="#c9962a" stroke-width="2.7"/>
+      </symbol>
+
+      <symbol id="tt-f-mug" viewBox="0 0 64 64">
+        <path d="M21 14c-3.5-3 3.5-5.5 0-9M31 15c-3.5-3 3.5-5.5 0-9" fill="none" stroke="#8fa6c0" stroke-width="2.7" stroke-linecap="round"/>
+        <path d="M44 29h4.5c5 0 7.5 3.5 7.5 7.5S53.5 44 48.5 44H44" fill="none" stroke="#1a3352" stroke-width="5"/>
+        <path d="M10 22h36v21c0 9-7.5 14-18 14s-18-5-18-14z" fill="#1a3352"/>
+        <ellipse cx="28" cy="22" rx="18" ry="5.2" fill="#32547f"/>
+        <ellipse cx="28" cy="22.5" rx="14.5" ry="3.6" fill="#6b4226"/>
+        <rect x="19.5" y="18.5" width="7.5" height="5.5" rx="2" fill="#fff" transform="rotate(-12 23 21)"/>
+        <rect x="29" y="19.5" width="7" height="5.2" rx="2" fill="#f8f5ee" transform="rotate(10 32.5 22)"/>
+        <circle cx="16" cy="38" r="2" fill="#f8f5ee"/>
+        <circle cx="24" cy="40" r="2" fill="#f2c14e"/>
+        <circle cx="32" cy="40" r="2" fill="#f8f5ee"/>
+        <circle cx="40" cy="38" r="2" fill="#f2c14e"/>
+      </symbol>
+
+      <symbol id="tt-f-acorn" viewBox="0 0 64 64">
+        <g transform="rotate(-18 32 32)">
+          <path d="M32 15c0-4 2-6.5 5.5-7.5" fill="none" stroke="#5c3a21" stroke-width="3.8" stroke-linecap="round"/>
+          <path d="M17 30c0 15 7.5 24 15 28 7.5-4 15-13 15-28z" fill="#dba35c"/>
+          <path d="M24 35c0 7 2 13 5 17" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".4"/>
+          <path d="M13 30c0-11 8.5-16 19-16s19 5 19 16c0 2-1.3 3.2-3.2 3.2H16.2C14.3 33.2 13 32 13 30z" fill="#5c3a21"/>
+          <path d="M20 22l7 9M28 17l10 14M38 17l8 10M44 21l-8 10M35 16l-11 15M25 18l-8 9" stroke="#9a6a40" stroke-width="1.7" stroke-linecap="round"/>
+        </g>
+      </symbol>
+
+      <symbol id="tt-f-robin" viewBox="0 0 64 64">
+        <path d="M43 31l16-10-3 15z" fill="#5c3a21"/>
+        <path d="M26 52v6M34 52v6M22.5 58.5h6M30.5 58.5h6" stroke="#c9962a" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="29" cy="34" r="18.5" fill="#7a5236"/>
+        <circle cx="24" cy="38.5" r="11.5" fill="#f08a3c"/>
+        <path d="M30 31c9-2.5 17 3 18 12-8 3.5-16 0-18-12z" fill="#5c3a21"/>
+        <path d="M11.8 27.5L2.5 31.5l9.5 3z" fill="#e0a92e"/>
+        <circle cx="19" cy="25.5" r="2.5" fill="#11243c"/>
+        <circle cx="18.2" cy="24.7" r=".9" fill="#fff"/>
+      </symbol>
+
+      <symbol id="tt-f-lantern" viewBox="0 0 64 64">
+        <circle cx="32" cy="35" r="25" fill="#f2c14e" opacity=".3"/>
+        <circle cx="32" cy="7" r="3.5" fill="none" stroke="#3a2414" stroke-width="2.7"/>
+        <path d="M20 19.5L32 11l12 8.5z" fill="#3a2414" stroke="#3a2414" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="21" y="20" width="22" height="30" fill="#f7d06a"/>
+        <path d="M32 28c4 5 5.5 7.5 5.5 10.5a5.5 5.5 0 0 1-11 0c0-3 1.5-5.5 5.5-10.5z" fill="#f08a3c"/>
+        <path d="M32 35.5c2 2.5 2.5 3.5 2.5 5a2.5 2.5 0 0 1-5 0c0-1.5.5-2.5 2.5-5z" fill="#fff8e6"/>
+        <path d="M21.5 20v30M42.5 20v30" stroke="#3a2414" stroke-width="3.2"/>
+        <rect x="18" y="49" width="28" height="7.5" rx="2.5" fill="#3a2414"/>
+        <rect x="18.5" y="17.5" width="27" height="4.5" rx="2.2" fill="#3a2414"/>
+      </symbol>
+
+      <symbol id="tt-f-gift" viewBox="0 0 64 64">
+        <rect x="12" y="28" width="40" height="29" rx="3" fill="#6d4c9c"/>
+        <rect x="12" y="28" width="40" height="6" fill="#4b3275" opacity=".65"/>
+        <rect x="8.5" y="19" width="47" height="11" rx="3" fill="#8a69bf"/>
+        <rect x="27.5" y="19" width="9" height="38" fill="#f2c14e"/>
+        <path d="M32 19c-3-9-15-11-15-4.5 0 5 9 5 15 4.5zM32 19c3-9 15-11 15-4.5 0 5-9 5-15 4.5z" fill="#f2c14e" stroke="#c9962a" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="32" cy="18.5" r="3.5" fill="#c9962a"/>
+      </symbol>
+
+      <symbol id="tt-f-cone" viewBox="0 0 64 64">
+        <path d="M32 10V5" stroke="#4a2c1a" stroke-width="3.8" stroke-linecap="round"/>
+        <path d="M33 6l10-3.5M33.5 7.5l9 3.5" stroke="#2a9d6f" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M32 9c11 0 17 9 17 20 0 13-9 25-17 29-8-4-17-16-17-29 0-11 6-20 17-20z" fill="#6b4226"/>
+        <g clip-path="url(#tt-clip-cone)" fill="none" stroke="#c99560" stroke-width="2.2" stroke-linecap="round">
+          <path d="M17 14q5 7.5 10 0q5 7.5 10 0q5 7.5 10 0"/>
+          <path d="M12 22.5q5 7.5 10 0q5 7.5 10 0q5 7.5 10 0q5 7.5 10 0"/>
+          <path d="M17 31q5 7.5 10 0q5 7.5 10 0q5 7.5 10 0"/>
+          <path d="M12 39.5q5 7.5 10 0q5 7.5 10 0q5 7.5 10 0q5 7.5 10 0"/>
+          <path d="M17 48q5 7.5 10 0q5 7.5 10 0q5 7.5 10 0"/>
+        </g>
+      </symbol>
+
+      <symbol id="tt-f-snowman" viewBox="0 0 64 64">
+        <circle cx="32" cy="45" r="14.5" fill="#fff" stroke="#7f97b3" stroke-width="2.2"/>
+        <circle cx="32" cy="24" r="10.5" fill="#fff" stroke="#7f97b3" stroke-width="2.2"/>
+        <path d="M38 33.5l5.5 12-7-1.5-1.5-9.5z" fill="#8f1329"/>
+        <rect x="20.5" y="30.5" width="23" height="6.5" rx="3.2" fill="#c41e3a"/>
+        <rect x="25" y="4" width="14" height="11" rx="1.5" fill="#1a3352"/>
+        <rect x="25" y="10.5" width="14" height="3" fill="#f2c14e"/>
+        <rect x="19.5" y="13.5" width="25" height="3.8" rx="1.9" fill="#1a3352"/>
+        <circle cx="28.3" cy="22" r="1.6" fill="#11243c"/>
+        <circle cx="35.7" cy="22" r="1.6" fill="#11243c"/>
+        <path d="M32 24.3l9 2.2-9 2z" fill="#f08a3c"/>
+        <circle cx="32" cy="42.5" r="1.7" fill="#11243c"/>
+        <circle cx="32" cy="49" r="1.7" fill="#11243c"/>
+      </symbol>
+
+      <symbol id="tt-f-holly" viewBox="0 0 64 64">
+        <g transform="translate(34 38) rotate(-38) scale(.8)">
+          <path d="M0 0Q3-6 8-9Q12-5 18-10Q22-6 28-7Q31-3 36 0Q31 3 28 7Q22 6 18 10Q12 5 8 9Q3 6 0 0Z" fill="#17694d" stroke="#17694d" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M3 0h28" stroke="#2a9d6f" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(30 38) rotate(-142) scale(.8)">
+          <path d="M0 0Q3-6 8-9Q12-5 18-10Q22-6 28-7Q31-3 36 0Q31 3 28 7Q22 6 18 10Q12 5 8 9Q3 6 0 0Z" fill="#0f4d3a" stroke="#0f4d3a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M3 0h28" stroke="#2a9d6f" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <circle cx="25.5" cy="44" r="6" fill="#c41e3a"/>
+        <circle cx="38.5" cy="44" r="6" fill="#c41e3a"/>
+        <circle cx="32" cy="52" r="6" fill="#a3182f"/>
+        <circle cx="23.8" cy="42" r="1.6" fill="#fff" opacity=".6"/>
+        <circle cx="36.8" cy="42" r="1.6" fill="#fff" opacity=".6"/>
+        <circle cx="30.3" cy="50" r="1.6" fill="#fff" opacity=".6"/>
+      </symbol>
+    </svg>
+
+    <!-- 1. Title -->
+    <section class="tt-screen tt-title" id="tt-title" aria-labelledby="tt-name">
+      <svg class="tt-garland" width="100%" height="46" aria-hidden="true" focusable="false"><rect width="100%" height="46" fill="url(#tt-garland-p)"/></svg>
+      <svg class="tt-scene" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <path d="M0 98C150 62 300 112 460 86S760 52 900 84s220 30 300 6v80H0z" fill="#12294a"/>
+        <g fill="#0e3c38">
+          <use href="#tt-fir" x="96" y="44" width="30" height="46"/>
+          <use href="#tt-fir" x="150" y="38" width="38" height="58"/>
+          <use href="#tt-fir" x="402" y="46" width="32" height="48"/>
+          <use href="#tt-fir" x="470" y="34" width="40" height="60"/>
+          <use href="#tt-fir" x="636" y="20" width="34" height="52"/>
+          <use href="#tt-fir" x="968" y="42" width="38" height="58"/>
+          <use href="#tt-fir" x="1040" y="52" width="30" height="46"/>
+        </g>
+        <g transform="translate(700 34)">
+          <path d="M31 2c3-7-4-9-1-17" fill="none" stroke="#b9c7d8" stroke-width="3" stroke-linecap="round" opacity=".3"/>
+          <rect x="27" y="2" width="8" height="12" fill="#3a2414"/>
+          <rect x="5" y="20" width="38" height="24" fill="#4a2c1a"/>
+          <path d="M-1 22L24 3l25 19z" fill="#e9eef5"/>
+          <rect x="11" y="27" width="9" height="9" rx="1" fill="#f2c14e"/>
+          <rect x="28" y="27" width="9" height="17" rx="1" fill="#2a170b"/>
+        </g>
+        <path d="M0 134c180-32 330 18 520-6s330-34 470-6 150 22 210 8v36H0z" fill="#183457"/>
+        <path d="M0 134c180-32 330 18 520-6s330-34 470-6 150 22 210 8" fill="none" stroke="#31557f" stroke-width="2"/>
+        <g fill="#0f4d3a">
+          <use href="#tt-fir" x="40" y="62" width="46" height="70"/>
+          <use href="#tt-fir" x="262" y="74" width="40" height="62"/>
+          <use href="#tt-fir" x="840" y="46" width="48" height="74"/>
+          <use href="#tt-fir" x="1100" y="66" width="44" height="68"/>
+          <use href="#tt-fir" x="440" y="84" width="30" height="46"/>
+        </g>
+      </svg>
+      <div class="tt-title__inner">
+        <div class="tt-title__lead">
+          <h1 class="tt-logo" id="tt-name"><span>Tinsel</span> <span>Twins</span></h1>
+          <div class="tt-demo" aria-hidden="true">
+            <span class="tt-card"><span class="tt-card__inner"><span class="tt-card__back"><svg class="tt-card__bow" viewBox="0 0 64 64"><use href="#tt-bow"/></svg></span><span class="tt-card__face"><svg class="tt-card__art" viewBox="0 0 64 64"><use href="#tt-f-star"/></svg></span></span></span>
+            <span class="tt-card"><span class="tt-card__inner"><span class="tt-card__back"><svg class="tt-card__bow" viewBox="0 0 64 64"><use href="#tt-bow"/></svg></span><span class="tt-card__face"><svg class="tt-card__art" viewBox="0 0 64 64"><use href="#tt-f-robin"/></svg></span></span></span>
+            <span class="tt-card"><span class="tt-card__inner"><span class="tt-card__back"><svg class="tt-card__bow" viewBox="0 0 64 64"><use href="#tt-bow"/></svg></span><span class="tt-card__face"><svg class="tt-card__art" viewBox="0 0 64 64"><use href="#tt-f-star"/></svg></span></span></span>
+          </div>
+          <p class="tt-how">Flip two cards. If they are twins, they stay face up. Find every pair!</p>
+        </div>
+        <div class="tt-title__panel">
+          <div class="tt-seg" role="group" aria-label="Players">
+            <button class="tt-seg__btn" type="button" data-mode="solo" aria-pressed="true">Solo</button>
+            <button class="tt-seg__btn" type="button" data-mode="duo" aria-pressed="false">Two players</button>
+          </div>
+          <div class="tt-seg" role="group" aria-label="Table size">
+            <button class="tt-seg__btn" type="button" data-size="cozy" aria-pressed="false">Cozy<small>12 cards</small></button>
+            <button class="tt-seg__btn" type="button" data-size="classic" aria-pressed="true">Classic<small>16 cards</small></button>
+            <button class="tt-seg__btn" type="button" data-size="blizzard" aria-pressed="false">Blizzard<small>30 cards</small></button>
+          </div>
+          <div class="tt-playrow">
+            <button class="tt-btn tt-btn--lg" type="button" id="tt-play-btn">Play</button>
+            <button class="tt-iconbtn" type="button" data-tt-sound aria-label="Turn sound off"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="tt-snd-on" d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="tt-snd-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
+          <p class="tt-best" id="tt-best">Fewest moves wins the bragging rights.</p>
+          <p class="tt-keys" id="tt-keys" hidden><span><kbd>Arrows</kbd> move</span> <span><kbd>Enter</kbd> flips</span> <span><kbd>P</kbd> pauses</span> <span><kbd>M</kbd> mutes</span></p>
+          <a class="tt-link tt-title__back" id="tt-back" href="../index.html" hidden>Back to the Workshop</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Playing -->
+    <section class="tt-screen tt-play" id="tt-play" aria-label="Card table" hidden>
+      <div class="tt-hud">
+        <button class="tt-iconbtn" type="button" id="tt-pause-btn" aria-label="Pause">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5" fill="currentColor"/></svg>
+        </button>
+        <div class="tt-stats" id="tt-solo-hud">
+          <div class="tt-stat"><span class="tt-stat__label">Moves</span><span class="tt-stat__value" id="tt-moves">0</span></div>
+          <div class="tt-stat"><span class="tt-stat__label">Twins</span><span class="tt-stat__value" id="tt-pairs">0/8</span></div>
+          <div class="tt-stat"><span class="tt-stat__label">Time</span><span class="tt-stat__value" id="tt-time">0:00</span></div>
+        </div>
+        <div class="tt-plates" id="tt-duo-hud" hidden>
+          <div class="tt-plate tt-plate--p1" id="tt-plate-1">
+            <svg class="tt-plate__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tt-p-berry"/></svg>
+            <span class="tt-plate__who"><span class="tt-plate__name">Berry</span><span class="tt-plate__turn">your turn</span></span>
+            <span class="tt-plate__score" id="tt-score-1">0</span>
+          </div>
+          <div class="tt-plate tt-plate--p2" id="tt-plate-2">
+            <svg class="tt-plate__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tt-p-pine"/></svg>
+            <span class="tt-plate__who"><span class="tt-plate__name">Pine</span><span class="tt-plate__turn">your turn</span></span>
+            <span class="tt-plate__score" id="tt-score-2">0</span>
+          </div>
+        </div>
+        <button class="tt-iconbtn" type="button" data-tt-sound aria-label="Turn sound off">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="tt-snd-on" d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="tt-snd-off" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="tt-boardwrap" id="tt-boardwrap">
+        <div class="tt-board" id="tt-board" role="group" aria-label="Cards. Arrow keys move, Enter or Space flips."></div>
+        <div class="tt-pops" aria-hidden="true">
+          <span class="tt-pop"></span><span class="tt-pop"></span><span class="tt-pop"></span><span class="tt-pop"></span>
+        </div>
+      </div>
+    </section>
+
+    <canvas class="tt-fx" id="tt-fx" aria-hidden="true"></canvas>
+
+    <!-- 3. Paused -->
+    <div class="tt-overlay tt-overlay--pause" id="tt-pause" role="dialog" aria-modal="true" aria-labelledby="tt-pause-h" hidden>
+      <div class="tt-panel">
+        <div class="tt-panel__main">
+          <h2 class="tt-panel__title" id="tt-pause-h">Paused</h2>
+          <p class="tt-panel__text">The cards are under a blanket. No peeking!</p>
+        </div>
+        <div class="tt-panel__actions">
+          <button class="tt-btn" type="button" id="tt-resume-btn">Keep playing</button>
+          <button class="tt-btn tt-btn--ghost" type="button" id="tt-restart-btn">Start over</button>
+          <button class="tt-btn tt-btn--ghost" type="button" id="tt-quit-btn">Change game</button>
+          <a class="tt-link" href="../index.html">Back to the Workshop</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Finished -->
+    <div class="tt-overlay tt-overlay--over" id="tt-over" role="dialog" aria-modal="true" aria-labelledby="tt-over-h" hidden>
+      <div class="tt-panel">
+        <div class="tt-panel__main">
+          <p class="tt-chip" id="tt-over-chip" hidden>New best!</p>
+          <h2 class="tt-panel__title" id="tt-over-h">All twins found!</h2>
+          <div class="tt-stars" id="tt-over-stars" role="img" aria-label="">
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#tt-star"/></svg>
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#tt-star"/></svg>
+            <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#tt-star"/></svg>
+          </div>
+          <div class="tt-duel" id="tt-over-duel" hidden>
+            <span class="tt-duel__side tt-duel__side--p1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tt-p-berry"/></svg><span>Berry</span><b id="tt-over-s1">0</b></span>
+            <span class="tt-duel__side tt-duel__side--p2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#tt-p-pine"/></svg><span>Pine</span><b id="tt-over-s2">0</b></span>
+          </div>
+          <p class="tt-result" id="tt-over-result"></p>
+          <p class="tt-panel__text" id="tt-over-best"></p>
+          <p class="tt-panel__text tt-panel__quip" id="tt-over-quip"></p>
+        </div>
+        <div class="tt-panel__actions">
+          <button class="tt-btn" type="button" id="tt-again-btn">Play again</button>
+          <button class="tt-btn tt-btn--gold" type="button" id="tt-bigger-btn">Go bigger</button>
+          <button class="tt-btn tt-btn--ghost" type="button" id="tt-change-btn">Change game</button>
+          <a class="tt-link" href="../index.html">Back to the Workshop</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="tt-sr" id="tt-live" aria-live="polite"></p>
+  </main>
+  <noscript><p style="position:fixed;left:0;right:0;bottom:0;margin:0;padding:16px;background:#11243c;color:#f8f5ee;text-align:center;z-index:9">Tinsel Twins needs JavaScript to shuffle the cards. <a href="../index.html" style="color:#f2c14e">Back to the Workshop</a></p></noscript>
+</body>
+</html>

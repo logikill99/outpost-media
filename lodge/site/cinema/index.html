@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1626">
+  <title>Cinema - North Pole Lodge</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="cinema.css">
+  <script src="../assets/lodge.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="library.js" defer></script>
+  <noscript><style>.needs-js { display: none !important; }</style></noscript>
+</head>
+<body class="cine cine--library" data-root="../" data-section="cinema" data-snow="off" data-header="full">
+  <header data-lodge-header></header>
+  <main class="cinema">
+
+    <div class="wrap cinema__top">
+      <h1 class="display cinema__title">Cinema</h1>
+      <p class="muted cinema__sub">Blankets recommended. Popcorn encouraged.</p>
+      <button type="button" class="toggle-chip" id="family-toggle" aria-pressed="false" hidden>
+        <span class="toggle-chip__switch" aria-hidden="true"></span>
+        <span class="toggle-chip__label">Family only</span>
+      </button>
+    </div>
+
+    <!-- Loading skeleton first; replaced by the empty or error message when needed. -->
+    <div class="wrap needs-js" id="cinema-status" aria-live="polite">
+      <div class="skeleton" aria-busy="true">
+        <p class="sr-only">Fetching the film list...</p>
+        <div class="skeleton__hero skel"></div>
+        <div class="skeleton__line skel"></div>
+        <ul class="grid" role="list" aria-hidden="true">
+          <li><span class="skeleton__poster skel"></span></li>
+          <li><span class="skeleton__poster skel"></span></li>
+          <li><span class="skeleton__poster skel"></span></li>
+          <li><span class="skeleton__poster skel"></span></li>
+          <li><span class="skeleton__poster skel"></span></li>
+          <li><span class="skeleton__poster skel"></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <section class="wrap hero" id="hero" aria-labelledby="hero-title" hidden></section>
+
+    <section class="wrap shelf shelf--keep" id="keep" aria-labelledby="keep-title" hidden>
+      <div class="shelf__head">
+        <h2 class="display shelf__title" id="keep-title">Keep watching</h2>
+      </div>
+      <ul class="tickets" id="keep-list" role="list"></ul>
+    </section>
+
+    <div class="wrap search" id="search" hidden>
+      <label class="sr-only" for="q">Search films by title</label>
+      <div class="search__field">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <input type="search" id="q" name="q" placeholder="Search the shelves" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      </div>
+      <p class="sr-only" id="search-live" role="status"></p>
+    </div>
+
+    <div id="shelves"></div>
+
+    <p class="wrap muted tucked" id="tucked" hidden></p>
+
+    <noscript>
+      <div class="wrap">
+        <div class="state">
+          <h2 class="display state__title">The projector needs JavaScript</h2>
+          <p class="state__text">Please switch JavaScript on in your browser to browse and watch the Lodge&rsquo;s films.</p>
+          <div class="state__actions"><a class="btn btn--ghost" href="../index.html">Back to the Lodge</a></div>
+        </div>
+      </div>
+    </noscript>
+
+  </main>
+</body>
+</html>

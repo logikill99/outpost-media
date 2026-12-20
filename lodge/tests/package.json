@@ -1,0 +1,8 @@
+{
+  "name": "north-pole-lodge-tests",
+  "private": true,
+  "type": "module",
+  "description": "End-to-end tests for the North Pole Lodge Pi, run from a Mac joined to its Wi-Fi",
+  "scripts": { "test": "node run.mjs" },
+  "dependencies": { "playwright-core": "^1.66.1" }
+}
